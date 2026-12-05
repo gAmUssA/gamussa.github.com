@@ -2,7 +2,7 @@
 title: "Tempus Support"
 layout: "single"
 url: "/tempus/support/"
-summary: "Support and FAQ for Tempus, a world clock, time zone converter and meeting finder for iPhone, iPad and Apple Watch"
+summary: "Support and FAQ for Tempus, a world clock, time zone converter and meeting finder for iPhone, iPhone Duo, iPad and Apple Watch"
 ShowToc: false
 ShowBreadCrumbs: false
 ShowReadingTime: false
@@ -10,11 +10,11 @@ ShowShareButtons: false
 comments: false
 ---
 
-Tempus is a world clock, time zone converter and meeting finder for iPhone, iPad and Apple Watch.
+Tempus is a world clock, time zone converter and meeting finder for iPhone, iPhone Duo, iPad and Apple Watch.
 
 ## Frequently asked questions
 
-**How do I add a clock?** Tap **+** on the clock list, search for a city, then optionally give it a custom name, emoji and color.
+**How do I add a clock?** Tap **+** on the clock list and search for a city. Tap **+** on a result to mark it, keep searching for more, and **Save** adds every marked city at once. Open a result instead to give one clock a custom name, emoji and color.
 
 **How do I convert a time?** Open **Convert**, choose a source clock and time, or drag the scrubber. All your clocks update together.
 
@@ -26,7 +26,9 @@ Tempus is a world clock, time zone converter and meeting finder for iPhone, iPad
 
 **My clocks are not syncing to my Apple Watch.** Make sure both devices are signed into the same iCloud account and that the watch app is installed. Opening Tempus on the iPhone triggers an immediate sync to the watch.
 
-**Can I use Tempus on iPad or Mac?** iPad, yes — Tempus is a native iPad app with a clock sidebar, City Detail beside it, keyboard shortcuts and pointer support. There is no separate Mac app.
+**Does Tempus work on iPhone Duo?** Yes. Tempus 2.2 is made for iPhone Duo: closed, the clock list fills the outer display with the toolbar on its edge; open, your clocks sit in a sidebar beside City Detail, Time Converter or Meeting Finder, and you can drag that sidebar wider.
+
+**Can I use Tempus on iPad or Mac?** iPad, yes — Tempus is a native iPad app with a clock sidebar you can resize, City Detail beside it, keyboard shortcuts and pointer support. The open iPhone Duo uses the same layout. There is no separate Mac app.
 
 ## Contact
 
