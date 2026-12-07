@@ -35,11 +35,7 @@
   height: auto;
 }
 
-.cueglass-page h1,
-.cueglass-page h2,
-.cueglass-page h3,
-.cueglass-page p,
-.cueglass-page ul {
+.cueglass-page :where(h1, h2, h3, p, ul) {
   margin-top: 0;
 }
 
@@ -493,15 +489,19 @@
   }
 
   .cg-header-row {
+    flex-wrap: wrap;
     gap: 10px;
+    padding-block: 8px;
   }
 
   .cg-brand {
+    flex: none;
     gap: 8px;
     font-size: 1rem;
   }
 
   .cg-button-small {
+    flex: none;
     padding-inline: 13px;
   }
 
@@ -524,7 +524,7 @@
   }
 
   .cg-metadata li + li::before {
-    margin-right: 10px;
+    content: none;
   }
 
   .cg-step-grid article,

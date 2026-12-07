@@ -84,14 +84,20 @@ const setStatus = (state, message, actionLabel, action) => {
     }
 };
 
-const renderError = () => {
+const retrySearch = () => initSearch({ restoreFocus: true });
+
+const renderError = (focusRetry = false) => {
     clearResults();
     setStatus(
         'error',
         'Unable to load the search index. Check your connection and try again.',
         'Retry',
-        initSearch
+        retrySearch
     );
+
+    if (focusRetry) {
+        searchStatus.querySelector('.search-retry-btn')?.focus();
+    }
 };
 
 const reset = () => {
@@ -176,7 +182,6 @@ const renderResults = (results, query) => {
 
 const performSearch = () => {
     if (hasError) {
-        renderError();
         return;
     }
 
@@ -196,7 +201,7 @@ const performSearch = () => {
     renderResults(results, query);
 };
 
-async function initSearch() {
+async function initSearch({ restoreFocus = false } = {}) {
     if (!sInput || !resList || !searchStatus) {
         return;
     }
@@ -214,17 +219,17 @@ async function initSearch() {
         const data = await response.json();
         fuse = new Fuse(data, buildFuseOptions());
         performSearch();
-        if (!sInput.value.trim()) {
+        if (restoreFocus || !sInput.value.trim()) {
             sInput.focus();
         }
     } catch (error) {
         console.error('Unable to load search index.', error);
         hasError = true;
-        renderError();
+        renderError(restoreFocus);
     }
 }
 
-window.addEventListener('load', initSearch);
+window.addEventListener('load', () => initSearch());
 sInput?.addEventListener('input', debounce(performSearch, 150));
 sInput?.addEventListener('search', () => {
     if (!sInput.value) {
