@@ -14,7 +14,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-.koima-page{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+.koima-page{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
 .koima-page img{display:block;max-width:100%;height:auto}
 .koima-page h1,.koima-page h2,.koima-page h3,.koima-page p,.koima-page figure{margin:0}
 .koima-page a{color:var(--brand-2);text-underline-offset:3px}
@@ -45,7 +45,8 @@ svg{flex:none}
 .app-store-badge{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:#fff;color:#000!important;font-size:16px;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .2s var(--ease),box-shadow .2s}
 .app-store-badge svg{width:20px;height:20px}
 .app-store-badge:hover{transform:translateY(-1px);box-shadow:0 10px 30px -10px rgb(157 123 255/.7)}
-.header-cta .coming-soon,.header-cta .app-store-badge{min-height:40px;padding:0 14px;font-size:14px}
+.header-cta .coming-soon,.header-cta .app-store-badge{min-height:44px;padding:0 14px;font-size:14px}
+.coming-soon-compact{display:none}
 
 /* Glows */
 .glow{position:absolute;z-index:0;border-radius:50%;filter:blur(80px);pointer-events:none}
@@ -221,6 +222,18 @@ svg{flex:none}
   .terms dl{grid-template-columns:1fr;gap:2px}.terms dd{margin-bottom:12px}
   .footer-row{flex-direction:column;align-items:flex-start}
   .mode{padding:20px;gap:14px}
+}
+@media(max-width:480px){
+  .header-cta .app-store-prefix,
+  .header-cta .coming-soon-prefix,
+  .header-cta .coming-soon-wide{display:none}
+  .header-cta .coming-soon-compact{display:inline}
+}
+@media(max-width:360px){
+  .wrap{width:min(100% - 32px,1160px)}
+  .header-row{flex-wrap:wrap;gap:8px;row-gap:8px;padding-block:8px}
+  .header-cta .app-store-badge,
+  .header-cta .coming-soon{max-width:100%;padding:0 12px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

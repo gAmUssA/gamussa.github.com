@@ -10,16 +10,15 @@
   <link rel="canonical" href="{{ .Permalink }}">
   <link rel="icon" type="image/png" href="{{ "cueglass/icon-64.png" | absURL }}">
   <link rel="apple-touch-icon" href="{{ "cueglass/icon-180.png" | absURL }}">
-  <meta name="theme-color" content="#0A1424">
+  <meta name="theme-color" content="#111317">
+  <meta name="color-scheme" content="dark">
   {{- partial "extend_head.html" . }}
   {{- partial "templates/opengraph.html" . }}
   {{- partial "templates/twitter_cards.html" . }}
-  {{- $tempusCSS := resources.Get "css/tempus.css" | minify | fingerprint }}
-  <link rel="stylesheet" href="{{ $tempusCSS.RelPermalink }}" integrity="{{ $tempusCSS.Data.Integrity }}" crossorigin="anonymous">
-  {{- $koimaCSS := resources.Get "css/koima.css" | minify | fingerprint }}
-  <link rel="stylesheet" href="{{ $koimaCSS.RelPermalink }}" integrity="{{ $koimaCSS.Data.Integrity }}" crossorigin="anonymous">
+  {{- $cgCSS := resources.Get "css/cueglass.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $cgCSS.RelPermalink }}" integrity="{{ $cgCSS.Data.Integrity }}" crossorigin="anonymous">
 </head>
-<body class="tempus-page koima-page cueglass-page">
+<body class="cueglass-page">
   {{- block "main" . }}{{ end }}
 </body>
 </html>
