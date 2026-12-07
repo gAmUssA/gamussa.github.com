@@ -9,24 +9,52 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 <script>
-/* Copy button for Rouge code blocks — PaperMod's script misses these */
-document.querySelectorAll('pre.rouge.highlight code').forEach(function(codeblock) {
-  var pre = codeblock.parentNode;
-  if (pre.querySelector('.copy-code')) return;
+document.querySelectorAll('pre > code').forEach(function(codeblock) {
+  var target = codeblock.closest('.highlight') || codeblock.parentNode;
+  if (target.querySelector('.copy-code')) return;
+
   var btn = document.createElement('button');
+  btn.type = 'button';
   btn.className = 'copy-code';
   btn.textContent = 'copy';
-  btn.addEventListener('click', function() {
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(codeblock.textContent);
+  btn.setAttribute('aria-label', 'Copy code to clipboard');
+
+  function resetCopyButton(delay) {
+    btn._copyTimer = window.setTimeout(function() {
+      btn.textContent = 'copy';
+      delete btn.dataset.copyState;
+      btn.setAttribute('aria-label', 'Copy code to clipboard');
+    }, delay);
+  }
+
+  btn.addEventListener('click', async function() {
+    window.clearTimeout(btn._copyTimer);
+
+    if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+      btn.textContent = 'copy failed';
+      btn.dataset.copyState = 'error';
+      btn.setAttribute('aria-label', 'Copy failed: clipboard access unavailable or denied');
+      resetCopyButton(2500);
+      return;
     }
-    btn.textContent = 'copied!';
-    setTimeout(function() { btn.textContent = 'copy'; }, 2000);
+
+    try {
+      await navigator.clipboard.writeText(codeblock.textContent);
+      btn.textContent = 'copied!';
+      btn.dataset.copyState = 'copied';
+      btn.setAttribute('aria-label', 'Code copied to clipboard');
+      resetCopyButton(2000);
+    } catch (error) {
+      btn.textContent = 'copy failed';
+      btn.dataset.copyState = 'error';
+      btn.setAttribute('aria-label', 'Copy failed: clipboard access unavailable or denied');
+      resetCopyButton(2500);
+    }
   });
-  pre.appendChild(btn);
+
+  target.appendChild(btn);
 });
 
-/* Collapsible code blocks */
 document.querySelectorAll('pre.rouge.highlight').forEach(function(pre) {
   var code = pre.querySelector('code');
   if (!code) return;
@@ -35,11 +63,14 @@ document.querySelectorAll('pre.rouge.highlight').forEach(function(pre) {
 
   pre.classList.add('collapsible');
   var btn = document.createElement('button');
+  btn.type = 'button';
   btn.className = 'code-expand-btn';
   btn.textContent = 'Show all ' + lines + ' lines';
+  btn.setAttribute('aria-expanded', 'false');
   btn.addEventListener('click', function() {
     var expanded = pre.classList.toggle('expanded');
     btn.textContent = expanded ? 'Collapse' : 'Show all ' + lines + ' lines';
+    btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
   });
   pre.parentNode.insertBefore(btn, pre.nextSibling);
 });

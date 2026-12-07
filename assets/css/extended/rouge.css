@@ -211,3 +211,191 @@ pre.rouge.highlight .w {
 pre.rouge.highlight {
   background-color: #f8f8f8;
 }
+
+pre.rouge.highlight .cm,
+pre.rouge.highlight .cp,
+pre.rouge.highlight .c1,
+pre.rouge.highlight .cs,
+pre.rouge.highlight .c,
+pre.rouge.highlight .ch,
+pre.rouge.highlight .cd,
+pre.rouge.highlight .cpf,
+pre.rouge.highlight .gh,
+pre.rouge.highlight .go,
+pre.rouge.highlight .gp,
+pre.rouge.highlight .gu,
+pre.rouge.highlight .w {
+  color: #59636e;
+}
+
+pre.rouge.highlight code span[style*="#6e7781"] {
+  color: #59636e !important;
+}
+
+:root[data-theme="dark"] pre.rouge.highlight code span {
+  color: #e2e8f0 !important;
+}
+
+:root[data-theme="dark"] pre.rouge.highlight code span[style*="background-color"] {
+  background-color: transparent !important;
+}
+
+:root[data-theme="dark"] pre.rouge.highlight .cm,
+:root[data-theme="dark"] pre.rouge.highlight .cp,
+:root[data-theme="dark"] pre.rouge.highlight .c1,
+:root[data-theme="dark"] pre.rouge.highlight .cs,
+:root[data-theme="dark"] pre.rouge.highlight .c,
+:root[data-theme="dark"] pre.rouge.highlight .ch,
+:root[data-theme="dark"] pre.rouge.highlight .cd,
+:root[data-theme="dark"] pre.rouge.highlight .cpf,
+:root[data-theme="dark"] pre.rouge.highlight .gh,
+:root[data-theme="dark"] pre.rouge.highlight .go,
+:root[data-theme="dark"] pre.rouge.highlight .gp,
+:root[data-theme="dark"] pre.rouge.highlight .gu,
+:root[data-theme="dark"] pre.rouge.highlight .w {
+  color: #a8b2c1 !important;
+}
+
+:root[data-theme="dark"] pre.rouge.highlight .k,
+:root[data-theme="dark"] pre.rouge.highlight .kc,
+:root[data-theme="dark"] pre.rouge.highlight .kd,
+:root[data-theme="dark"] pre.rouge.highlight .kn,
+:root[data-theme="dark"] pre.rouge.highlight .kp,
+:root[data-theme="dark"] pre.rouge.highlight .kr,
+:root[data-theme="dark"] pre.rouge.highlight .kt,
+:root[data-theme="dark"] pre.rouge.highlight .kv,
+:root[data-theme="dark"] pre.rouge.highlight .ow {
+  color: #f0c674 !important;
+}
+
+:root[data-theme="dark"] pre.rouge.highlight .s,
+:root[data-theme="dark"] pre.rouge.highlight .s1,
+:root[data-theme="dark"] pre.rouge.highlight .s2,
+:root[data-theme="dark"] pre.rouge.highlight .sa,
+:root[data-theme="dark"] pre.rouge.highlight .sb,
+:root[data-theme="dark"] pre.rouge.highlight .sc,
+:root[data-theme="dark"] pre.rouge.highlight .sd,
+:root[data-theme="dark"] pre.rouge.highlight .se,
+:root[data-theme="dark"] pre.rouge.highlight .sh,
+:root[data-theme="dark"] pre.rouge.highlight .si,
+:root[data-theme="dark"] pre.rouge.highlight .sr,
+:root[data-theme="dark"] pre.rouge.highlight .ss,
+:root[data-theme="dark"] pre.rouge.highlight .sx,
+:root[data-theme="dark"] pre.rouge.highlight .dl {
+  color: #86efac !important;
+}
+
+:root[data-theme="dark"] pre.rouge.highlight .m,
+:root[data-theme="dark"] pre.rouge.highlight .mb,
+:root[data-theme="dark"] pre.rouge.highlight .mf,
+:root[data-theme="dark"] pre.rouge.highlight .mh,
+:root[data-theme="dark"] pre.rouge.highlight .mi,
+:root[data-theme="dark"] pre.rouge.highlight .il,
+:root[data-theme="dark"] pre.rouge.highlight .mo,
+:root[data-theme="dark"] pre.rouge.highlight .mx {
+  color: #67e8f9 !important;
+}
+
+:root[data-theme="dark"] pre.rouge.highlight .na,
+:root[data-theme="dark"] pre.rouge.highlight .nb,
+:root[data-theme="dark"] pre.rouge.highlight .nc,
+:root[data-theme="dark"] pre.rouge.highlight .nd,
+:root[data-theme="dark"] pre.rouge.highlight .ne,
+:root[data-theme="dark"] pre.rouge.highlight .nf,
+:root[data-theme="dark"] pre.rouge.highlight .fm,
+:root[data-theme="dark"] pre.rouge.highlight .nl,
+:root[data-theme="dark"] pre.rouge.highlight .nn,
+:root[data-theme="dark"] pre.rouge.highlight .no,
+:root[data-theme="dark"] pre.rouge.highlight .nt,
+:root[data-theme="dark"] pre.rouge.highlight .nv,
+:root[data-theme="dark"] pre.rouge.highlight .vc,
+:root[data-theme="dark"] pre.rouge.highlight .vg,
+:root[data-theme="dark"] pre.rouge.highlight .vi,
+:root[data-theme="dark"] pre.rouge.highlight .vm {
+  color: #fda4af !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) pre.rouge.highlight code span {
+    color: #e2e8f0 !important;
+  }
+
+  :root:not([data-theme="light"]) pre.rouge.highlight code span[style*="background-color"] {
+    background-color: transparent !important;
+  }
+
+  :root:not([data-theme="light"]) pre.rouge.highlight .cm,
+  :root:not([data-theme="light"]) pre.rouge.highlight .cp,
+  :root:not([data-theme="light"]) pre.rouge.highlight .c1,
+  :root:not([data-theme="light"]) pre.rouge.highlight .cs,
+  :root:not([data-theme="light"]) pre.rouge.highlight .c,
+  :root:not([data-theme="light"]) pre.rouge.highlight .ch,
+  :root:not([data-theme="light"]) pre.rouge.highlight .cd,
+  :root:not([data-theme="light"]) pre.rouge.highlight .cpf,
+  :root:not([data-theme="light"]) pre.rouge.highlight .gh,
+  :root:not([data-theme="light"]) pre.rouge.highlight .go,
+  :root:not([data-theme="light"]) pre.rouge.highlight .gp,
+  :root:not([data-theme="light"]) pre.rouge.highlight .gu,
+  :root:not([data-theme="light"]) pre.rouge.highlight .w {
+    color: #a8b2c1 !important;
+  }
+
+  :root:not([data-theme="light"]) pre.rouge.highlight .k,
+  :root:not([data-theme="light"]) pre.rouge.highlight .kc,
+  :root:not([data-theme="light"]) pre.rouge.highlight .kd,
+  :root:not([data-theme="light"]) pre.rouge.highlight .kn,
+  :root:not([data-theme="light"]) pre.rouge.highlight .kp,
+  :root:not([data-theme="light"]) pre.rouge.highlight .kr,
+  :root:not([data-theme="light"]) pre.rouge.highlight .kt,
+  :root:not([data-theme="light"]) pre.rouge.highlight .kv,
+  :root:not([data-theme="light"]) pre.rouge.highlight .ow {
+    color: #f0c674 !important;
+  }
+
+  :root:not([data-theme="light"]) pre.rouge.highlight .s,
+  :root:not([data-theme="light"]) pre.rouge.highlight .s1,
+  :root:not([data-theme="light"]) pre.rouge.highlight .s2,
+  :root:not([data-theme="light"]) pre.rouge.highlight .sa,
+  :root:not([data-theme="light"]) pre.rouge.highlight .sb,
+  :root:not([data-theme="light"]) pre.rouge.highlight .sc,
+  :root:not([data-theme="light"]) pre.rouge.highlight .sd,
+  :root:not([data-theme="light"]) pre.rouge.highlight .se,
+  :root:not([data-theme="light"]) pre.rouge.highlight .sh,
+  :root:not([data-theme="light"]) pre.rouge.highlight .si,
+  :root:not([data-theme="light"]) pre.rouge.highlight .sr,
+  :root:not([data-theme="light"]) pre.rouge.highlight .ss,
+  :root:not([data-theme="light"]) pre.rouge.highlight .sx,
+  :root:not([data-theme="light"]) pre.rouge.highlight .dl {
+    color: #86efac !important;
+  }
+
+  :root:not([data-theme="light"]) pre.rouge.highlight .m,
+  :root:not([data-theme="light"]) pre.rouge.highlight .mb,
+  :root:not([data-theme="light"]) pre.rouge.highlight .mf,
+  :root:not([data-theme="light"]) pre.rouge.highlight .mh,
+  :root:not([data-theme="light"]) pre.rouge.highlight .mi,
+  :root:not([data-theme="light"]) pre.rouge.highlight .il,
+  :root:not([data-theme="light"]) pre.rouge.highlight .mo,
+  :root:not([data-theme="light"]) pre.rouge.highlight .mx {
+    color: #67e8f9 !important;
+  }
+
+  :root:not([data-theme="light"]) pre.rouge.highlight .na,
+  :root:not([data-theme="light"]) pre.rouge.highlight .nb,
+  :root:not([data-theme="light"]) pre.rouge.highlight .nc,
+  :root:not([data-theme="light"]) pre.rouge.highlight .nd,
+  :root:not([data-theme="light"]) pre.rouge.highlight .ne,
+  :root:not([data-theme="light"]) pre.rouge.highlight .nf,
+  :root:not([data-theme="light"]) pre.rouge.highlight .fm,
+  :root:not([data-theme="light"]) pre.rouge.highlight .nl,
+  :root:not([data-theme="light"]) pre.rouge.highlight .nn,
+  :root:not([data-theme="light"]) pre.rouge.highlight .no,
+  :root:not([data-theme="light"]) pre.rouge.highlight .nt,
+  :root:not([data-theme="light"]) pre.rouge.highlight .nv,
+  :root:not([data-theme="light"]) pre.rouge.highlight .vc,
+  :root:not([data-theme="light"]) pre.rouge.highlight .vg,
+  :root:not([data-theme="light"]) pre.rouge.highlight .vi,
+  :root:not([data-theme="light"]) pre.rouge.highlight .vm {
+    color: #fda4af !important;
+  }
+}

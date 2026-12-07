@@ -13,7 +13,10 @@
   /* Palette — selectstar.stream inspired */
   --accent: #4F46E5;           /* indigo primary */
   --accent-hover: #4338CA;
-  --accent-secondary: #0891b2; /* teal for links */
+  --accent-secondary: #0c6e87; /* teal for links */
+  --accent-secondary-hover: #0b6279;
+  --accent-secondary-active: #095569;
+  --focus-ring: #4f46e5;
   --accent-cta: #F97316;       /* orange CTA pop */
   --nav-bg: #1a202c;           /* premium dark slate */
   --border-light: #e2e8f0;
@@ -48,6 +51,10 @@
   --code-block-bg: #1e1e2e;
   --code-bg: #1e1e2e;
   --border: #334155;
+  --accent-secondary: #22d3ee;
+  --accent-secondary-hover: #67e8f9;
+  --accent-secondary-active: #06b6d4;
+  --focus-ring: #818cf8;
   color-scheme: dark;
 }
 
@@ -62,6 +69,10 @@
     --code-block-bg: #1e1e2e;
     --code-bg: #1e1e2e;
     --border: #334155;
+    --accent-secondary: #22d3ee;
+    --accent-secondary-hover: #67e8f9;
+    --accent-secondary-active: #06b6d4;
+    --focus-ring: #818cf8;
     color-scheme: dark;
   }
 }
@@ -194,19 +205,34 @@ body {
 
 /* ---------- Links — blue accent, subtle underline ---------- */
 .post-content a,
-.page-content a {
+.page-content a,
+.post-tags a {
   color: var(--accent-secondary);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(8, 145, 178, 0.3);
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
   transition: text-decoration-color 200ms, color 200ms;
 }
 
 .post-content a:hover,
-.page-content a:hover {
-  color: #0e7490;
-  text-decoration-color: #0e7490;
+.page-content a:hover,
+.post-tags a:hover {
+  color: var(--accent-secondary-hover);
+  text-decoration-color: currentColor;
+}
+
+.post-content a:active,
+.page-content a:active,
+.post-tags a:active {
+  color: var(--accent-secondary-active);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 /* ---------- Content width ---------- */
@@ -392,6 +418,23 @@ pre.rouge.highlight .copy-code {
   position: absolute;
   top: 4px;
   right: 4px;
+}
+
+.copy-code {
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.copy-code[data-copy-state="error"] {
+  border-color: #b91c1c;
+  background: #fff1f2;
+  color: #b91c1c;
+}
+
+@media (pointer: coarse) {
+  .copy-code {
+    min-height: 44px;
+  }
 }
 
 /* Collapsible code blocks — toggled by JS for blocks > 15 lines */
@@ -669,7 +712,86 @@ pre.rouge.highlight.collapsible.expanded {
 /* ---------- Tags ---------- */
 .post-tags a {
   font-size: 0.82em;
-  color: var(--accent-secondary);
+}
+
+/* ---------- Search ---------- */
+.search-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+#searchInput {
+  min-height: 44px;
+  padding: 0.65rem 0.9rem;
+  border: 2px solid #64748b;
+  font-size: 1rem;
+}
+
+#searchInput:focus,
+#searchInput:focus-visible {
+  border-color: var(--focus-ring);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.search-status {
+  margin-top: 0.75rem;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.search-status[data-state="loading"],
+.search-status[data-state="results"] {
+  color: var(--secondary);
+}
+
+.search-status[data-state="empty"],
+.search-status[data-state="error"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 6px;
+}
+
+.search-status[data-state="empty"] {
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  color: var(--primary);
+}
+
+.search-status[data-state="error"] {
+  border: 1px solid #b91c1c;
+  background: #fff1f2;
+  color: #b91c1c;
+}
+
+.search-clear-btn,
+.search-retry-btn {
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-family: var(--sans);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#searchResults li .entry-link {
+  min-height: 44px;
+}
+
+#searchResults li .entry-link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
 }
 
 /* ---------- HR ---------- */
@@ -903,5 +1025,100 @@ pre.rouge.highlight.collapsible.expanded {
   .projects-grid {
     grid-template-columns: 1fr;
     gap: 1.25rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .post-content a,
+  :root:not([data-theme="light"]) .page-content a,
+  :root:not([data-theme="light"]) .post-tags a {
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  }
+}
+
+:root[data-theme="dark"] .post-content a,
+:root[data-theme="dark"] .page-content a,
+:root[data-theme="dark"] .post-tags a {
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+:root[data-theme="dark"] #searchInput {
+  border-color: #94a3b8;
+}
+
+:root[data-theme="dark"] #searchInput:focus,
+:root[data-theme="dark"] #searchInput:focus-visible {
+  border-color: var(--focus-ring);
+}
+
+:root[data-theme="dark"] .search-status[data-state="error"] {
+  border-color: #f87171;
+  background: #2a1215;
+  color: #fca5a5;
+}
+
+:root[data-theme="dark"] .copy-code[data-copy-state="error"] {
+  border-color: #fca5a5;
+  background: #2a1215;
+  color: #fca5a5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #searchInput {
+    border-color: #94a3b8;
+  }
+
+  :root:not([data-theme="light"]) #searchInput:focus,
+  :root:not([data-theme="light"]) #searchInput:focus-visible {
+    border-color: var(--focus-ring);
+  }
+
+  :root:not([data-theme="light"]) .search-status[data-state="error"] {
+    border-color: #f87171;
+    background: #2a1215;
+    color: #fca5a5;
+  }
+
+  :root:not([data-theme="light"]) .copy-code[data-copy-state="error"] {
+    border-color: #fca5a5;
+    background: #2a1215;
+    color: #fca5a5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-book-cover,
+  .hero-social,
+  .hero-btn-primary,
+  .hero-btn-outline,
+  .post-content img,
+  .post-content a,
+  .page-content a,
+  h1 .anchor,
+  h2 .anchor,
+  h3 .anchor,
+  h4 .anchor,
+  h5 .anchor,
+  h6 .anchor,
+  pre.rouge.highlight.collapsible,
+  .project-card,
+  .project-card__cover img,
+  .project-card__link,
+  .searchResults li,
+  .profile .profile_inner .button {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .hero-book-cover:hover,
+  .project-card:hover,
+  .project-card:hover .project-card__cover img,
+  .searchResults li:hover,
+  .searchResults li:focus-within {
+    transform: none !important;
   }
 }

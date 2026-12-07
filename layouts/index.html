@@ -5,6 +5,9 @@
 <!-- ─── BANNER ─── -->
 <img src="/images/new_banner.jpg"
      alt="Brooklyn Bridge sketch with network topology lines"
+     width="3771"
+     height="1600"
+     fetchpriority="high"
      class="hero-banner">
 
 <!-- ─── HERO ─── -->
@@ -41,7 +44,7 @@
     I'm <strong style="color:var(--primary);">Viktor Gamov</strong> — I build, break, and explain
     distributed systems. Developer advocate, author of <em>Kafka in Action</em>, and co-host of DevRel Radio.
     I've spent two decades turning complex tech into something humans actually enjoy using.
-    Lately, I've been deep in <a href="https://ai-assisted.engineering/" target="_blank" rel="noopener" style="color:var(--accent-secondary); text-decoration:underline; text-underline-offset:2px;">AI-assisted engineering</a> — agentic frameworks, coding tools, and building workflows where humans and AI actually ship together.
+    Lately, I've been deep in <a href="https://ai-assisted.engineering/" target="_blank" rel="noopener" class="hero-inline-link">AI-assisted engineering</a> — agentic frameworks, coding tools, and building workflows where humans and AI actually ship together.
   </p>
 
   <!-- Social icons -->
@@ -54,7 +57,7 @@
       (dict "url" "https://linkedin.com/in/vikgamov" "title" "LinkedIn" "d" "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z")
     }}
     {{- range $socials }}
-    <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" title="{{ .title }}" class="hero-social">
+    <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" title="{{ .title }}" aria-label="{{ .title }}" class="hero-social">
       <svg width="22" height="22" viewBox="{{ .vb | default "0 0 24 24" }}" fill="currentColor"><path d="{{ .d }}"/></svg>
     </a>
     {{- end }}
@@ -71,7 +74,7 @@
 <section class="hero-section" style="padding:3rem 0 2.5rem; border-bottom:1px solid var(--border);">
   <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1.5rem;">
     <h2 style="font-family:var(--serif); font-size:1.6rem; font-weight:600; color:var(--primary); margin:0;">Recent Posts</h2>
-    <a href="/posts/" style="font-family:var(--sans); font-size:0.85rem; color:var(--accent-secondary); text-decoration:none; font-weight:500;">View all &rarr;</a>
+    <a href="/posts/" class="hero-inline-link" style="font-family:var(--sans); font-size:0.85rem; text-decoration:none; font-weight:500;">View all &rarr;</a>
   </div>
 
   {{- $pages := where site.RegularPages "Type" "in" (site.Params.mainSections | default (slice "posts")) }}
@@ -102,7 +105,7 @@
     <!-- Kafka in Action -->
     <div style="text-align:center;">
       <a href="http://kafkainaction.org" target="_blank" rel="noopener" style="text-decoration:none;">
-        <img src="/images/cover_kafka.jpeg" alt="Kafka in Action book cover" loading="lazy" class="hero-book-cover">
+        <img src="/images/cover_kafka.jpeg" alt="Kafka in Action book cover" width="718" height="900" loading="lazy" class="hero-book-cover">
       </a>
       <h3 style="font-family:var(--serif); font-size:1.1rem; font-weight:600; margin:1rem 0 0.2em; color:var(--primary);">Kafka in Action</h3>
       <p style="font-family:var(--sans); font-size:0.82rem; color:var(--secondary); margin:0 0 0.6em;">Manning Publications</p>
@@ -115,7 +118,7 @@
     <!-- Enterprise Web Development -->
     <div style="text-align:center;">
       <a href="https://www.oreilly.com/library/view/enterprise-web-development/9781449357023/" target="_blank" rel="noopener" style="text-decoration:none;">
-        <img src="/images/cover.png" alt="Enterprise Web Development book cover" loading="lazy" class="hero-book-cover">
+        <img src="/images/cover.png" alt="Enterprise Web Development book cover" width="550" height="722" loading="lazy" class="hero-book-cover">
       </a>
       <h3 style="font-family:var(--serif); font-size:1.1rem; font-weight:600; margin:1rem 0 0.2em; color:var(--primary);">Enterprise Web Development</h3>
       <p style="font-family:var(--sans); font-size:0.82rem; color:var(--secondary); margin:0 0 0.6em;">O'Reilly Media</p>
@@ -134,6 +137,8 @@
   /* Banner — full viewport width, breaking out of .main */
   .hero-banner {
     display: block;
+    height: auto;
+    aspect-ratio: 3771 / 1600;
     max-height: 300px;
     object-fit: cover;
     object-position: center 45%;
@@ -153,24 +158,33 @@
   }
 
   /* Social icons */
-  .hero-social { color: var(--secondary); transition: color 200ms; }
+  .hero-social {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; min-height: 44px;
+    color: var(--secondary); transition: color 200ms;
+  }
   .hero-social:hover { color: var(--primary); }
+  .hero-social:active { color: var(--accent-secondary-active); }
 
   /* CTA buttons */
   .hero-btn-primary {
-    display: inline-block; font-family: var(--sans); font-size: 0.9rem; font-weight: 500;
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-family: var(--sans); font-size: 0.9rem; font-weight: 500;
     padding: 0.55em 1.4em; border-radius: 6px;
     background: var(--accent); color: #fff; text-decoration: none; transition: background 200ms;
   }
   .hero-btn-primary:hover { background: var(--accent-hover); }
+  .hero-btn-primary:active { background: #3730a3; }
 
   .hero-btn-outline {
-    display: inline-block; font-family: var(--sans); font-size: 0.9rem; font-weight: 500;
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-family: var(--sans); font-size: 0.9rem; font-weight: 500;
     padding: 0.55em 1.4em; border-radius: 6px;
     background: transparent; color: var(--primary); text-decoration: none;
     border: 1px solid var(--border); transition: border-color 200ms;
   }
   .hero-btn-outline:hover { border-color: var(--primary); }
+  .hero-btn-outline:active { color: var(--accent-secondary-active); }
 
   /* Book covers — constrain size and center */
   .hero-book-cover {
@@ -180,14 +194,26 @@
     transition: transform 200ms, box-shadow 200ms;
   }
   .hero-book-cover:hover {
-    transform: translateY(-4px);
     box-shadow: 0 8px 30px rgba(0,0,0,0.15), 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-book-cover:hover { transform: translateY(-4px); }
   }
 
   /* Book links */
   .hero-book-link {
     font-family: var(--sans); font-size: 0.8rem; font-weight: 500;
     color: var(--accent-secondary); text-decoration: none;
+  }
+  .hero-book-link:hover,
+  .hero-inline-link:hover { color: var(--accent-secondary-hover); }
+  .hero-book-link:active,
+  .hero-inline-link:active { color: var(--accent-secondary-active); }
+  .hero-inline-link {
+    color: var(--accent-secondary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   /* Badges already use var() — no dark mode override needed */
@@ -197,6 +223,16 @@
     .hero-section h1 { font-size: 2rem !important; }
     #books > div { grid-template-columns: 1fr !important; gap: 2rem !important; }
     .hero-post > a > div { flex-direction: column !important; gap: 0.25rem !important; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-book-cover,
+    .hero-social,
+    .hero-btn-primary,
+    .hero-btn-outline {
+      transition: none !important;
+    }
+    .hero-book-cover:hover { transform: none !important; }
   }
 </style>
 
