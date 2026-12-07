@@ -18,6 +18,15 @@ const defaultFuseOptions = {
     keys: ['title', 'permalink', 'summary', 'content']
 };
 
+const searchIndexFields = ['title', 'content', 'permalink', 'summary'];
+
+const isValidSearchIndex = (data) => Array.isArray(data) && data.every((entry) => (
+    entry !== null
+    && typeof entry === 'object'
+    && !Array.isArray(entry)
+    && searchIndexFields.every((field) => typeof entry[field] === 'string')
+));
+
 const buildFuseOptions = () => {
     if (!params.fuseOpts) {
         return defaultFuseOptions;
@@ -217,6 +226,10 @@ async function initSearch({ restoreFocus = false } = {}) {
         }
 
         const data = await response.json();
+        if (!isValidSearchIndex(data)) {
+            throw new TypeError('Search index has an invalid structure.');
+        }
+
         fuse = new Fuse(data, buildFuseOptions());
         performSearch();
         if (restoreFocus || !sInput.value.trim()) {
