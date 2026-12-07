@@ -38,4 +38,4 @@ CueGlass opens `.txt`, `.rtf` and `.cueflow` files. It keeps your original sourc
 
 ## Getting CueGlass
 
-The source is open under the MIT License. GitHub does not publish app binaries. The signed build is coming to the Mac App Store, and a TestFlight beta comes first; the invitation link will be posted on the [CueGlass page](/cueglass/). A local build from source is unsigned, so macOS may not open it.
+The source is open under the MIT License. GitHub does not publish app binaries. The signed build is coming to the Mac App Store, and the [public TestFlight beta](https://testflight.apple.com/join/hR1cah3r) is open now. A local build from source is unsigned, so macOS may not open it.

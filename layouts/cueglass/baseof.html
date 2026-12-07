@@ -13,6 +13,8 @@
   {{- partial "extend_head.html" . }}
   {{- partial "templates/opengraph.html" . }}
   {{- partial "templates/twitter_cards.html" . }}
+  {{- $tempusCSS := resources.Get "css/tempus.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $tempusCSS.RelPermalink }}" integrity="{{ $tempusCSS.Data.Integrity }}" crossorigin="anonymous">
   {{- $koimaCSS := resources.Get "css/koima.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $koimaCSS.RelPermalink }}" integrity="{{ $koimaCSS.Data.Integrity }}" crossorigin="anonymous">
 </head>

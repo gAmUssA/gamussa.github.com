@@ -230,3 +230,14 @@ svg{flex:none}
 .name-mark a{color:var(--brand-2);text-decoration:none}
 .name-note{padding:28px 0 4px;color:var(--text-3);font-size:14px;line-height:1.5;max-width:60ch}
 .name-note em{color:var(--text-2)}
+
+.tf-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:linear-gradient(135deg,var(--brand-2),#9d7bff);color:#10101a;font-size:17px;font-weight:700;text-decoration:none;box-shadow:0 8px 28px rgb(157 123 255/.35);transition:transform .15s ease,box-shadow .15s ease}
+.tf-button svg{width:20px;height:20px}
+.tf-button:hover{transform:translateY(-1px);box-shadow:0 12px 34px rgb(157 123 255/.5)}
+.tf-button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tf-button.tf-small{min-height:40px;padding:0 18px;font-size:14px;box-shadow:none}
+.plan-grid .tf-button{margin-top:14px}
+@media (prefers-reduced-motion:reduce){.tf-button{transition:none}.tf-button:hover{transform:none}}
+.koima-page a.tf-button,.koima-page a.tf-button:visited{color:#10101a;text-decoration:none}
+.cueglass-page .koima-figure svg{width:100%;max-width:220px;height:auto;fill:#0b0b14;stroke:#c3a8ff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cueglass-page .value-grid article p,.cueglass-page .privacy-promise p{color:#cfcbe8}
