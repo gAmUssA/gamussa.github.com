@@ -94,3 +94,10 @@ The first live verification found that Hugo minification removes redundant
 spaces beside hard line breaks. Hiding those breaks on mobile then joined words.
 The manuscript paragraph and margin note now wrap naturally with CSS width,
 preserving the same text in development, production and assistive reading.
+# Diagram and name additions
+
+The third workflow example shows Notice → Draft → Revise with a return to Draft. The editable D2 source is `diagrams/calliope-writing-loop.d2`; `just diagrams` maps it to `static/images/calliope/writing-loop.svg`. The caption identifies an illustration, and the accompanying Mermaid source describes the same graph. The experimental, opt-in setting is stated beside it.
+
+The name note links to Theoi's collection of classical sources for Calliope, the muse of epic poetry, and the beautiful-voiced etymology. The final sentence is original editorial copy.
+
+Scoped delivery gate: R-02/R-15/R-16/R-36/R-38 PASS, factual origin is sourced, product behavior checked against the extension manifest, no invented claims or em dashes in the additions. R-03/R-25/R-39/R-40 PASS, production output has no overflow at six widths or 200% text; 85 visible text elements meet AA (minimum 5.22:1); new controls meet 44px and SVG has intrinsic dimensions and alt text. R-23/R-26/R-32/R-35 PASS, user requested the diagram; native source disclosure opens and closes by mouse and keyboard, including without JavaScript. R-08/R-22/R-31 PASS, arrows express the writing loop, D2 illustration demonstrates a supported product feature, existing paper palette continues. Untouched blocks retain the full gate above.

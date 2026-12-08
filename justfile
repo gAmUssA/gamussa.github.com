@@ -84,13 +84,17 @@ diagrams:
     count=0
     for f in diagrams/*.d2; do
         name=$(basename "$f" .d2)
-        if [[ "$name" == "when-claude-is-offline" || "$name" == "beyond-ollama-stack" ]]; then
+        if [[ "$name" == "calliope-writing-loop" ]]; then
+            out="static/images/calliope/writing-loop.svg"
+        elif [[ "$name" == "when-claude-is-offline" || "$name" == "beyond-ollama-stack" ]]; then
             out="static/images/${name}.svg"
         else
             out="static/images/workshops/cc-workshop/${name}.svg"
         fi
         mkdir -p "$(dirname "$out")"
-        if [[ "$name" == "beyond-ollama-stack" ]]; then
+        if [[ "$name" == "calliope-writing-loop" ]]; then
+            d2 "$f" "$out"
+        elif [[ "$name" == "beyond-ollama-stack" ]]; then
             d2 --theme 1 --pad 16 "$f" "$out"
         else
             d2 --theme 1 "$f" "$out"
