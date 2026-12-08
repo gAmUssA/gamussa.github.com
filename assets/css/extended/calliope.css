@@ -219,6 +219,7 @@
 .cl-spec-rendered .cl-task-list { list-style: none; padding-left: 0; }
 .cl-task-list li { display: flex; gap: 0.6rem; }
 .cl-task-list span { color: var(--cl-green); }
+.cl-task-list s { color: var(--cl-muted); text-decoration-thickness: 1px; }
 .cl-example-source { margin-top: 1.5rem; border-top: 1px solid var(--cl-line); }
 .cl-example-source summary { min-height: 44px; padding-block: 0.75rem; font-size: 0.875rem; }
 .cl-example-source summary:hover { text-decoration: underline; }

@@ -104,7 +104,7 @@ Scoped delivery gate: R-02/R-15/R-16/R-36/R-38 PASS, factual origin is sourced, 
 
 ## Agent-written specifications and theme downloads
 
-The user requested a concrete spec-driven example: PRD, design elements, then tasks. A sample reading-list specification demonstrates those document sections, with its Markdown available through a native disclosure. It is labeled an illustration. The surrounding copy describes reading files written by a coding assistant; it does not imply that Calliope generates text or integrates with an AI service.
+The user requested a concrete spec-driven example: PRD, design elements, then tasks. A sample reading-list specification demonstrates those document sections, with its Markdown available through a native disclosure. Two completed tasks have checked boxes, accessible completion labels and strikethrough; the remaining task stays open. Markdown uses matching `[x]` and `[ ]` states. It is labeled an illustration. The surrounding copy describes reading files written by a coding assistant; it does not imply that Calliope generates text or integrates with an AI service.
 
 Calliope Paper 1.0.0 uses the page palette in a standalone VS Code color theme. The VSIX is the `calliope-paper-vsix` artifact from [Calliope CI run 48002335037](https://github.com/gAmUssA/calliope-md/actions/runs/48002335037), commit `57e2737fa905aec42a0d8f9fb9c339717fdafb9b`, merged by PR 15. Its source is `themes/calliope-paper/` in that repository. The website's JSON is byte-identical to the theme JSON inside the VSIX. The user explicitly requested downloadable files on this site; retain these versioned URLs when adding later releases.
 
