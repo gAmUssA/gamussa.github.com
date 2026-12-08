@@ -16,7 +16,7 @@ enableRobotsTXT = true
   # Footnote for the name "Koima": an asterisk after its first mention on
   # /koima/ links to this line in the footer. Empty hides both. Markdown ok.
   koimaNameNote = "Koima, from the Greek *κοιμάμαι*, “to sleep”. Rest, perfectly timed."
-  description = "Crash Course In Kafka Brain Surgery — insinuation and speculations"
+  description = "Streaming to the Brain. Viktor Gamov on Kafka, distributed systems, and building software with AI."
   author = "Viktor Gamov"
   defaultTheme = "light"
   ShowReadingTime = true

@@ -1,54 +1,30 @@
 {{- define "main" }}
 
-{{/* gamov.io — Custom Homepage */}}
-
-<!-- ─── BANNER ─── -->
-<img src="/images/home/brooklyn-engineering-hero.jpg"
-     alt="Brooklyn Bridge in navy ink, with orange event-stream marks and sage water"
+<section class="home-hero" aria-labelledby="home-heading">
+  <img src="/images/home/ewr-united-hero.jpg"
+     alt="Generated EWR terminal view at blue hour, with a United globe on the aircraft tail and Manhattan on the distant horizon"
      width="2400"
-     height="600"
+     height="800"
      fetchpriority="high"
-     class="hero-banner">
+     class="home-hero-artwork">
 
-<!-- ─── HERO ─── -->
-<section class="hero-section" style="text-align:center; padding:2rem 0 3rem; border-bottom:1px solid var(--border);">
+  <h1 id="home-heading">Streaming to the Brain</h1>
 
-  <h1 style="font-family:var(--serif); font-size:2.8rem; font-weight:700; line-height:1.15; color:var(--primary); margin:0 0 0.35em; letter-spacing:-0.015em;">
-    Crash Course In<br>Kafka Brain Surgery</h1>
-
-  <p style="font-family:var(--serif); font-style:italic; font-size:1.15rem; color:var(--secondary); margin:0 0 1.6rem;">
-    insinuation and speculations</p>
-
-  <!-- Credential badges -->
-  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.5rem; margin-bottom:1.8rem;">
-    <span class="hero-badge">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-      Java Champion
-    </span>
-    <span class="hero-badge">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
-      Conference Speaker
-    </span>
-    <span class="hero-badge">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-      Published Author
-    </span>
-    <span class="hero-badge">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.4"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.4"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
-      Podcast Host
-    </span>
-  </div>
-
-  <!-- Intro -->
-  <p style="font-family:var(--serif); font-size:1.1rem; line-height:1.7; color:var(--secondary); max-width:600px; margin:0 auto 2rem;">
-    I'm <strong style="color:var(--primary);">Viktor Gamov</strong> — I build, break, and explain
-    distributed systems. Developer advocate, author of <em>Kafka in Action</em>, and co-host of DevRel Radio.
-    I've spent two decades turning complex tech into something humans actually enjoy using.
-    Lately, I've been deep in <a href="https://ai-assisted.engineering/" target="_blank" rel="noopener" class="hero-inline-link">AI-assisted engineering</a> — agentic frameworks, coding tools, and building workflows where humans and AI actually ship together.
+  <p class="home-hero-intro">
+    I'm <strong>Viktor Gamov</strong>. I build distributed systems and write about
+    what I learn, from Kafka to
+    <a href="https://ai-assisted.engineering/" target="_blank" rel="noopener noreferrer">AI-assisted engineering</a>.
   </p>
 
-  <!-- Social icons -->
-  <div style="display:flex; justify-content:center; gap:1rem; margin-bottom:1.5rem;">
+  <p class="home-hero-bio">Java Champion. Co-author of <a href="#books"><em>Kafka in Action</em></a>.
+    Co-host of DevRel Radio.</p>
+
+  <div class="home-hero-actions">
+    <a href="/posts/" class="home-hero-primary">Read the blog</a>
+    <a href="https://speaking.gamov.io" target="_blank" rel="noopener noreferrer" class="home-hero-secondary">Speaking &amp; talks</a>
+  </div>
+
+  <div class="home-hero-socials">
     {{- $socials := slice
       (dict "url" "https://github.com/gamussa" "title" "GitHub" "d" "M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z")
       (dict "url" "https://twitter.com/gAmUssA" "title" "X / Twitter" "d" "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z")
@@ -63,11 +39,6 @@
     {{- end }}
   </div>
 
-  <!-- CTA buttons -->
-  <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
-    <a href="/posts/" class="hero-btn-primary">Read the Blog</a>
-    <a href="https://speaking.gamov.io" target="_blank" rel="noopener" class="hero-btn-outline">Speaking &amp; Talks</a>
-  </div>
 </section>
 
 <!-- ─── RECENT POSTS ─── -->
@@ -134,62 +105,6 @@
 <style>
   .profile { display: none !important; }
 
-  /* Banner — full viewport width, breaking out of .main */
-  .hero-banner {
-    display: block;
-    height: auto;
-    aspect-ratio: 4 / 1;
-    max-height: 420px;
-    object-fit: cover;
-    object-position: center;
-    /* Break out: 50% of .main puts us at center of viewport, then go full width */
-    width: 100vw !important;
-    max-width: none !important;
-    margin-left: calc(-50vw + 50%) !important;
-  }
-
-  @media (max-width: 768px) {
-    .hero-banner { aspect-ratio: 21 / 9; }
-  }
-
-  /* Badges — muted, uniform */
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 0.35em;
-    font-family: var(--sans); font-size: 0.82rem; font-weight: 500;
-    letter-spacing: 0.02em; padding: 0.35em 0.9em; border-radius: 100px;
-    background: transparent; color: var(--secondary);
-    border: 1px solid var(--border);
-  }
-
-  /* Social icons */
-  .hero-social {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 44px; min-height: 44px;
-    color: var(--secondary); transition: color 200ms;
-  }
-  .hero-social:hover { color: var(--primary); }
-  .hero-social:active { color: var(--accent-secondary-active); }
-
-  /* CTA buttons */
-  .hero-btn-primary {
-    display: inline-flex; align-items: center; min-height: 44px;
-    font-family: var(--sans); font-size: 0.9rem; font-weight: 500;
-    padding: 0.55em 1.4em; border-radius: 6px;
-    background: var(--accent); color: #fff; text-decoration: none; transition: background 200ms;
-  }
-  .hero-btn-primary:hover { background: var(--accent-hover); }
-  .hero-btn-primary:active { background: #3730a3; }
-
-  .hero-btn-outline {
-    display: inline-flex; align-items: center; min-height: 44px;
-    font-family: var(--sans); font-size: 0.9rem; font-weight: 500;
-    padding: 0.55em 1.4em; border-radius: 6px;
-    background: transparent; color: var(--primary); text-decoration: none;
-    border: 1px solid var(--border); transition: border-color 200ms;
-  }
-  .hero-btn-outline:hover { border-color: var(--primary); }
-  .hero-btn-outline:active { color: var(--accent-secondary-active); }
-
   /* Book covers — constrain size and center */
   .hero-book-cover {
     width: 180px; height: auto; border-radius: 8px;
@@ -220,20 +135,14 @@
     text-underline-offset: 2px;
   }
 
-  /* Badges already use var() — no dark mode override needed */
-
   /* Responsive */
   @media (max-width: 640px) {
-    .hero-section h1 { font-size: 2rem !important; }
     #books > div { grid-template-columns: 1fr !important; gap: 2rem !important; }
     .hero-post > a > div { flex-direction: column !important; gap: 0.25rem !important; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-book-cover,
-    .hero-social,
-    .hero-btn-primary,
-    .hero-btn-outline {
+    .hero-book-cover {
       transition: none !important;
     }
     .hero-book-cover:hover { transform: none !important; }

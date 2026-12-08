@@ -1,5 +1,10 @@
 ---
-title: "gamov.io"
+title: "Streaming to the Brain"
+description: "Viktor Gamov on Kafka, distributed systems, and building software with AI."
+cover:
+  image: "/images/og/home-ewr-united.jpg"
+  alt: "Generated EWR terminal view with a United aircraft and distant Manhattan skyline"
+  hidden: true
 ---
 
 > *"...And as always, have a nice day!"*
