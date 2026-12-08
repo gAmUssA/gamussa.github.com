@@ -1,7 +1,7 @@
 ---
-title: "Calliope — Hybrid Markdown Editor"
-description: "VS Code extension bringing Ulysses-style inline Markdown rendering to your editor. Write in Markdown, see it rendered — syntax hides until you need it."
-externalURL: "https://marketplace.visualstudio.com/items?itemName=vikgamov.calliope-md"
+title: "Calliope | Hybrid Markdown Editor"
+description: "A writing companion for VS Code. Render Markdown inline, fold callouts, and connect your notes with Wikilinks."
+externalURL: "https://gamov.io/calliope/"
 github: "https://github.com/gamussa/calliope-md"
 weight: 40
 cover:
