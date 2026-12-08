@@ -84,13 +84,17 @@ diagrams:
     count=0
     for f in diagrams/*.d2; do
         name=$(basename "$f" .d2)
-        if [[ "$name" == "when-claude-is-offline" ]]; then
+        if [[ "$name" == "when-claude-is-offline" || "$name" == "beyond-ollama-stack" ]]; then
             out="static/images/${name}.svg"
         else
             out="static/images/workshops/cc-workshop/${name}.svg"
         fi
         mkdir -p "$(dirname "$out")"
-        d2 --theme 1 "$f" "$out"
+        if [[ "$name" == "beyond-ollama-stack" ]]; then
+            d2 --theme 1 --pad 16 "$f" "$out"
+        else
+            d2 --theme 1 "$f" "$out"
+        fi
         count=$((count + 1))
     done
     echo "Rendered $count diagrams"

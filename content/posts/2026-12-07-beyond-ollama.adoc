@@ -43,6 +43,9 @@ Pi is the coding agent: it reads files, edits code, and runs commands.
 The model supplies the decisions and generated code; an inference engine runs that model locally.
 Keeping pi the same makes the results useful for choosing a setup I can use in that workflow.
 
+.One local setup: pi sends prompts to oMLX, which runs Inkling. Tool-call requests return to pi for execution.
+image::beyond-ollama-stack.svg[Three-layer diagram: pi executes tools and sends prompts and tool results to oMLX; oMLX runs Inkling and returns generated text and tool-call requests to pi, width=640]
+
 The completed comparison covers Qwen4-35B-A3B on oMLX, Inkling 2 Mini on both oMLX and MTPLX, and Flint 1.1 on rec.
 I repeated the tasks up to three times per setup.
 These combinations also differ in quantization and configured context, so the numbers describe complete setups.

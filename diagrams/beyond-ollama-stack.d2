@@ -1,0 +1,41 @@
+direction: down
+
+agent: "pi\nAgent / harness\nReads files, edits code, runs tests" {
+  style.fill: "#F7EACB"
+  style.stroke: "#152B38"
+  style.font-color: "#152B38"
+  style.font-size: 22
+  style.border-radius: 8
+}
+
+engine: "oMLX\nInference engine\nLoads weights and serves the model" {
+  style.fill: "#152B38"
+  style.stroke: "#152B38"
+  style.font-color: "#FFF4D6"
+  style.font-size: 22
+  style.border-radius: 8
+}
+
+model: "Inkling\nModel\nGenerates text and tool-call requests" {
+  style.fill: "#DCE5C0"
+  style.stroke: "#152B38"
+  style.font-color: "#152B38"
+  style.font-size: 22
+  style.border-radius: 8
+}
+
+agent -> engine: "Prompts + tool results" {
+  style.stroke: "#B34512"
+  style.font-color: "#152B38"
+  style.font-size: 20
+}
+engine -> agent: "Text + tool-call requests" {
+  style.stroke: "#B34512"
+  style.font-color: "#152B38"
+  style.font-size: 20
+}
+engine <-> model: "Runs inference" {
+  style.stroke: "#152B38"
+  style.font-color: "#152B38"
+  style.font-size: 20
+}
