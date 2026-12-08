@@ -7,8 +7,8 @@ slug: "beyond-ollama"
 description: "What local coding agents can do in real repositories: hidden tests, SwiftUI and Rust apps, and the setup I use when frontier-model access runs out."
 og_title: "Putting local coding models to work"
 cover:
-  image: "images/og/beyond-ollama.png"
-  alt: "Putting local coding models to work — Viktor Gamov"
+  image: "images/og/beyond-ollama-illustrated.jpg"
+  alt: "Local models. Real code. An illustrated desktop coding workstation with a passing test."
 ---
 
 [discrete]
