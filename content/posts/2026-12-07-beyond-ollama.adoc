@@ -1,0 +1,187 @@
+---
+title: "Putting local coding models to work"
+date: 2026-12-07
+author: "Viktor Gamov"
+tags: ["AI", "Local AI", "Coding Agents", "Benchmarks"]
+slug: "beyond-ollama"
+description: "What local coding agents can do in real repositories: hidden tests, SwiftUI and Rust apps, and the setup I use when frontier-model access runs out."
+og_title: "Putting local coding models to work"
+cover:
+  image: "images/og/beyond-ollama.png"
+  alt: "Putting local coding models to work — Viktor Gamov"
+---
+
+[discrete]
+== TLDR
+
+* My fastest-decoding setup needed five or six attempts and about 36 minutes to finish a Flappy Bird task.
+* Qwen4 passed the visible shop tests and still missed two hidden tests in every run of the latest suite.
+* I'm starting to give local models implementation and test-writing work, while keeping frontier agents available for review, architecture, and feature research.
+
+Over the past couple of months, I've been building and shipping apps.
+https://apps.apple.com/us/app/tempus-world-clock/id6757654219[Tempus], my world clock app, and https://apps.apple.com/us/app/koima/id6790511430[Koima], my power-nap app, are in the App Store.
+https://marketplace.visualstudio.com/items?itemName=vikgamov.calliope-md[Calliope], my Markdown editor extension, is on the VS Code Marketplace.
+I also continue to build stream-processing applications and agents with LangChain4j, Quarkus, and Flink.
+
+Frontier coding agents helped me develop those projects.
+I've only recently started using the pi harness with local models to write code.
+I'm still figuring out how much of my development work I can move onto my own machine.
+
+I want a locally run open-weight model that can fix a shell script or change some Swift code when I've used up my frontier-model allowance.
+I'd like to keep doing that work offline, too.
+
+I've also grown tired of social feeds full of raw model numbers.
+A tokens-per-second result doesn't tell me whether an agent can find the code that needs changing, edit it correctly, and run the tests.
+
+In https://gamov.io/posts/when-claude-is-offline/[When Claude Is Offline], getting a local model to use tools and write FizzBuzz was enough to establish that the setup worked.
+This time, I wanted to give it work closer to my projects.
+
+== Give it a repository
+
+The https://gamov.io/agent-bench/bench-results/local-engines-suite[latest benchmark suite] runs eight tasks through pi on one Mac Studio M5 Max with 64 GB of memory.
+Pi is the coding agent: it reads files, edits code, and runs commands.
+The model supplies the decisions and generated code; an inference engine runs that model locally.
+Keeping pi the same makes the results useful for choosing a setup I can use in that workflow.
+
+The completed comparison covers Qwen4-35B-A3B on oMLX, Inkling 2 Mini on both oMLX and MTPLX, and Flint 1.1 on rec.
+I repeated the tasks up to three times per setup.
+These combinations also differ in quantization and configured context, so the numbers describe complete setups.
+They don't isolate engine performance across the board.
+
+The tasks include fixing existing packages and building small applications.
+For the package fixes, the agent can run visible tests while it works, then a separate set of hidden tests checks the result.
+A failed application check triggers another round of work.
+I care about the time until those checks pass, including the repair rounds.
+
+The language choices connect to my own work.
+An https://gamov.io/agent-bench/bench-results/qwen4-vs-inkling[earlier Qwen4 and Inkling comparison] included Java, Kotlin, and Swift code-generation checks through Ollama.
+All 18 runs compiled and printed the expected output.
+Each language had one prompt, though; that gives me a starting point, and says very little about a complicated Quarkus service.
+The newer suite's SwiftUI weather app pushes further because the agent has to drive the build and produce an application with a window and live weather data.
+
+.The SwiftUI weather app built by Inkling on oMLX in the first repetition. The weather shown is from the benchmark run.
+image::beyond-ollama/weather-inkling.webp[SwiftUI weather app showing Berlin conditions and a seven-day forecast, width=420]
+
+Existing repositories create another problem before the agent writes anything: it has to find the right file.
+The monorepo task buries a Python storefront-pricing bug among about 120,000 tokens of similar-looking modules.
+Its prompt tells the agent to find the code the tests exercise and leave the tests alone.
+All four completed setups passed the six hidden checks in all three repetitions.
+
+That interests me because a Swift fix or a change in a Java project often starts with repository navigation.
+The relevant code may occupy a small part of the checkout.
+This test gives me evidence that the agents can locate it among decoys.
+It doesn't establish that a model understands every file in an arbitrary large repository.
+The configured context was 64k for Qwen4 and 256k for Inkling and Flint, so the repository wasn't larger than every model's context window, either.
+
+== Fast tokens can still mean a long wait
+
+Flint on rec decoded at about 225 tokens per second in this suite, compared with about 120 for Qwen4 on oMLX.
+If I stopped measuring there, Flint would look like the obvious choice for getting code written quickly.
+
+Then I look at the Flappy Bird task.
+Flint's median completion time was roughly 36 minutes, with five or six rounds needed to pass the checks.
+Qwen4's median was about three minutes.
+With a median of 132,151 output tokens against Qwen4's 7,581, Flint had much more text to generate across those attempts.
+
+On the small ledger repair, it passed all the hidden tests and had the fastest median time, 16 seconds.
+I'd consider it for that kind of bounded fix.
+I wouldn't choose it for an app-building task based on decode speed alone.
+
+Qwen4 introduces a different complication.
+It was quickest on several application tasks, but on the shop package it passed only four of six hidden tests in every repetition.
+The visible tests passed.
+If my workflow stopped at the tests the agent could see, I'd accept a change that still had incorrect behavior.
+
+This is why independent acceptance checks belong in my software factory.
+The agent can write tests as part of a change, but I still need checks that don't come entirely from the same attempt to solve the problem.
+For my own projects, that means preserving existing tests and reviewing whether new ones exercise the behavior I asked for.
+
+== Why I picked Inkling for the local default
+
+Inkling 2 Mini on oMLX passed every hidden test in the suite and all 12 application-contest runs.
+That makes it my local default for this next stage of experimentation.
+I still want the diff reviewed.
+These are a small number of bounded tasks on one machine, and the shop results already show how easily a passing visible suite can hide a mistake.
+
+The Rust-backed Benford visualizer is a useful example of the work I want a local agent to handle.
+The prompt requires a backend that parses numbers and calculates statistics, plus an HTML page that calls its API and draws the results.
+The page can't quietly calculate everything itself: the checks call the server directly and inspect the browser's result.
+
+On that task, Inkling on oMLX finished in about six minutes, compared with roughly half an hour for Qwen4.
+Those are the report's medians after the first repetition's gate corrections.
+
+.Inkling's Rust-backed Benford visualizer in the first repetition. The checks exercise the API and browser behavior; the screenshot shows the resulting interface.
+image::beyond-ollama/benford-rust-inkling.webp[Benford visualizer with a chart and statistics produced by the Rust backend, width=640]
+
+I also tried Inkling through MTPLX.
+The run-to-run variation was large enough that this small comparison didn't give me a convincing reason to switch from oMLX.
+
+I'll probably keep using frontier agents for review, architecture, and researching features.
+I think local models can already handle implementation and tests in frameworks I know.
+The benchmark supports trying that workflow; it hasn't measured an entire offline software factory or compared it against the frontier agents that helped build my apps.
+
+== Make the local agent easy to start
+
+The benchmark decisions are now in my https://github.com/gAmUssA/dotfiles/blob/main/zsh_custom/local-models.zsh[dotfile launchers].
+With those helpers loaded and the models configured, I can open a project and run `inkling` or `qwen4`.
+Both start pi through oMLX.
+They're my shell functions, so installing pi alone won't give you those commands.
+
+The shared function does the preparation before starting the agent:
+
+[source,zsh,options=unbreakable]
+----
+_omlx-pi() {
+  local model=$1; shift
+  local-engines-stop omlx
+  _omlx-up || return
+  local-swap
+  pi --provider omlx --model "$model" "$@"
+}
+----
+
+`local-engines-stop omlx` stops the competing rec and MTPLX engines that the helper knows about.
+`_omlx-up` checks the local models endpoint and starts the oMLX app if necessary.
+Before pi starts, `local-swap` reports swap usage in GB.
+The model weights and pi provider configuration must already be present.
+
+That preparation comes from a problem in the benchmark runs.
+Leaving another engine running pushed swap usage up, so a slow result could include competition for memory.
+My helper warns above 12 GB of swap, a threshold from these runs on this machine.
+It isn't a general performance rule for every Mac.
+
+Flint still took a long time on the application tasks after reruns with cleaner memory conditions.
+I don't have a complete explanation for its swap spikes.
+Stopping competing engines removes one source of interference without explaining all of the behavior.
+
+The quick-question pop-up survived the changes too.
+My `ask` helper defaults to Inkling and resumes a separate conversation for each model.
+In Rex I open it with Ctrl+Space, then `a`; the tmux menu is still on prefix, then `a`.
+That helper disables tools, project context, skills, extensions, and MCP.
+For editing a repository, I use the coding launcher instead.
+
+== Before I count on it offline
+
+The weather task calls a live API, so the suite as a whole wasn't an offline test.
+Running inference locally doesn't make that weather service available without a connection.
+The Rust task has a more useful constraint for this purpose: it requires only the standard library and an offline build.
+Its HTML page is self-contained, with no external requests.
+
+[source,bash,options=unbreakable]
+----
+cargo build --release --offline \
+  --manifest-path backend/Cargo.toml
+----
+
+For my own development, I need to prepare more than the model weights.
+The toolchain and project dependencies have to be available, along with any documentation I expect the agent to consult.
+A Java project that still needs to download artifacts won't build just because its coding agent runs locally.
+Tests that call external services need a local substitute or a deliberately limited offline scope.
+
+Before relying on this away from a connection, I'd run the specific project's build and tests with networking disabled.
+That is still work I need to validate for each project.
+Hitting a frontier usage limit is a different situation: the internet may work fine, and I can keep using online documentation while local inference handles the code changes.
+
+If you're trying this for your own work, take one small bug with an existing test and run it through a local agent.
+The https://github.com/gAmUssA/agent-bench[benchmark repository] has the prompts and checks if you want to reproduce my tasks first.
+Then try a change in your own codebase, keep the acceptance tests separate, and record how much correction the agent needed before you'd accept its diff.
