@@ -2,6 +2,8 @@
 
 Personal blog powered by [Hugo](https://gohugo.io/) with the [PaperMod](https://github.com/adityatelange/hugo-PaperMod) theme.
 
+Repository instructions for coding and writing agents are in [AGENTS.md](AGENTS.md).
+
 ## Local Development
 
 ```bash
