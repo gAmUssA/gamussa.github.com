@@ -109,3 +109,12 @@
 @media (max-width: 640px) {
   .home-hero .home-hero-artwork { margin-bottom: 1.5rem; }
 }
+
+@media (min-width: 1100px) {
+  .home-hero .home-hero-artwork {
+    --home-art-width: min(1200px, calc(100vw - 4rem));
+    width: var(--home-art-width);
+    max-width: none;
+    margin-inline: calc((100% - var(--home-art-width)) / 2);
+  }
+}
