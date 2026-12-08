@@ -101,3 +101,35 @@ The third workflow example shows Notice → Draft → Revise with a return to Dr
 The name note links to Theoi's collection of classical sources for Calliope, the muse of epic poetry, and the beautiful-voiced etymology. The final sentence is original editorial copy.
 
 Scoped delivery gate: R-02/R-15/R-16/R-36/R-38 PASS, factual origin is sourced, product behavior checked against the extension manifest, no invented claims or em dashes in the additions. R-03/R-25/R-39/R-40 PASS, production output has no overflow at six widths or 200% text; 85 visible text elements meet AA (minimum 5.22:1); new controls meet 44px and SVG has intrinsic dimensions and alt text. R-23/R-26/R-32/R-35 PASS, user requested the diagram; native source disclosure opens and closes by mouse and keyboard, including without JavaScript. R-08/R-22/R-31 PASS, arrows express the writing loop, D2 illustration demonstrates a supported product feature, existing paper palette continues. Untouched blocks retain the full gate above.
+
+## Agent-written specifications and theme downloads
+
+The user requested a concrete spec-driven example: PRD, design elements, then tasks. A sample reading-list specification demonstrates those document sections, with its Markdown available through a native disclosure. Two completed tasks have checked boxes, accessible completion labels and strikethrough; the remaining task stays open. Markdown uses matching `[x]` and `[ ]` states. It is labeled an illustration. The surrounding copy describes reading files written by a coding assistant; it does not imply that Calliope generates text or integrates with an AI service.
+
+Calliope Paper 1.0.0 uses the page palette in a standalone VS Code color theme. The VSIX is the `calliope-paper-vsix` artifact from [Calliope CI run 48003359232](https://github.com/gAmUssA/calliope-md/actions/runs/48003359232), commit `68cfc5923a5b97e9a12c2803db351fbe01e00edc`, after PRs 15 and 16. PR 16 fixes a source link rewritten by vsce in the packaged README before this initial website release. Its source is `themes/calliope-paper/` in that repository. The website's JSON is byte-identical to the theme JSON inside the VSIX. The user explicitly requested downloadable files on this site; retain these versioned URLs when adding later releases.
+
+| Download | SHA-256 |
+| --- | --- |
+| `calliope-paper-1.0.0.vsix` | `c93c2468851b65cbba0734db2cc995360aaed41c3d77c24f91fb86c9f1e90a9e` |
+| `calliope-paper-1.0.0.json` | `44777afe199665036438f4987cb0bc884086550882c41d45d31cd0adeeee7ad2` |
+
+Scoped delivery gate for these additions:
+
+- R-02/R-15/R-16/R-36/R-38 PASS: specific PRD/design/task example, factual install instructions, sample label, no invented product features or em dashes.
+- R-03/R-25/R-39 PASS: production Chromium checks at 320–1920px, 200% text and keyboard pass; 126 visible text elements meet AA after the copy pass, minimum 5.22:1. Native source disclosure works without JavaScript; controls meet 44px targets and visible focus.
+- R-23/R-26/R-32/R-35 PASS: requested example and download section implemented. Browser clicked both downloads and compared exact bytes with the committed assets; source and origin links navigate successfully. Theme VSIX installs and registers in an isolated VS Code profile; all 251 Calliope tests, including theme contrast tests, pass.
+- R-06/R-14/R-20/R-29/R-31 PASS: existing manuscript typography presents a document; prose and installation instructions use the same site palette and spacing. The theme does not change user fonts. Desktop section screenshots and the responsive page were inspected.
+- R-27/R-34/R-40 PASS: static, immediately available documents and same-origin download files; native browser download behavior, no asynchronous app state or theme toggle. No new media or third-party scripts.
+- Liveliness and C-1..C-5 PASS: the existing ENERGY 2 / RHYTHM 3 / MOTION 1 direction continues, with a readable manuscript as the example's focal point and direct download controls. Untouched blocks retain the full gate above.
+
+## Public copy review
+
+Applied the installed blog-writer scoped-edit procedure and antislop-copywriting while revising the page. Assignment mode: product explanation. No personal identity is selected for this project; formal voice calibration is not applicable. The user's conversation supplies the assignment evidence: writing-inspired design, poetic name origin, diagrams, a matching downloadable theme, and reading agent-written PRDs with design notes and tasks.
+
+Author preservation: pass. The user's argument that an agent can write Markdown while a person deserves to read it comfortably remains in “Your agent writes Markdown. Make it a pleasure to read.” The PRD, Design and Tasks sequence remains in the example, with completed tasks struck through. The requested poetic name remains “Calliope, the beautiful-voiced,” supported by the linked origin source.
+
+Manual anti-pattern review: complete. Pass 1 removed the sample's “A walk. A conversation. An idea worth keeping.” fragment chain and replaced it with “A conversation on a walk can leave you with an idea worth keeping.” Pass 2 checked adjacent sentence structures and the feature examples, PRD requirements, design list, task list and installation steps. Removed the tautological heading/emphasis pair; retained parallel instructions in the actual task and installation lists because they express distinct actions. Pass 3 preserved the reading-first product argument and concrete examples without adding personal anecdotes or an AI integration. The origin note now ends at the sourced etymology rather than an editorial closing slogan.
+
+Paragraph continuity: pass. The agent section moves from generating specification files to reviewing requirements, then editing and checking off work in the same document. The prose-level theme-explicitness audit removed the repeated claim that Markdown stays Markdown from the ownership section. Revisions are limited to the identified passages; product controls, examples and the literary design remain.
+
+Mechanical sweep: clean on the final page copy, extracted with paragraph boundaries from the template; no assistant-chatter candidates. Ran final mode on the theme README too: one contextual #14 sentence-length hit is retained. “Requires VS Code 1.96 or later. The theme works on its own or with Calliope. It styles the editor, workbench, terminal, Markdown, and source code.” states three distinct installation facts. The 6/9/10-word count does not obscure their relationship, so changing it would only satisfy arithmetic. All required findings are resolved. The scanner's coverage is partial; the manual review is a separate check.
