@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Calliope. Stay with the words.</title>
+  <desc id="description">A writing companion for VS Code. A cream and ink book-jacket design with an oversized italic C on a forest-green cover.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Lora:ital,wght@0,400;0,500;1,400&amp;display=block');
+    .serif { font-family: 'Lora', Georgia, serif; font-weight: 400; }
+    .sans { font-family: 'Inter', sans-serif; font-weight: 400; }
+  </style>
+  <rect width="1200" height="630" fill="#f5f2ea"/>
+  <path d="M64 128H700" stroke="#d9d7cd"/>
+  <text x="64" y="91" class="serif" font-size="44" fill="#282d29">Calliope<tspan fill="#913f33">.</tspan></text>
+  <text x="64" y="266" class="serif" font-size="96" letter-spacing="-3" fill="#282d29">Stay with</text>
+  <text x="59" y="376" class="serif" font-size="108" font-style="italic" letter-spacing="-4" fill="#913f33">the words.</text>
+  <text x="66" y="445" class="sans" font-size="25" fill="#282d29">A writing companion for VS Code</text>
+  <text x="66" y="565" class="sans" font-size="21" fill="#60635b">gamov.io/calliope</text>
+  <g transform="rotate(7 1010 315)">
+    <rect x="802" y="-51" width="410" height="744" fill="#d9d7cd"/>
+    <rect x="785" y="-60" width="410" height="744" fill="#fffdf8"/>
+    <path d="M1187 -60V684M1191 -60V684" stroke="#d9d7cd"/>
+    <rect x="769" y="-60" width="410" height="744" fill="#293d33"/>
+    <path d="M789 -60V684" stroke="#48614f" stroke-width="2"/>
+    <path d="M824 85H1127M824 536H1127" stroke="#718576"/>
+    <path d="M1067 -60H1101V126L1084 113L1067 126Z" fill="#b96b55"/>
+    <text x="828" y="414" class="serif" font-size="350" font-style="italic" fill="#f5f2ea">C</text>
+    <text x="975" y="488" class="serif" text-anchor="middle" font-size="25" font-style="italic" fill="#f5f2ea">the beautiful-voiced.</text>
+  </g>
+</svg>
