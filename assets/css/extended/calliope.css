@@ -148,7 +148,6 @@
 .cl-demo-note { padding: 0.85rem 1rem; border-left: 3px solid #48614f; background: #eef1e9; font-size: 0.9375rem; }
 .cl-note-title { margin-bottom: 0.2rem !important; font-weight: 600; }
 .cl-manuscript-end { margin-top: 1.25rem !important; }
-.cl-wide-only { display: none; }
 .cl-source {
   min-height: 25rem;
   white-space: pre-wrap;
@@ -160,7 +159,6 @@
 .cl-demo figcaption span { display: block; margin-top: 0.15rem; font-size: 0.8125rem; }
 .cl-reading { display: grid; gap: 2rem; padding-block: 3rem 4rem; border-top: 1px solid var(--cl-line); }
 .cl-margin-note { color: var(--cl-accent); font: italic 1.2rem/1.55 Lora, Georgia, serif; }
-.cl-margin-note br { display: none; }
 .cl-reading h2 { margin-bottom: 1.3rem; font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1.2; letter-spacing: -0.045em; }
 .cl-reading p + p { margin-top: 0.9rem; }
 .cl-syntax-study { align-self: center; padding: 1.75rem 0 0; border-top: 1px solid var(--cl-line); }
@@ -240,11 +238,10 @@
   .cl-hero { grid-template-columns: 0.95fr 1.05fr; align-items: center; gap: 4.5rem; padding-block: 5rem 6rem; }
   .cl-hero-copy { padding-bottom: 2.75rem; }
   .cl-hero-actions { align-items: flex-start; flex-direction: column; gap: 0.5rem; }
-  .cl-wide-only { display: initial; }
   .cl-manuscript { padding: 2.5rem 2.25rem; }
   .cl-reading { grid-template-columns: 0.6fr 1.25fr 1fr; gap: 3.5rem; padding-block: 4.5rem 5.5rem; }
   .cl-margin-note { grid-column: auto; padding-top: 0.4rem; }
-  .cl-margin-note br { display: initial; }
+  .cl-margin-note span { display: block; max-width: 14ch; }
   .cl-syntax-study { border-left: 1px solid var(--cl-line); padding-left: 2.5rem; }
   .cl-section-heading { margin-bottom: 4rem; }
   .cl-notebook-layout, .cl-connected-layout { gap: 7rem; }

@@ -89,3 +89,8 @@ project image. The projects listing links to `/calliope/`.
 
 Lighthouse and field Core Web Vitals were not measured. No performance score
 or security/compliance claim is made.
+
+The first live verification found that Hugo minification removes redundant
+spaces beside hard line breaks. Hiding those breaks on mobile then joined words.
+The manuscript paragraph and margin note now wrap naturally with CSS width,
+preserving the same text in development, production and assistive reading.
