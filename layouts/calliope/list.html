@@ -1,0 +1,148 @@
+{{ define "main" }}
+<a class="cl-skip" href="#main-content">Skip to content</a>
+<header class="cl-header cl-wrap">
+  <a class="cl-wordmark" href="{{ .RelPermalink }}" aria-label="Calliope home">Calliope<span aria-hidden="true">.</span></a>
+  <nav aria-label="Calliope">
+    <a class="cl-nav-section" href="#editor">The editor</a>
+    <a class="cl-nav-section" href="#workflow">Your workflow</a>
+    <a class="cl-nav-install" href="#install">Install Calliope</a>
+  </nav>
+</header>
+
+<main id="main-content" tabindex="-1">
+  <section class="cl-hero cl-wrap" aria-labelledby="hero-title">
+    <div class="cl-hero-copy">
+      <p class="cl-kicker">A writing companion for VS Code</p>
+      <h1 id="hero-title">Stay with<br><em>the words.</em></h1>
+      <p class="cl-lede">Calliope renders Markdown right where you write. Your headings, notes, and links take shape as the syntax steps out of the way.</p>
+      <div class="cl-hero-actions">
+        <a class="cl-button" href="https://marketplace.visualstudio.com/items?itemName=vikgamov.calliope-md">Install for VS Code</a>
+        <a class="cl-text-link" href="https://open-vsx.org/extension/vikgamov/calliope-md">Also on Open VSX</a>
+      </div>
+      <p class="cl-fine">Free. Open source. Still your <code>.md</code> files.</p>
+    </div>
+
+    <figure class="cl-demo" id="editor" aria-label="Interactive illustration of Markdown rendering">
+      <div class="cl-demo-toolbar">
+        <span class="cl-demo-label">A page in progress</span>
+        <div class="cl-mode-controls" aria-label="Example display" hidden>
+          <button type="button" data-mode="rendered" aria-pressed="true" aria-controls="demo-rendered demo-source">Calliope</button>
+          <button type="button" data-mode="source" aria-pressed="false" aria-controls="demo-rendered demo-source">Markdown</button>
+        </div>
+      </div>
+      <div class="cl-manuscript">
+        <p class="cl-file">a-place-to-start.md</p>
+        <div id="demo-rendered" class="cl-rendered">
+          <h2>A place to start</h2>
+          <p>There is a particular pleasure in finding<br class="cl-wide-only"> the right words for an ordinary thing.</p>
+          <p>A walk. A conversation. <em>An idea worth keeping.</em></p>
+          <blockquote><p>Begin with what you noticed.</p></blockquote>
+          <div class="cl-demo-note">
+            <p class="cl-note-title">Note to self</p>
+            <p>Leave a little room for the unexpected.</p>
+          </div>
+          <p class="cl-manuscript-end">The rest can follow.</p>
+        </div>
+        <pre id="demo-source" class="cl-source" tabindex="0" aria-label="Markdown source of the example" hidden><code># A place to start
+
+There is a particular pleasure in finding
+the right words for an ordinary thing.
+
+A walk. A conversation. *An idea worth keeping.*
+
+&gt; Begin with what you noticed.
+
+&gt; [!NOTE] Note to self
+&gt; Leave a little room for the unexpected.
+
+The rest can follow.</code></pre>
+      </div>
+      <figcaption>Same words. A different way to see them. <span>Interactive rendering illustration.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="cl-reading cl-wrap" aria-labelledby="reading-title">
+    <div class="cl-margin-note"><span>Less punctuation <br>between you and <br>your next thought.</span></div>
+    <div>
+      <h2 id="reading-title">Read the page.<br>Reach for the syntax.</h2>
+      <p>Headings look like headings. Emphasis reads as emphasis. Move your cursor into a line and the Markdown comes back into view, ready to edit.</p>
+      <p>Your writing and its formatting live in the same editor. There is no preview pane to keep in sync.</p>
+    </div>
+    <div class="cl-syntax-study" aria-label="Bold Markdown before and after rendering">
+      <p class="cl-study-label">While you edit</p>
+      <p class="cl-edit-example"><span>**</span>a thought worth keeping<span>**</span></p>
+      <p class="cl-study-label">When you move on</p>
+      <p class="cl-read-example">a thought worth keeping</p>
+    </div>
+  </section>
+
+  <section class="cl-workflow" id="workflow" aria-labelledby="workflow-title">
+    <div class="cl-wrap">
+      <div class="cl-section-heading">
+        <p class="cl-kicker">For the shape your writing takes</p>
+        <h2 id="workflow-title">A draft, a notebook,<br><em>a train of thought.</em></h2>
+      </div>
+      <div class="cl-notebook-layout">
+        <div class="cl-feature-copy">
+          <h3>Give the aside a place.</h3>
+          <p>Keep notes, tips, and warnings beside the paragraph they belong to. Callouts have their own titles and colors, and fold away with VS Code's native controls.</p>
+          <p class="cl-feature-detail">NOTE · TIP · IMPORTANT · WARNING · CAUTION</p>
+        </div>
+        <div class="cl-callout-example">
+          <p class="cl-example-label">Try folding this note</p>
+          <details open>
+            <summary>A thought for later</summary>
+            <p>The sentence you cut might be the beginning of something else. Keep it close, without keeping it in the way.</p>
+          </details>
+          <p class="cl-example-caption">Callout illustration. In VS Code, use the gutter or Fold / Unfold.</p>
+        </div>
+      </div>
+      <div class="cl-connected-layout">
+        <div class="cl-link-example" aria-label="Wikilink syntax and displayed label">
+          <p class="cl-example-label">A thread to pick up later</p>
+          <code>[[field-notes|Field notes]]</code>
+          <span class="cl-link-result">Field notes</span>
+          <p class="cl-example-caption">Ctrl/Cmd-click a Wikilink in VS Code to open the note.</p>
+        </div>
+        <div class="cl-feature-copy">
+          <h3>Keep your ideas in conversation.</h3>
+          <p>Connect Markdown files with Wikilinks. Give a link a readable label and follow it to the next note, using the folders you already have.</p>
+          <p>When a draft needs a closer edit, One Sentence Per Line separates the sentences while preserving your callout titles and links.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cl-ownership cl-wrap" aria-labelledby="ownership-title">
+    <p class="cl-kicker">A familiar place to write</p>
+    <h2 id="ownership-title">At home<br><em>in your editor.</em></h2>
+    <div class="cl-ownership-copy">
+      <p>Calliope works inside VS Code. Keep your folders, Git history, shortcuts, and the rest of your tools. Inline rendering changes how the document looks, while your Markdown stays Markdown.</p>
+      <p>Choose what gets rendered, or switch it all off with <strong>Calliope: Toggle Inline Rendering</strong>. Presentation mode gives the page more room when you're ready to share it.</p>
+      <a class="cl-text-link" href="https://github.com/gAmUssA/calliope-md#readme">Read the documentation</a>
+    </div>
+  </section>
+
+  <section class="cl-install" id="install" aria-labelledby="install-title">
+    <div class="cl-wrap cl-install-layout">
+      <div>
+        <img src="{{ "images/calliope/icon.png" | relURL }}" alt="Calliope's feather and ink icon" width="64" height="64" loading="lazy">
+        <h2 id="install-title">Your next page<br><em>is waiting.</em></h2>
+        <p>Install Calliope, open a Markdown file, and write.</p>
+      </div>
+      <div class="cl-install-actions">
+        <a class="cl-button" href="https://marketplace.visualstudio.com/items?itemName=vikgamov.calliope-md">Install from VS Code Marketplace</a>
+        <a class="cl-button cl-button-outline" href="https://open-vsx.org/extension/vikgamov/calliope-md">Install from Open VSX</a>
+        <p>VS Code 1.96 or later · Free under the MIT license</p>
+        <a class="cl-text-link" href="https://github.com/gAmUssA/calliope-md">View the source on GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="cl-footer cl-wrap">
+  <a class="cl-wordmark" href="{{ .RelPermalink }}">Calliope<span aria-hidden="true">.</span></a>
+  <p>A writing companion, made by <a href="{{ "/" | relURL }}">Viktor Gamov</a>.</p>
+  <a href="https://github.com/gAmUssA/calliope-md/issues">Feedback &amp; ideas</a>
+</footer>
+{{ end }}

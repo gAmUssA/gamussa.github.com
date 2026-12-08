@@ -1,0 +1,91 @@
+# Calliope marketing page
+
+## Direction
+
+A writing-inspired product page for people who write Markdown in VS Code.
+ENERGY 2 / RHYTHM 3 / MOTION 1. The user's direction is literary, with the
+antislop checks applied during implementation.
+
+- Warm paper and dark ink evoke a manuscript and keep long text legible.
+- A restrained red-brown accent marks the emphasized headline and editorial notes.
+- Lora, already used by gamov.io, supplies a book-like serif voice; Inter keeps
+  controls readable, and system monospace is reserved for literal Markdown.
+- The asymmetric opening pairs a short pitch with a working rendering comparison.
+  Alternating note/link compositions explain features without a repeated card grid.
+- Generous desktop margins narrow on phones; the manuscript and copy stack in
+  reading order. The small navigation retains its install action on narrow screens.
+- A single paper shadow separates the interactive manuscript from the page.
+  Native disclosure and button states supply feedback without ambient animation.
+- The product name is typography; the install area reuses the actual extension
+  icon. Demonstrations are explicitly illustrations rather than screenshots.
+- A fixed light theme supports the paper concept. There is no theme control or
+  dark mode promise. Nothing depends on motion.
+
+## Boundaries and verification
+
+The existing product-page pattern supplies an isolated Hugo layout. Page styles
+are scoped to `.calliope-page`; the small script only changes its demo panels.
+The existing project listing points to the new canonical `/calliope/` route.
+No legacy route or shared template changes. Product claims come from the
+Calliope 0.13.0 README, manifest and shipped behavior; install links point to
+the verified Marketplace and Open VSX listings. No statistics or testimonials.
+
+Build with the pinned command in `docs/toolchain.md`. Inspect the page at narrow,
+intermediate and desktop widths, at enlarged text size, and with JavaScript
+disabled. Verify both demo modes, keyboard operation, the callout disclosure,
+anchor navigation, all external destinations, metadata and image loading.
+Browser checks and the antislop delivery report are recorded with the PR.
+
+## Delivery evidence
+
+Validated on 2026-12-08 using the pinned Hugo Extended 0.167.0, Ruby 4.0.7
+and locked Bundler dependencies. Production build and `node --check
+assets/js/calliope.js` pass. The build retains two existing PaperMod language
+property deprecation warnings.
+
+Chromium browser checks cover 320, 390, 768, 1024, 1440 and 1920 CSS-pixel
+widths. Each has zero horizontal overflow and loaded product imagery. The page
+also fits at 200% text size, after correcting header wrapping. Both loaded
+font families and all script requests succeed, with no console/page errors.
+Desktop and phone screenshots were inspected. The local page was opened in
+Safari for preview; automated interaction checks ran in Chromium.
+
+| Control | Observed result |
+| --- | --- |
+| Calliope / Markdown buttons | Switch panels and pressed states at every tested width; Enter works with visible focus |
+| Callout disclosure | Click closes; Space reopens; also works with JavaScript disabled |
+| Skip to content | Keyboard navigation reaches the main landmark |
+| The editor / Your workflow / Install Calliope | Navigate to the corresponding existing sections |
+| Header and footer wordmarks | Navigate to `/calliope/` |
+| Author link | Navigates to the existing home page |
+| Both Marketplace links | Navigate to the Calliope listing, HTTP 200 |
+| Both Open VSX links | Navigate to the Calliope listing, HTTP 200 |
+| Documentation | Navigates to the repository README, HTTP 200 |
+| Source | Navigates to the repository, valid cached HTTP 304 |
+| Feedback | Navigates to repository issues, HTTP 200 |
+
+The JavaScript-disabled page keeps its rendered example, native disclosure and
+install links, and omits unavailable demo buttons. Every visible control has
+at least a 44 by 44 CSS-pixel target. Computed foreground/background checks
+cover 72 visible text elements; the lowest contrast is 5.22:1. Production
+canonical, Open Graph and Twitter URLs identify the new page and existing
+project image. The projects listing links to `/calliope/`.
+
+### Full antislop delivery gate
+
+- Hard gate: pass. Real product claims and icon; labeled illustrations; working
+  links and controls; keyboard, touch, contrast, zoom and no-JavaScript checks
+  above. No testimonials, statistics, FAQ, new logo, forms or fetched-data UI.
+  Loading/empty/error data states are not applicable to this static page.
+- Purpose gate: pass. The direction section records the reasons for color,
+  typography, manuscript shadow, spacing and varied compositions. No ambient
+  motion, decorative icon set, badge collection or generic feature-card grid.
+- Liveliness: pass. The paper manuscript and red-brown italic headlines supply
+  the repeated identity; the hero, margin note, alternating examples and
+  dark install section establish the declared rhythm.
+- Craftsmanship: pass. Each section explains a shipped writing behavior or
+  supplies installation. Static examples have no false clickable affordance.
+  Layout holds across the tested range, and all implemented controls were used.
+
+Lighthouse and field Core Web Vitals were not measured. No performance score
+or security/compliance claim is made.
