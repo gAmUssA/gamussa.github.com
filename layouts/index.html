@@ -3,10 +3,10 @@
 {{/* gamov.io — Custom Homepage */}}
 
 <!-- ─── BANNER ─── -->
-<img src="/images/new_banner.jpg"
-     alt="Brooklyn Bridge sketch with network topology lines"
-     width="3771"
-     height="1600"
+<img src="/images/home/brooklyn-engineering-hero.jpg"
+     alt="Brooklyn Bridge in navy ink, with orange event-stream marks and sage water"
+     width="2400"
+     height="600"
      fetchpriority="high"
      class="hero-banner">
 
@@ -138,14 +138,18 @@
   .hero-banner {
     display: block;
     height: auto;
-    aspect-ratio: 3771 / 1600;
-    max-height: 300px;
+    aspect-ratio: 4 / 1;
+    max-height: 420px;
     object-fit: cover;
-    object-position: center 45%;
+    object-position: center;
     /* Break out: 50% of .main puts us at center of viewport, then go full width */
     width: 100vw !important;
     max-width: none !important;
     margin-left: calc(-50vw + 50%) !important;
+  }
+
+  @media (max-width: 768px) {
+    .hero-banner { aspect-ratio: 21 / 9; }
   }
 
   /* Badges — muted, uniform */
