@@ -1,0 +1,32 @@
+direction: down
+vars: {
+  d2-config: {
+    theme-id: 0
+    pad: 16
+  }
+}
+style.fill: "#fffdf8"
+classes: {
+  thought: {
+    width: 160
+    height: 56
+    style: {
+      fill: "#f5f2ea"
+      stroke: "#48614f"
+      font-color: "#282d29"
+      font-size: 20
+      border-radius: 3
+    }
+  }
+}
+notice: Notice {class: thought}
+draft: Draft {class: thought}
+revise: Revise {class: thought}
+notice -> draft -> revise: {style.stroke: "#48614f"}
+revise -> draft: Try again {
+  style: {
+    stroke: "#913f33"
+    font-color: "#913f33"
+    font-size: 16
+  }
+}

@@ -34,7 +34,7 @@
         <p class="cl-file">a-place-to-start.md</p>
         <div id="demo-rendered" class="cl-rendered">
           <h2>A place to start</h2>
-          <p>There is a particular pleasure in finding<br class="cl-wide-only"> the right words for an ordinary thing.</p>
+          <p>There is a particular pleasure in finding the right words for an ordinary thing.</p>
           <p>A walk. A conversation. <em>An idea worth keeping.</em></p>
           <blockquote><p>Begin with what you noticed.</p></blockquote>
           <div class="cl-demo-note">
@@ -62,7 +62,7 @@ The rest can follow.</code></pre>
   </section>
 
   <section class="cl-reading cl-wrap" aria-labelledby="reading-title">
-    <div class="cl-margin-note"><span>Less punctuation <br>between you and <br>your next thought.</span></div>
+    <div class="cl-margin-note"><span>Less punctuation between you and your next thought.</span></div>
     <div>
       <h2 id="reading-title">Read the page.<br>Reach for the syntax.</h2>
       <p>Headings look like headings. Emphasis reads as emphasis. Move your cursor into a line and the Markdown comes back into view, ready to edit.</p>
@@ -110,6 +110,27 @@ The rest can follow.</code></pre>
           <p>When a draft needs a closer edit, One Sentence Per Line separates the sentences while preserving your callout titles and links.</p>
         </div>
       </div>
+      <div class="cl-diagram-layout">
+        <div class="cl-feature-copy">
+          <h3>Let a thought take shape.</h3>
+          <p>Some ideas need a line between them. Write a Mermaid diagram in your Markdown and let Calliope render the connections beside your words.</p>
+          <p class="cl-feature-detail">Experimental, off by default. Enable <strong>Calliope: Render Mermaid Diagrams</strong> in Settings to try it.</p>
+        </div>
+        <figure class="cl-diagram-example">
+          <p class="cl-example-label">The shape of a draft</p>
+          <img src="{{ "images/calliope/writing-loop.svg" | relURL }}" alt="Notice leads to Draft, then Revise. Revise loops back to Draft to try again." width="194" height="423" loading="lazy">
+          <details>
+            <summary>Read the Mermaid source</summary>
+            <pre tabindex="0" aria-label="Mermaid source for the writing loop"><code>```mermaid
+flowchart TD
+  notice[Notice] --> draft[Draft]
+  draft --> revise[Revise]
+  revise -->|Try again| draft
+```</code></pre>
+          </details>
+          <figcaption class="cl-example-caption">Diagram illustration. Rendering in VS Code follows your editor theme.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -121,6 +142,13 @@ The rest can follow.</code></pre>
       <p>Choose what gets rendered, or switch it all off with <strong>Calliope: Toggle Inline Rendering</strong>. Presentation mode gives the page more room when you're ready to share it.</p>
       <a class="cl-text-link" href="https://github.com/gAmUssA/calliope-md#readme">Read the documentation</a>
     </div>
+  </section>
+
+  <section class="cl-origin cl-wrap" aria-labelledby="origin-title">
+    <p class="cl-kicker">A name borrowed from poetry</p>
+    <h2 id="origin-title">Calliope, <em>the beautiful-voiced.</em></h2>
+    <p>In Greek mythology, Calliope is the muse of epic poetry. Her name means “beautiful-voiced.” A fitting companion for the quiet work of finding your own words.</p>
+    <a class="cl-text-link" href="https://www.theoi.com/Ouranios/MousaKalliope.html">The story behind the name</a>
   </section>
 
   <section class="cl-install" id="install" aria-labelledby="install-title">
