@@ -207,6 +207,29 @@
 .cl-ownership h2 em { color: var(--cl-accent); }
 .cl-ownership-copy p + p { margin-top: 1rem; }
 .cl-ownership-copy .cl-text-link { margin-top: 1rem; }
+.cl-agent, .cl-theme { display: grid; gap: 2.5rem; padding-block: 4rem; border-bottom: 1px solid var(--cl-line); }
+.cl-agent h2, .cl-theme h2 { margin-block: 1rem 1.5rem; font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.2; letter-spacing: -0.04em; }
+.cl-agent h2 em, .cl-theme h2 em { color: var(--cl-accent); }
+.cl-agent-copy > p + p { margin-top: 1rem; }
+.cl-spec-example { min-width: 0; padding: 1.5rem; background: #fffdf8; border: 1px solid var(--cl-line); }
+.cl-spec-rendered { font: 1rem/1.75 Lora, Georgia, serif; }
+.cl-spec-rendered h3 { font-size: 1.5rem; line-height: 1.3; }
+.cl-spec-rendered h4 { margin-block: 1.5rem 0.5rem; color: var(--cl-accent); font: 600 1.125rem/1.4 Lora, Georgia, serif; }
+.cl-spec-rendered ul { margin-block: 0.65rem 0; padding-left: 1.25rem; }
+.cl-spec-rendered .cl-task-list { list-style: none; padding-left: 0; }
+.cl-task-list li { display: flex; gap: 0.6rem; }
+.cl-task-list span { color: var(--cl-green); }
+.cl-example-source { margin-top: 1.5rem; border-top: 1px solid var(--cl-line); }
+.cl-example-source summary { min-height: 44px; padding-block: 0.75rem; font-size: 0.875rem; }
+.cl-example-source summary:hover { text-decoration: underline; }
+.cl-example-source pre { padding-top: 0.5rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.8125rem; }
+.cl-theme { border-top: 1px solid var(--cl-line); border-bottom: 0; scroll-margin-top: 2rem; }
+.cl-theme-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin-top: 1.5rem; }
+.cl-theme-install { align-self: center; }
+.cl-theme-install h3 { font-size: 1.6rem; }
+.cl-theme-install ol { padding-left: 1.4rem; }
+.cl-theme-install li + li { margin-top: 0.75rem; }
+.cl-theme-install .cl-text-link { margin-top: 0.75rem; }
 .cl-install { padding-block: 3.5rem; background: var(--cl-green); color: #fffdf6; }
 .cl-install-layout { display: grid; gap: 2rem; }
 .cl-install img { margin-bottom: 1.5rem; border-radius: 13px; }
@@ -242,6 +265,8 @@
   .cl-connected-layout .cl-feature-copy { grid-row: auto; }
   .cl-workflow { padding-block: 4.5rem; }
   .cl-ownership { grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; padding-block: 4.5rem; }
+  .cl-agent, .cl-theme { grid-template-columns: 1fr 1fr; gap: 3rem; padding-block: 4.5rem; }
+  .cl-agent-copy { align-self: center; }
   .cl-ownership > .cl-kicker { grid-column: 1 / -1; }
   .cl-install-layout { grid-template-columns: 1fr 1fr; gap: 3rem; }
   .cl-footer p { flex-basis: auto; }
@@ -264,6 +289,7 @@
   .cl-connected-layout { grid-template-columns: 1.1fr 1fr; padding-top: 3rem; margin-top: 3.5rem; }
   .cl-workflow { padding-block: 5rem 5.5rem; }
   .cl-ownership { grid-template-columns: 1.1fr 1fr; gap: 1.5rem 7rem; padding-block: 5.5rem; }
+  .cl-agent, .cl-theme { grid-template-columns: 1fr 1.1fr; gap: 7rem; padding-block: 5.5rem; }
   .cl-install { padding-block: 4.5rem; }
   .cl-install-layout { grid-template-columns: 1.1fr 1fr; gap: 7rem; }
   .cl-footer { padding-block: 2.25rem; }

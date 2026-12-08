@@ -101,3 +101,23 @@ The third workflow example shows Notice → Draft → Revise with a return to Dr
 The name note links to Theoi's collection of classical sources for Calliope, the muse of epic poetry, and the beautiful-voiced etymology. The final sentence is original editorial copy.
 
 Scoped delivery gate: R-02/R-15/R-16/R-36/R-38 PASS, factual origin is sourced, product behavior checked against the extension manifest, no invented claims or em dashes in the additions. R-03/R-25/R-39/R-40 PASS, production output has no overflow at six widths or 200% text; 85 visible text elements meet AA (minimum 5.22:1); new controls meet 44px and SVG has intrinsic dimensions and alt text. R-23/R-26/R-32/R-35 PASS, user requested the diagram; native source disclosure opens and closes by mouse and keyboard, including without JavaScript. R-08/R-22/R-31 PASS, arrows express the writing loop, D2 illustration demonstrates a supported product feature, existing paper palette continues. Untouched blocks retain the full gate above.
+
+## Agent-written specifications and theme downloads
+
+The user requested a concrete spec-driven example: PRD, design elements, then tasks. A sample reading-list specification demonstrates those document sections, with its Markdown available through a native disclosure. It is labeled an illustration. The surrounding copy describes reading files written by a coding assistant; it does not imply that Calliope generates text or integrates with an AI service.
+
+Calliope Paper 1.0.0 uses the page palette in a standalone VS Code color theme. The VSIX is the `calliope-paper-vsix` artifact from [Calliope CI run 48002335037](https://github.com/gAmUssA/calliope-md/actions/runs/48002335037), commit `57e2737fa905aec42a0d8f9fb9c339717fdafb9b`, merged by PR 15. Its source is `themes/calliope-paper/` in that repository. The website's JSON is byte-identical to the theme JSON inside the VSIX. The user explicitly requested downloadable files on this site; retain these versioned URLs when adding later releases.
+
+| Download | SHA-256 |
+| --- | --- |
+| `calliope-paper-1.0.0.vsix` | `eb80f193ffce171ed093b022f598095168e64162e7b7b65087c5e7306a23a2cb` |
+| `calliope-paper-1.0.0.json` | `44777afe199665036438f4987cb0bc884086550882c41d45d31cd0adeeee7ad2` |
+
+Scoped delivery gate for these additions:
+
+- R-02/R-15/R-16/R-36/R-38 PASS: specific PRD/design/task example, factual install instructions, sample label, no invented product features or em dashes.
+- R-03/R-25/R-39 PASS: production Chromium checks at 320–1920px, 200% text and keyboard pass; 127 visible text elements meet AA, minimum 5.22:1. Native source disclosure works without JavaScript; controls meet 44px targets and visible focus.
+- R-23/R-26/R-32/R-35 PASS: requested example and download section implemented. Browser clicked both downloads and compared exact bytes with the committed assets; source and origin links navigate successfully. Theme VSIX installs and registers in an isolated VS Code profile; all 251 Calliope tests, including theme contrast tests, pass.
+- R-06/R-14/R-20/R-29/R-31 PASS: existing manuscript typography presents a document; prose and installation instructions use the same site palette and spacing. The theme does not change user fonts. Desktop section screenshots and the responsive page were inspected.
+- R-27/R-34/R-40 PASS: static, immediately available documents and same-origin download files; native browser download behavior, no asynchronous app state or theme toggle. No new media or third-party scripts.
+- Liveliness and C-1..C-5 PASS: the existing ENERGY 2 / RHYTHM 3 / MOTION 1 direction continues, with a readable manuscript as the example's focal point and direct download controls. Untouched blocks retain the full gate above.

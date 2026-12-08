@@ -134,6 +134,49 @@ flowchart TD
     </div>
   </section>
 
+  <section class="cl-agent cl-wrap" aria-labelledby="agent-title">
+    <div class="cl-agent-copy">
+      <p class="cl-kicker">For the documents your agent writes, too</p>
+      <h2 id="agent-title">Your agent writes Markdown.<br><em>Make it a pleasure to read.</em></h2>
+      <p>A product brief. A design proposal. The tasks for the next change. When your coding assistant writes them as Markdown files, open them in Calliope and read them as documents.</p>
+      <p>Follow the requirements, review the design, and work through the tasks. The source is still there whenever you want to change a line.</p>
+    </div>
+    <figure class="cl-spec-example">
+      <p class="cl-file">reading-list-spec.md</p>
+      <div class="cl-spec-rendered">
+        <h3>A reading list for later</h3>
+        <h4>PRD</h4>
+        <p>Save an article while writing, then return to it without leaving the editor.</p>
+        <ul><li>Save a title and URL.</li><li>Mark an article as read.</li></ul>
+        <h4>Design</h4>
+        <ul><li>A single list, newest first.</li><li>Title, source, and reading status.</li><li>An empty state: “Nothing saved yet.”</li></ul>
+        <h4>Tasks</h4>
+        <ul class="cl-task-list"><li><span aria-hidden="true">☐</span> Add the save command</li><li><span aria-hidden="true">☐</span> Build the list view</li><li><span aria-hidden="true">☐</span> Test the empty and saved states</li></ul>
+      </div>
+      <details class="cl-example-source">
+        <summary>Read the Markdown source</summary>
+        <pre tabindex="0" aria-label="Markdown source for the example specification"><code># A reading list for later
+
+## PRD
+Save an article while writing, then return to it without leaving the editor.
+
+- Save a title and URL.
+- Mark an article as read.
+
+## Design
+- A single list, newest first.
+- Title, source, and reading status.
+- An empty state: “Nothing saved yet.”
+
+## Tasks
+- [ ] Add the save command
+- [ ] Build the list view
+- [ ] Test the empty and saved states</code></pre>
+      </details>
+      <figcaption class="cl-example-caption">Sample reading-list specification. Markdown rendering illustration.</figcaption>
+    </figure>
+  </section>
+
   <section class="cl-ownership cl-wrap" aria-labelledby="ownership-title">
     <p class="cl-kicker">A familiar place to write</p>
     <h2 id="ownership-title">At home<br><em>in your editor.</em></h2>
@@ -141,6 +184,29 @@ flowchart TD
       <p>Calliope works inside VS Code. Keep your folders, Git history, shortcuts, and the rest of your tools. Inline rendering changes how the document looks, while your Markdown stays Markdown.</p>
       <p>Choose what gets rendered, or switch it all off with <strong>Calliope: Toggle Inline Rendering</strong>. Presentation mode gives the page more room when you're ready to share it.</p>
       <a class="cl-text-link" href="https://github.com/gAmUssA/calliope-md#readme">Read the documentation</a>
+    </div>
+  </section>
+
+  <section class="cl-theme cl-wrap" id="theme" aria-labelledby="theme-title">
+    <div>
+      <p class="cl-kicker">Take the paper with you</p>
+      <h2 id="theme-title">The same ink.<br><em>Your own editor.</em></h2>
+      <p><strong>Calliope Paper</strong> brings this page's warm paper, forest green, and terracotta into VS Code. A light color theme for Markdown and code, with your font choices intact.</p>
+      <div class="cl-theme-actions">
+        <a class="cl-button" href="{{ "calliope/downloads/calliope-paper-1.0.0.vsix" | relURL }}" download>Download Calliope Paper · VSIX</a>
+        <a class="cl-text-link" href="{{ "calliope/downloads/calliope-paper-1.0.0.json" | relURL }}" download>Download the theme JSON</a>
+      </div>
+      <p class="cl-fine">Version 1.0.0 · VS Code 1.96+ · MIT license</p>
+    </div>
+    <div class="cl-theme-install">
+      <h3>Make yourself at home.</h3>
+      <ol>
+        <li>Download the VSIX file.</li>
+        <li>Run <strong>Extensions: Install from VSIX...</strong> in the Command Palette and select it.</li>
+        <li>Open <strong>Preferences: Color Theme</strong> and choose <strong>Calliope Paper</strong>.</li>
+      </ol>
+      <p>The theme works on its own or alongside Calliope. The JSON download is the editable color source.</p>
+      <a class="cl-text-link" href="https://github.com/gAmUssA/calliope-md/tree/main/themes/calliope-paper">Theme source and build instructions</a>
     </div>
   </section>
 
