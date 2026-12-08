@@ -1,5 +1,59 @@
 # Calliope marketing page
 
+## Social preview
+
+`static/images/og/calliope-paper-v1.svg` is the editable social-card source;
+the adjacent PNG is the published 1200×630 export (66,718 bytes). The standalone
+page uses `cover.image` and `cover.alt`, with explicit dimensions, PNG type and
+alt text for Open Graph and Twitter. The filename is new so image caches can
+distinguish it from the old editor screenshot.
+
+The composition follows this page's existing direction: Lora lettering on cream
+paper, a terracotta headline, and a cropped forest-green book jacket. The large
+italic C and ribbon connect the card to writing and the name's poetic origin.
+It is a brand illustration. All visible copy comes from the existing page.
+
+To export, open the SVG directly in Chromium at a 1200×630 viewport and device
+scale factor 1. Allow its Google Fonts stylesheet to load, wait for
+`document.fonts.ready`, and confirm Lora normal, Lora italic and Inter have
+`status === "loaded"` in `document.fonts` before taking a viewport PNG screenshot.
+The SVG uses the same font families as the page. Social clients receive the PNG
+and require no fonts or script. Inspect both the full export and a 600×315 copy.
+
+Scoped antislop delivery gate:
+
+- R-02 PASS: the card and alt text contain no em dashes or decorative emoji.
+- R-03 PASS: inspected the 600×315 card and the page at 390 and 1440 pixels; no overflow.
+- R-06 PASS: Lora carries the existing literary identity; Inter identifies the product and URL.
+- R-17, R-18 PASS: no statistics, customer names or testimonials appear.
+- R-20, R-21 PASS: the existing paper palette and lettering carry through to the card.
+- R-22 PASS: the book-jacket illustration ties directly to the writing brief.
+- R-23 PASS: the user explicitly requested the new social image.
+- R-25 PASS: text contrast is 12.53:1 ink/paper, 6.34:1 terracotta/paper,
+  10.37:1 paper/green and 5.47:1 muted/paper.
+- R-29 PASS: existing paper, ink and green colors with one terracotta accent family.
+- R-30, R-31 PASS: the composition derives from this page; the cropped book gives the headline room.
+- R-33 PASS: SVG and metadata edits are authored directly in source.
+- R-35 PASS: pinned production build passed; browser checks verified canonical,
+  a single OG image, Twitter large-image metadata, dimensions, MIME type and identical PNG bytes.
+- R-36, R-38 PASS: the descriptor and name-origin wording are reused from the published page.
+- R-37 PASS: existing ENERGY 2 / RHYTHM 3 / MOTION 1 direction; the headline is the focal point.
+- R-39 PASS: descriptive OG/Twitter alt text and SVG title/description are present.
+- R-40 PASS: explicit 1200×630 dimensions; the PNG adds no page-rendering dependency.
+- C-1 through C-5 PASS: visual reasons are recorded, no interactive controls are drawn,
+  the copy describes the product, and full-size/thumbnail inspection passed.
+- Untouched blocks: page layout, navigation, interactions, themes and motion.
+
+Copy review used blog-writer's scoped route and antislop-copywriting. Pass 1
+checked the words and phrases; the final mechanical sweep reported zero hits or
+assistant-chatter candidates. Pass 2 checked adjacent lines and series: the
+product name, headline, descriptor and destination each have a separate job.
+Pass 3 checked the writing brief and preservation: “Stay with the words,”
+“A writing companion for VS Code” and “the beautiful-voiced” remain the page's
+existing wording. No new product or historical claim was added. The rewrite
+audit found no further changes necessary. Formal personal voice calibration is
+not applicable to this product card; assignment preservation passed.
+
 ## Direction
 
 A writing-inspired product page for people who write Markdown in VS Code.

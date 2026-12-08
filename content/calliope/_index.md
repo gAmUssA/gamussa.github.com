@@ -5,6 +5,7 @@ layout: "calliope"
 url: "/calliope/"
 description: "Stay with the words. Calliope renders Markdown as you write in VS Code, with inline formatting, collapsible callouts and Wikilinks. Free and open source."
 summary: "A quieter place to write Markdown, inside VS Code."
-images:
-  - "/images/projects/calliope-md.png"
+cover:
+  image: "images/og/calliope-paper-v1.png"
+  alt: "Calliope. Stay with the words. A writing companion for VS Code, beside a forest-green book cover."
 ---
