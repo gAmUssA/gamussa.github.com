@@ -1,0 +1,7 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../js/calliope.tsx";
+@source "../js/components/liquid-glass";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

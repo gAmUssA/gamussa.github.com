@@ -1,0 +1,21 @@
+{
+  "retrieved": "2026-12-09",
+  "source": "Google Fonts CSS API; existing Calliope typefaces",
+  "files": [
+    {
+      "file": "inter-normal-latin.woff2",
+      "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+      "sha256": "b7d69bafd0704aab5f420a560e89d7d1d9794670d298c0f9c643313cc15fbe38"
+    },
+    {
+      "file": "lora-italic-latin.woff2",
+      "url": "https://fonts.gstatic.com/s/lora/v37/0QIhMX1D_JOuMw_LIftLtfOm8w.woff2",
+      "sha256": "3d536d49566e82a7905c8b0096758005f6616029ac08528d1f4789c1100dff6a"
+    },
+    {
+      "file": "lora-normal-latin.woff2",
+      "url": "https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMwr7I_FMl_E.woff2",
+      "sha256": "6b102ab35aa1f2b315788bb4853434ed1e52137603bf7a3da71a682276748d45"
+    }
+  ]
+}

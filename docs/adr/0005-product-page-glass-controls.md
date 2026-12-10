@@ -40,3 +40,13 @@ or upgraded. The static screenshot, links, content, and native disclosures work
 without JavaScript; the library still owns rendering and motion fallbacks.
 The build compiles both pages' utility styles separately. Cueglass and the blog
 continue to use their existing assets.
+
+## Calliope adoption, 2026-12-09
+
+Calliope reuses the installed Button and Tabs for its Marketplace link and
+reading/source illustration. Its page and demo remain Hugo HTML, including
+native disclosures and theme downloads. It adds a separate appearance preference
+and asset build; the installed engine and npm dependencies remain unchanged.
+Calliope's CSS moves out of PaperMod's globally concatenated `extended/` folder
+into a page-only stylesheet. Existing Lora/Inter typefaces are hosted locally
+with their licenses and provenance. The diagram and theme downloads are unchanged.

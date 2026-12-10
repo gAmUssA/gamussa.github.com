@@ -7,27 +7,28 @@
     <a class="cl-nav-section" href="#workflow">Your workflow</a>
     <a class="cl-nav-install" href="#install">Install Calliope</a>
   </nav>
+  <button class="cl-theme-toggle" type="button" data-theme-toggle aria-label="Use dark appearance" aria-pressed="false" hidden><svg class="theme-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14a8 8 0 0 1-10-10A8 8 0 1 0 20 14Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
 </header>
 
 <main id="main-content" tabindex="-1">
   <section class="cl-hero cl-wrap" aria-labelledby="hero-title">
     <div class="cl-hero-copy">
       <p class="cl-kicker">A writing companion for VS Code</p>
-      <h1 id="hero-title">Stay with<br><em>the words.</em></h1>
+      <h1 id="hero-title">Stay with <em>the words.</em></h1>
       <p class="cl-lede">Calliope renders Markdown right where you write. Your headings, notes, and links take shape as the syntax steps out of the way.</p>
       <div class="cl-hero-actions">
-        <a class="cl-button" href="https://marketplace.visualstudio.com/items?itemName=vikgamov.calliope-md">Install for VS Code</a>
+        <div id="calliope-install" data-marketplace="https://marketplace.visualstudio.com/items?itemName=vikgamov.calliope-md"><a class="cl-button" href="https://marketplace.visualstudio.com/items?itemName=vikgamov.calliope-md">Install for VS Code</a></div>
         <a class="cl-text-link" href="https://open-vsx.org/extension/vikgamov/calliope-md">Also on Open VSX</a>
       </div>
       <p class="cl-fine">Free and open source. Your files stay in Markdown.</p>
     </div>
 
+  </section>
+  <section class="cl-editor-section cl-wrap" aria-label="A page in Calliope">
     <figure class="cl-demo" id="editor" aria-label="Interactive illustration of Markdown rendering">
       <div class="cl-demo-toolbar">
         <span class="cl-demo-label">A page in progress</span>
         <div class="cl-mode-controls" aria-label="Example display" hidden>
-          <button type="button" data-mode="rendered" aria-pressed="true" aria-controls="demo-rendered demo-source">Calliope</button>
-          <button type="button" data-mode="source" aria-pressed="false" aria-controls="demo-rendered demo-source">Markdown</button>
         </div>
       </div>
       <div class="cl-manuscript">
@@ -57,7 +58,7 @@ A conversation on a walk can leave you with *an idea worth keeping.*
 
 The rest can follow.</code></pre>
       </div>
-      <figcaption>Switch between the rendered page and its Markdown source. <span>Interactive rendering illustration.</span></figcaption>
+      <figcaption><span id="demo-status" aria-live="polite">Reading view. Formatting appears in place.</span><span>Interactive illustration, not a running VS Code editor.</span></figcaption>
     </figure>
   </section>
 

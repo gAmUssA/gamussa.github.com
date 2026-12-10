@@ -2,18 +2,17 @@
 <html lang="{{ site.Language.Lang }}">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="index, follow">
   <title>{{ .Title }}</title>
   <meta name="description" content="{{ .Description }}">
   <meta name="author" content="Viktor Gamov">
   <meta name="theme-color" content="#f5f2ea">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="{{ .Permalink }}">
   <link rel="icon" type="image/png" href="{{ "images/calliope/icon.png" | relURL }}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  {{- $theme := resources.Get "js/calliope-theme.ts" | js.Build (dict "minify" true "target" "es2022") }}
+  <script>{{ $theme.Content | safeJS }}</script>
   {{- partial "templates/opengraph.html" . }}
   {{- partial "templates/twitter_cards.html" . }}
   <meta property="og:image:width" content="1200">
@@ -21,12 +20,13 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:alt" content="{{ .Params.cover.alt }}">
   <meta name="twitter:image:alt" content="{{ .Params.cover.alt }}">
-  {{- $css := resources.Get "css/extended/calliope.css" | minify | fingerprint }}
+  {{- $css := slice (resources.Get "generated/calliope-glass.css") (resources.Get "css/calliope.css") | resources.Concat "css/calliope.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
-  {{- $js := resources.Get "js/calliope.js" | minify | fingerprint }}
-  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>
 </head>
 <body class="calliope-page">
   {{- block "main" . }}{{ end }}
+  {{- $opts := dict "targetPath" "js/calliope.js" "target" "es2022" "JSX" "automatic" "minify" true "defines" (dict "process.env.NODE_ENV" `"production"`) }}
+  {{- $js := resources.Get "js/calliope.tsx" | js.Build $opts | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>
 </body>
 </html>

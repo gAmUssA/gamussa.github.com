@@ -26,7 +26,7 @@ bundle exec hugo --gc --minify --baseURL https://gamov.io/
 The site will be available at http://localhost:1313/
 
 CI uses the exact Ruby version in `.ruby-version` and Bundler version in
-`Gemfile.lock`. Koima and Tempus Liquid Glass controls use Node from `.node-version`
+`Gemfile.lock`. Koima, Tempus, and Calliope Liquid Glass controls use Node from `.node-version`
 and the dependencies in `package-lock.json`. Run `npm run check` before
 committing control changes. See [build toolchain maintenance](docs/toolchain.md) for versions,
 checksums, and updates.
