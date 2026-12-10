@@ -77,3 +77,16 @@ unchanged by the interactive-demo correction.
 - Product behavior: https://github.com/gAmUssA/calliope-md#readme
 - Editing engine: https://codemirror.net/docs/
 - Component integration: https://liquidglass.onemorethink.dev/docs/ai
+
+## PRD task illustration
+
+The reading-list specification uses native labeled checkboxes. Completing a task
+animates a line across its text; wrapped text keeps a line on each text fragment.
+Unchecking reverses the stroke. The source disclosure updates `[ ]` / `[x]` to
+match the current state. Without JavaScript it is labeled as starting source,
+while the native controls and CSS completion state remain functional.
+
+On the task list's first appearance, a short introduction completes the first
+two tasks and leaves the last for the visitor. Pointer, keyboard or focus input
+cancels pending steps. Reduced motion skips the introduction and transitions;
+backgrounding the tab cancels pending steps. No animation repeats automatically.
