@@ -2,9 +2,9 @@ import { type EditorState } from '@codemirror/state';
 import { ensureSyntaxTree, syntaxTree } from '@codemirror/language';
 
 export const sample = '# A place to start\n\nWrite a sentence. Keep **a thought worth keeping**.\n\nLet *the words* find their shape.\n\n- [ ] Follow the thought\n- [x] Leave room for a second draft\n\n> The rest can follow.';
-export type Presentation = { from: number; to: number; kind: 'line' | 'mark' | 'hide' | 'task'; className?: string; checked?: boolean; label?: string };
+export type Presentation = { from: number; to: number; kind: 'line' | 'mark' | 'hide' | 'task' | 'bullet'; className?: string; checked?: boolean; label?: string };
 
-export function presentMarkdown(state: EditorState, caret: number | null, selection = { from: 0, to: 0 }): Presentation[] {
+export function presentMarkdown(state: EditorState, caret: number | null, selection = { from: 0, to: 0 }, revealActiveLine = false): Presentation[] {
   const result: Presentation[] = [];
   const tree = ensureSyntaxTree(state, state.doc.length, 40) ?? syntaxTree(state);
   const activeLine = caret === null ? null : state.doc.lineAt(caret).number;
@@ -34,6 +34,10 @@ export function presentMarkdown(state: EditorState, caret: number | null, select
       const end = state.sliceDoc(to, to + 1) === ' ' ? to + 1 : to;
       marker(from, end, from, end);
     }
+    if (revealActiveLine && name === 'ListMark' && !node.node.parent?.getChild('Task') && /^[-+*]$/.test(state.sliceDoc(from, to))) {
+      if (selected(from, to)) marker(from, to, from, to);
+      else result.push({ from, to, kind: 'bullet' });
+    }
     if (name === 'QuoteMark') {
       result.push({ from: state.doc.lineAt(from).from, to: state.doc.lineAt(from).from, kind: 'line', className: 'cl-md-quote' });
     }
@@ -43,5 +47,15 @@ export function presentMarkdown(state: EditorState, caret: number | null, select
       marker(from, end, parent?.from ?? from, parent?.to ?? to);
     }
   } });
-  return result;
+  if (!revealActiveLine || caret === null) return result;
+  const source = state.doc.lineAt(caret);
+  const rendered = result.flatMap(part => {
+    if (part.kind === 'line') return part.from === source.from ? [] : [part];
+    if (part.to <= source.from || part.from >= source.to) return [part];
+    return [
+      ...(part.from < source.from ? [{ ...part, to: source.from }] : []),
+      ...(part.to > source.to ? [{ ...part, from: source.to }] : []),
+    ];
+  });
+  return [...rendered, { from: source.from, to: source.from, kind: 'line', className: 'cl-md-source-line' }];
 }

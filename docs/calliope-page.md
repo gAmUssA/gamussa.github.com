@@ -82,8 +82,11 @@ unchanged by the interactive-demo correction.
 
 The reading-list specification uses the same CodeMirror editor and Markdown
 presentation as the opening example. Visitors edit headings, requirements and
-tasks in place. Moving the caret reveals the Markdown on that line; selecting
-text reveals its source. There is no separate source disclosure or view switch.
+tasks in place. Clicking anywhere in a line shows that entire line as plain Markdown, including
+task markers and all inline delimiters. The other lines stay rendered. Moving
+to another line or blurring the editor restores rendering, including checkboxes
+and completed-task strikes. Unordered list markers render as bullets off the
+active line. Selecting text still exposes its source. There is no separate source disclosure or view switch.
 
 Native checkboxes update the actual task markers, participate in undo/redo, and
 animate a stroke across completed text, including wrapped lines. The short

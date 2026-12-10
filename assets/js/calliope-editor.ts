@@ -1,10 +1,11 @@
-import { Annotation, EditorState, StateEffect, StateField, Transaction } from '@codemirror/state';
+import { Annotation, EditorState, Facet, StateEffect, StateField, Transaction } from '@codemirror/state';
 import { Decoration, type DecorationSet, EditorView, keymap, ViewPlugin, type ViewUpdate, WidgetType } from '@codemirror/view';
 import { defaultKeymap, history, historyKeymap } from '@codemirror/commands';
 import { markdown, markdownLanguage } from '@codemirror/lang-markdown';
 import { syntaxTree } from '@codemirror/language';
 import { presentMarkdown, sample as writingSample } from './calliope-markdown';
 
+const revealActiveLine = Facet.define<boolean, boolean>({ combine: values => values.some(Boolean) });
 const tourChange = Annotation.define<boolean>();
 const moveTourCaret = StateEffect.define<number | null>();
 const tourCaret = StateField.define<number | null>({
@@ -47,6 +48,14 @@ class Task extends WidgetType {
   }
   ignoreEvent() { return true; }
 }
+class Bullet extends WidgetType {
+  toDOM() {
+    const bullet = document.createElement('span');
+    bullet.textContent = '•';
+    bullet.setAttribute('aria-hidden', 'true');
+    return bullet;
+  }
+}
 class TourCaret extends WidgetType {
   toDOM() { const el = document.createElement('span'); el.className = 'cl-tour-caret'; el.setAttribute('aria-hidden', 'true'); return el; }
 }
@@ -54,9 +63,10 @@ function decorate(view: EditorView): DecorationSet {
   const virtual = view.state.field(tourCaret);
   const caret = view.hasFocus ? view.state.selection.main.head : virtual;
   const selection = view.hasFocus ? view.state.selection.main : { from: 0, to: 0 };
-  const decorations = presentMarkdown(view.state, caret, selection).map(part => {
+  const decorations = presentMarkdown(view.state, caret, selection, view.state.facet(revealActiveLine)).map(part => {
     if (part.kind === 'line') return Decoration.line({ class: part.className }).range(part.from);
     if (part.kind === 'hide') return Decoration.replace({}).range(part.from, part.to);
+    if (part.kind === 'bullet') return Decoration.replace({ widget: new Bullet() }).range(part.from, part.to);
     if (part.kind === 'task') return Decoration.replace({ widget: new Task(part.from, !!part.checked, part.label ?? 'Task') }).range(part.from, part.to);
     return Decoration.mark({ class: part.className }).range(part.from, part.to);
   });
@@ -97,7 +107,7 @@ function mountExample(editorId: string, controlsId: string, helpId: string, samp
   const extensions = [
     markdown({ base: markdownLanguage, completeHTMLTags: false, pasteURLAsLink: false }),
     history(), keymap.of([...defaultKeymap, ...historyKeymap]),
-    EditorView.lineWrapping, tourCaret, inlineFormatting,
+    EditorView.lineWrapping, tourCaret, inlineFormatting, revealActiveLine.of(tour === 'tasks'),
     EditorView.contentAttributes.of({ 'aria-label': tour === 'tasks' ? 'Edit the reading-list specification in Markdown' : 'Try Calliope: editable Markdown', 'aria-describedby': helpId, spellcheck: 'false' }),
     EditorView.updateListener.of(update => {
       if (update.docChanged && update.transactions.some(t => !t.annotation(tourChange))) {
