@@ -41,6 +41,7 @@ html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 100px
 .eyebrow { color: var(--accent); font-size: 14px; font-weight: 600; margin-bottom: 24px !important; }
 .hero h1 { font-size: clamp(60px,6.7vw,94px); font-weight: 550; line-height: 1.02; letter-spacing: -.065em; margin-bottom: 30px; }
 .hero h1 span { color: var(--accent); }
+.keep-together { white-space: nowrap; }
 .lede { max-width: 39ch; font-size: 19px; color: var(--muted); }
 #tempus-download { margin-top: 30px; min-height: 48px; }
 .tempus-page #tempus-download a { color: var(--button-ink); }
