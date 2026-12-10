@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Calliope social preview</title>
+  <link rel="stylesheet" href="../css/calliope.css">
+  <style>
+    @font-face { font-family: Inter; font-style: normal; font-weight: 400 600; font-display: swap; src: url('../../static/fonts/calliope/inter-normal-latin.woff2') format('woff2'); }
+    @font-face { font-family: Lora; font-style: normal; font-weight: 400 600; font-display: swap; src: url('../../static/fonts/calliope/lora-normal-latin.woff2') format('woff2'); }
+    @font-face { font-family: Lora; font-style: italic; font-weight: 400 500; font-display: swap; src: url('../../static/fonts/calliope/lora-italic-latin.woff2') format('woff2'); }
+    body, main { width: 1200px; height: 630px; }
+    main { position: relative; padding: 48px 60px; }
+    .cl-wordmark { font-size: 36px !important; }
+    .copy { position: absolute; left: 60px; top: 186px; width: 530px; }
+    .calliope-page h1 { font-size: 78px; line-height: 1.13; letter-spacing: -.045em; margin: 0 0 24px; }
+    .descriptor { font-size: 22px; color: var(--cl-muted); }
+    .sheet { position: absolute; right: 56px; top: 66px; width: 450px; padding: 40px; min-height: 492px; background: var(--cl-sheet); border: 1px solid var(--cl-line); }
+    .sheet .cl-file { font-size: 16px; }
+    .sheet h2 { font-size: 30px; line-height: 1.3; margin-bottom: 24px; }
+    .sheet p:not(.cl-file) { font: 21px/1.75 Lora,Georgia,serif; }
+    .sheet blockquote { margin: 26px 0; padding-left: 18px; border-left: 3px solid var(--cl-accent); }
+    .sheet blockquote p { font-style: italic !important; }
+    .address { position: absolute; left: 60px; bottom: 46px; color: var(--cl-muted); font-size: 21px; }
+  </style>
+</head>
+<body class="calliope-page">
+<main>
+  <div class="cl-wordmark">Calliope<span>.</span></div>
+  <div class="copy"><h1>Stay with<br><em>the words.</em></h1><p class="descriptor">A writing companion for VS Code</p></div>
+  <article class="sheet" aria-label="Illustrated Markdown page"><p class="cl-file">a-place-to-start.md</p><h2>A place to start</h2><p>There is a particular pleasure in finding the right words for an ordinary thing.</p><blockquote><p>Begin with what you noticed.</p></blockquote><p>The rest can follow.</p></article>
+  <p class="address">gamov.io/calliope</p>
+</main>
+</body>
+</html>

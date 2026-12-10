@@ -27,21 +27,26 @@ Use Node from `.node-version`. Install locally with `npm ci --ignore-scripts`,
 then run `npm run check` and `npm run assets` before a direct Hugo build.
 The `just build`, `just dev`, and `just preview` recipes run both commands.
 When editing utility classes during `hugo server`, run `npm run assets` again,
-or keep `npm run assets:koima -- --watch` or `npm run assets:tempus -- --watch`
+or keep `npm run assets:koima -- --watch`, `npm run assets:tempus -- --watch`,
+or `npm run assets:calliope -- --watch`
 running in another terminal for the page being edited.
 
-Tailwind emits separate `assets/generated/koima-glass.css` and
-`assets/generated/tempus-glass.css` files, which are gitignored. Hugo bundles
+Tailwind emits separate `assets/generated/koima-glass.css`,
+`assets/generated/tempus-glass.css`, and `assets/generated/calliope-glass.css`
+files, which are gitignored. Hugo bundles
 React and each page's controls with `js.Build`. Each page loads its own assets;
-other product pages and PaperMod do not load React or Tailwind. Neither Koima
-nor Tempus makes runtime CDN, analytics, or third-party font requests.
+other product pages and PaperMod do not load React or Tailwind. These three
+pages make no runtime CDN, analytics, or third-party font requests. Calliope's
+existing Lora and Inter typefaces are served locally from `static/fonts/calliope/`,
+with OFL licenses and source URLs/hashes in `sources.json`. Preserve those files
+when refreshing the font subsets; check both appearances after a refresh.
 
 The author requested Liquid Glass's source-distribution integration. The Button
 and Tabs registry items are installed unchanged under
 `assets/js/components/liquid-glass/`, with their MIT license and SHA-256 manifest.
 `npm run check` verifies those hashes as well as TypeScript. Customize the
 components through props and classes in `assets/js/koima.tsx` or
-`assets/js/tempus.tsx`; do not patch
+`assets/js/tempus.tsx`, or `assets/js/calliope.tsx`; do not patch
 the installed engine. See [ADR 0005](adr/0005-product-page-glass-controls.md).
 
 Historical utility pages and the slide deck retain their original static assets.
