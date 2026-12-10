@@ -8,3 +8,5 @@ if (install?.dataset.marketplace) {
     </GlassButton>,
   );
 }
+
+import './calliope-editor';
