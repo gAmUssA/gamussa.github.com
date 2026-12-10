@@ -9,16 +9,21 @@ default:
     @just --list
 
 # Start dev server with live reload (drafts included)
-dev: check
+dev: check assets
     bundle exec hugo server --buildDrafts --navigateToChanged
 
 # Start dev server without drafts (production preview)
-preview: check
+preview: check assets
     bundle exec hugo server --navigateToChanged
 
 # Build the site for production
-build: check
+build: check assets
     bundle exec hugo --gc --minify
+
+# Compile the utilities used by Koima's Liquid Glass controls
+assets:
+    npm run check
+    npm run assets
 
 # Clean generated files
 clean:
@@ -108,7 +113,7 @@ check:
     #!/usr/bin/env bash
     set -euo pipefail
     ok=true
-    for cmd in hugo bundle; do
+    for cmd in hugo bundle node npm; do
         if command -v "$cmd" &>/dev/null; then
             printf "✓ %-15s %s\n" "$cmd" "$(command -v $cmd)"
         else
@@ -117,6 +122,10 @@ check:
         fi
     done
     "$ok" || exit 1
+    if [[ "$(node --version)" != "v$(cat .node-version)" ]]; then
+        echo "Use Node $(cat .node-version); found $(node --version)."
+        exit 1
+    fi
     hugo_description=$(hugo version)
     hugo_version=$(printf '%s\n' "$hugo_description" | sed -n 's/^hugo v\([0-9.]*\).*/\1/p')
     if [[ "$hugo_version" != "$(cat .hugo-version)" ]]; then
@@ -154,7 +163,7 @@ og-all:
     echo "Generated $count OG images"
 
 # Serve and open in browser
-open: check
+open: check assets
     #!/usr/bin/env bash
     bundle exec hugo server --buildDrafts --navigateToChanged &
     sleep 1
