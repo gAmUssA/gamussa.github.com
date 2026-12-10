@@ -1,0 +1,19 @@
+{
+  "source": "https://raw.githubusercontent.com/gAmUssA/calliope-md/b46f160ef915141c13ded112a01bed6c5e69aa7a/images/demo.gif",
+  "retrieved": "2026-12-10",
+  "description": "Original sequence converted to H.264 at 20fps; poster captured at four seconds. No audio.",
+  "files": [
+    {
+      "file": "calliope-reference.gif",
+      "sha256": "a0e4b3fb0e552b560610c918543868380f229a24de4dff18866a1fad3db0aea5"
+    },
+    {
+      "file": "inline-editing-v1.mp4",
+      "sha256": "d82b24a936afbcb008227c3a26fb26051a6007ac2dc10c7bc916023c96d6f7c8"
+    },
+    {
+      "file": "inline-editing-v1.png",
+      "sha256": "cb9b18980a1f05e1a2f4d4d84a4030c096f5aa1b4f10f60c308059bb24d1edf8"
+    }
+  ]
+}

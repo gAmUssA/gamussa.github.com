@@ -50,3 +50,10 @@ and asset build; the installed engine and npm dependencies remain unchanged.
 Calliope's CSS moves out of PaperMod's globally concatenated `extended/` folder
 into a page-only stylesheet. Existing Lora/Inter typefaces are hosted locally
 with their licenses and provenance. The diagram and theme downloads are unchanged.
+
+## Calliope recording correction, 2026-12-10
+
+Replace the Reading/Markdown selector with the actual VS Code recording from
+the product README. Switching the whole example between modes implied a separate
+preview, contrary to Calliope's cursor-driven inline rendering. Calliope now
+uses only GlassButton; the native video works without React or page JavaScript.

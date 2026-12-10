@@ -1,19 +1,20 @@
 # Calliope writing room
 
-Updated 2026-12-09. ENERGY 2 / RHYTHM 3 / MOTION 1.
+Updated 2026-12-10. ENERGY 2 / RHYTHM 3 / MOTION 1.
 
 ## Direction
 
 Keep the literary identity: warm paper, forest-green controls, terracotta
 emphasis, Lora headings, and Inter labels. The headline remains “Stay with the
-words.” A centered introduction leads to a wider manuscript, then varied
+words.” A centered introduction leads to an actual VS Code recording, then varied
 compositions for callouts, links, diagrams, documents, and installation.
 
-- The manuscript is the main visual, not a screenshot or a running VS Code
-  editor. Its caption says so. Reading and Markdown show the same sample.
-- Exactly two Liquid Glass surfaces: the primary install link and the example
-  selector. Content panels stay plain. Use the installed components through
-  their props and classes; do not modify their source.
+- Show the actual README recording in a native video player, without autoplay or
+  looping. No Reading/Markdown switch: Calliope decorates the same editor based
+  on cursor position. A text description and direct video link remain available
+  if playback fails.
+- One Liquid Glass surface: the primary install link. Use the installed Button
+  through its props and classes; do not modify its source.
 - Light and dark appearances follow the system until explicitly selected.
   The choice is local to Calliope. The dark page keeps the same hierarchy,
   with warm ink and softer terracotta; the Paper theme download remains light.
@@ -21,12 +22,10 @@ compositions for callouts, links, diagrams, documents, and installation.
   versioned source URLs, and SHA-256 hashes live in `static/fonts/calliope/`.
   System fonts are the fallback. No Google Fonts or other third-party browser
   requests are required.
-- Keep examples, their source, and installation links in Hugo HTML. Without
-  JavaScript, the reading illustration, native disclosures, downloads and links
-  remain available; the unavailable controls stay hidden.
-- Keyboard behavior comes from Glass Tabs and native elements. Extend selector
-  hit areas four pixels above and below its 40px items inside the 48px row.
-  The library handles WebGL availability and reduced motion.
+- Keep examples, their source, and installation links in Hugo HTML. Video
+  playback, native disclosures, downloads and links work without JavaScript.
+- Keyboard behavior comes from native media controls and disclosures. The
+  library handles WebGL availability and reduced motion for the install button.
 - Every section anchor remains stable. Keep VS Code Marketplace, Open VSX,
   GitHub source/documentation/issues, and both Paper theme downloads.
 - Product copy follows the existing page and the Calliope README. Mermaid stays
@@ -43,7 +42,7 @@ change is needed. The two other Liquid Glass pages retain their own CSS.
 
 Check desktop, tablet, narrow phone, both appearances, keyboard navigation,
 200% zoom, disabled JavaScript, disabled WebGL, reduced motion, blocked browser
-storage and missing-font fallback. Switch both example modes and operate all
+storage and missing-font fallback. Play, pause and seek the recording; operate all
 native disclosures. Verify links and downloaded VSIX/JSON bytes, not merely their
 labels. Check the home, search, a post, Koima and Tempus after removing Calliope
 styles from the shared stylesheet. Record results in the PR delivery gate.
@@ -64,3 +63,23 @@ cards remain available at their original URLs.
 - Component integration: https://liquidglass.onemorethink.dev/docs/ai
 - Typeface provenance: `static/fonts/calliope/sources.json`
 - Paper theme downloads: existing `static/calliope/downloads/` artifacts
+
+## Recording source and export
+
+The 29-second sequence comes from `images/demo.gif` at Calliope commit
+`b46f160ef915141c13ded112a01bed6c5e69aa7a`. This is a product recording, not
+an illustration or a new screen capture. Its original editor theme remains
+visible in both page appearances. Source URL and input/output hashes are in
+`static/videos/calliope/source.json`.
+
+Export the GIF with FFmpeg (H.264/yuv420p for browser compatibility):
+
+```sh
+ffmpeg -i demo.gif -vf fps=20 -an -c:v libx264 -preset slow -crf 23 \
+  -pix_fmt yuv420p -movflags +faststart inline-editing-v1.mp4
+ffmpeg -ss 4 -i demo.gif -frames:v 1 inline-editing-v1.png
+```
+
+The poster is an unaltered frame at four seconds. The video has no audio and
+loads on user request (`preload="none"`). Native controls provide pause, seek,
+and full screen; the direct link also lets phone users open the original size.

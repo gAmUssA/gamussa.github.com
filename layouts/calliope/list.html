@@ -24,41 +24,22 @@
     </div>
 
   </section>
-  <section class="cl-editor-section cl-wrap" aria-label="A page in Calliope">
-    <figure class="cl-demo" id="editor" aria-label="Interactive illustration of Markdown rendering">
+  <section class="cl-editor-section cl-wrap" aria-label="Calliope in VS Code">
+    <figure class="cl-demo" id="editor">
       <div class="cl-demo-toolbar">
-        <span class="cl-demo-label">A page in progress</span>
-        <div class="cl-mode-controls" aria-label="Example display" hidden>
-        </div>
+        <span class="cl-demo-label">Inside the editor</span>
+        <span class="cl-recording-label">Calliope in VS Code · 29 seconds · No audio</span>
       </div>
-      <div class="cl-manuscript">
-        <p class="cl-file">a-place-to-start.md</p>
-        <div id="demo-rendered" class="cl-rendered">
-          <h2>A place to start</h2>
-          <p>There is a particular pleasure in finding the right words for an ordinary thing.</p>
-          <p>A conversation on a walk can leave you with <em>an idea worth keeping.</em></p>
-          <blockquote><p>Begin with what you noticed.</p></blockquote>
-          <div class="cl-demo-note">
-            <p class="cl-note-title">Note to self</p>
-            <p>Leave a little room for the unexpected.</p>
-          </div>
-          <p class="cl-manuscript-end">The rest can follow.</p>
-        </div>
-        <pre id="demo-source" class="cl-source" tabindex="0" aria-label="Markdown source of the example" hidden><code># A place to start
-
-There is a particular pleasure in finding
-the right words for an ordinary thing.
-
-A conversation on a walk can leave you with *an idea worth keeping.*
-
-&gt; Begin with what you noticed.
-
-&gt; [!NOTE] Note to self
-&gt; Leave a little room for the unexpected.
-
-The rest can follow.</code></pre>
-      </div>
-      <figcaption><span id="demo-status" aria-live="polite">Reading view. Formatting appears in place.</span><span>Interactive illustration, not a running VS Code editor.</span></figcaption>
+      <video class="cl-recording" controls playsinline preload="none" width="800" height="530" poster="{{ "images/calliope/inline-editing-v1.png" | relURL }}" aria-label="Calliope running inside VS Code" aria-describedby="demo-caption" tabindex="0">
+        <source src="{{ "videos/calliope/inline-editing-v1.mp4" | relURL }}" type="video/mp4">
+        <p><a href="{{ "videos/calliope/inline-editing-v1.mp4" | relURL }}">Watch the Calliope recording</a>.</p>
+      </video>
+      <figcaption id="demo-caption">Headings, emphasis, tasks, and diagrams rendered inside the same Markdown editor. Actual recording from the <a href="https://github.com/gAmUssA/calliope-md#readme">Calliope README</a>.</figcaption>
+      <details class="cl-recording-description">
+        <summary>Recording description</summary>
+        <p>A single VS Code editor scrolls through <code>showcase.md</code>. Headings are styled in place. Bold, italic, and struck-through text appear within paragraphs, followed by checked and unchecked tasks. The recording continues through highlighted code, diagrams, a table, blockquotes, and lists, then the extension settings and commands. The document stays in one editor throughout.</p>
+      </details>
+      <a class="cl-text-link cl-recording-download" href="{{ "videos/calliope/inline-editing-v1.mp4" | relURL }}">Open the recording full size</a>
     </figure>
   </section>
 
@@ -66,7 +47,7 @@ The rest can follow.</code></pre>
     <div class="cl-margin-note"><span>Less punctuation between you and your next thought.</span></div>
     <div>
       <h2 id="reading-title">Read the page.<br>Reach for the syntax.</h2>
-      <p>See heading sizes and emphasis as you read. Move your cursor into a line and the Markdown comes back into view, ready to edit.</p>
+      <p>Write Markdown and see its formatting in place. Syntax markers hide when your cursor is elsewhere, appear faintly on the current line, and become fully visible when you edit inside them.</p>
       <p>Your writing and its formatting live in the same editor. There is no preview pane to keep in sync.</p>
     </div>
     <div class="cl-syntax-study" aria-label="Bold Markdown before and after rendering">
