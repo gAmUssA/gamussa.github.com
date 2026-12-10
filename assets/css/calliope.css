@@ -95,7 +95,10 @@ html { background: var(--cl-paper); scroll-behavior: smooth; scroll-padding-top:
 .cl-link-example code { display: block; font-size: .9375rem; overflow-wrap: anywhere; }
 .cl-link-result { display: block; width: fit-content; margin-top: 1.15rem; color: var(--cl-green); font: italic 1.75rem/1.5 Lora,Georgia,serif; }
 .cl-diagram-example { min-width: 0; padding: 1.5rem; background: var(--cl-sheet); border: 1px solid var(--cl-line); }
-.cl-diagram-example img { width: 100%; max-width: 14rem; margin-inline: auto; padding: 16px; background: #fffdf8; }
+.cl-diagram-surface { display: grid; min-height: 27rem; place-items: center; }
+.cl-diagram-example img { width: 100%; max-width: 14rem; margin-inline: auto; padding: 16px; background: #fffdf8; cursor: pointer; }
+.cl-diagram-example img:focus-visible { outline: 3px solid var(--cl-accent); outline-offset: 4px; }
+.cl-diagram-source { width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; font: .875rem/1.7 ui-monospace,monospace; }
 .cl-diagram-example summary { font-size: .875rem; }
 .cl-diagram-example pre { padding-top: .5rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8125rem; }
 .cl-agent, .cl-theme { display: grid; grid-template-columns: 1fr 1.1fr; gap: 7rem; padding-block: 5.5rem; border-bottom: 1px solid var(--cl-line); }
