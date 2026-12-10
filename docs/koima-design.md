@@ -22,3 +22,14 @@ ENERGY 2 / RHYTHM 2 / MOTION 1.
 - At phone widths, stack the hero and content sections, retain visible section
   links, and keep every control accessible by keyboard and touch. The selector's
   40px buttons have a 4px hit-area extension above and below inside the 48px row.
+
+## Social preview
+
+`assets/social/koima-rest-v1.html` reuses the page stylesheet and real app
+screenshots for the 1200×630 card at `static/images/og/koima-rest-v1.png`.
+Open the HTML in Chrome at a 1200×630 viewport with device scale factor 1,
+wait for fonts and images to load, then capture the viewport as PNG. Check a
+600×315 preview before replacing the export. The fixed composition is an
+export source, not a responsive page. It uses system fonts, so render on macOS
+to retain the current typography. Update the filename and front matter when
+replacing a published card. The previous image remains available for old links.
