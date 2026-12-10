@@ -11,7 +11,7 @@ The Ruby tools belong to this project; no global gem install is required.
 | Asciidoctor, Rouge, and Logger | `Gemfile` and committed `Gemfile.lock` | Dependabot checks Bundler weekly. Exact versions must change with the lock file. Logger is explicit because Asciidoctor requires it under Ruby 4. |
 | PaperMod | Git submodule commit | Dependabot checks submodules weekly. Use the upstream development branch, which contains compatibility fixes newer than the v8.0 release. |
 | Node | `.node-version` | Check Node security releases monthly; update the pin in a separate toolchain PR. |
-| React, UI SDK, Tailwind, TypeScript | `package.json` and `package-lock.json` | Dependabot checks npm weekly. UI SDK versions follow the Liquid Glass registry's tested pair. |
+| React, UI SDK, CodeMirror, Tailwind, TypeScript | `package.json` and `package-lock.json` | Dependabot checks npm weekly. UI SDK versions follow the Liquid Glass registry's tested pair. |
 | Liquid Glass components | `assets/js/components/liquid-glass/upstream.json` | Check the upstream registry monthly. Reinstall verbatim, review the diff, update hashes, and rerun browser checks. |
 | GitHub Actions | Full commit SHA with version comment | Dependabot checks Actions weekly. Review major-version runner requirements before merging. |
 | Medium Zoom | Version in `layouts/partials/extend_footer.html` | Check [official releases](https://github.com/francoischalifour/medium-zoom/releases) monthly; 1.1.0 is current. |
@@ -48,6 +48,10 @@ and Tabs registry items are installed unchanged under
 components through props and classes in `assets/js/koima.tsx` or
 `assets/js/tempus.tsx`, or `assets/js/calliope.tsx`; do not patch
 the installed engine. See [ADR 0005](adr/0005-product-page-glass-controls.md).
+
+Calliope also bundles CodeMirror for its editable inline-Markdown demonstration.
+Its presentation tests run in `npm run check` with Node's built-in test runner.
+The editor and animation behavior are documented in [Calliope's page guide](calliope-page.md).
 
 Historical utility pages and the slide deck retain their original static assets.
 Those archival libraries are separate from the active Hugo/PaperMod toolchain;

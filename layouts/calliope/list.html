@@ -24,22 +24,34 @@
     </div>
 
   </section>
-  <section class="cl-editor-section cl-wrap" aria-label="Calliope in VS Code">
+  <section class="cl-editor-section cl-wrap" aria-label="Try writing with Calliope">
     <figure class="cl-demo" id="editor">
       <div class="cl-demo-toolbar">
-        <span class="cl-demo-label">Inside the editor</span>
-        <span class="cl-recording-label">Calliope in VS Code · 29 seconds · No audio</span>
+        <span class="cl-demo-label">A page in your hands</span>
+        <span class="cl-demo-invitation">Click into the words. Make them yours.</span>
       </div>
-      <video class="cl-recording" controls playsinline preload="none" width="800" height="530" poster="{{ "images/calliope/inline-editing-v1.png" | relURL }}" aria-label="Calliope running inside VS Code" aria-describedby="demo-caption" tabindex="0">
-        <source src="{{ "videos/calliope/inline-editing-v1.mp4" | relURL }}" type="video/mp4">
-        <p><a href="{{ "videos/calliope/inline-editing-v1.mp4" | relURL }}">Watch the Calliope recording</a>.</p>
-      </video>
-      <figcaption id="demo-caption">Headings, emphasis, tasks, and diagrams rendered inside the same Markdown editor. Actual recording from the <a href="https://github.com/gAmUssA/calliope-md#readme">Calliope README</a>.</figcaption>
-      <details class="cl-recording-description">
-        <summary>Recording description</summary>
-        <p>A single VS Code editor scrolls through <code>showcase.md</code>. Headings are styled in place. Bold, italic, and struck-through text appear within paragraphs, followed by checked and unchecked tasks. The recording continues through highlighted code, diagrams, a table, blockquotes, and lists, then the extension settings and commands. The document stays in one editor throughout.</p>
-      </details>
-      <a class="cl-text-link cl-recording-download" href="{{ "videos/calliope/inline-editing-v1.mp4" | relURL }}">Open the recording full size</a>
+      <div class="cl-writing-surface">
+        <p class="cl-file">a-place-to-start.md</p>
+        <div id="calliope-editor" hidden></div>
+        <article id="calliope-editor-fallback" class="cl-editor-fallback">
+          <p class="cl-fine">Static example. The interactive editor needs JavaScript to load.</p>
+          <h2>A place to start</h2>
+          <p>Write a sentence. Keep <strong>a thought worth keeping</strong>.</p>
+          <p>Let <em>the words</em> find their shape.</p>
+          <ul><li>Follow the thought</li><li><s>Leave room for a second draft</s></li></ul>
+          <blockquote>The rest can follow.</blockquote>
+        </article>
+      </div>
+      <div id="calliope-demo-controls" class="cl-demo-controls" hidden>
+        <p id="calliope-demo-status" role="status">Try editing the bold text or checking a task.</p>
+        <div class="cl-demo-actions">
+          <button type="button" data-demo-replay>Replay animation</button>
+          <button type="button" data-demo-pause hidden>Pause animation</button>
+          <button type="button" data-demo-reset>Reset example</button>
+        </div>
+      </div>
+      <figcaption id="calliope-demo-help">An editable demo of Calliope’s inline formatting. Try headings, emphasis, code, quotes, and tasks. Your changes stay on this page.</figcaption>
+      <noscript><p class="cl-fine">Enable JavaScript to edit this example. In Calliope, you write directly in your Markdown file.</p></noscript>
     </figure>
   </section>
 

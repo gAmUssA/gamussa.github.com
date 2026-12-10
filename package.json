@@ -4,12 +4,17 @@
   "type": "module",
   "scripts": {
     "assets": "npm run assets:koima && npm run assets:tempus && npm run assets:calliope",
-    "check": "tsc --noEmit && node scripts/check-liquid-glass.mjs",
+    "check": "tsc --noEmit && node scripts/check-liquid-glass.mjs && node --test tests/*.test.mjs",
     "assets:koima": "tailwindcss -i assets/css/koima-glass.css -o assets/generated/koima-glass.css --minify",
     "assets:tempus": "tailwindcss -i assets/css/tempus-glass.css -o assets/generated/tempus-glass.css --minify",
     "assets:calliope": "tailwindcss -i assets/css/calliope-glass.css -o assets/generated/calliope-glass.css --minify"
   },
   "dependencies": {
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/lang-markdown": "6.5.3",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.2",
     "@ui-sdk/core": "0.1.0-beta.13",
     "@ui-sdk/react": "0.1.0-beta.13",
     "react": "19.3.1",

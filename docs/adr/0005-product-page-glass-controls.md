@@ -57,3 +57,13 @@ Replace the Reading/Markdown selector with the actual VS Code recording from
 the product README. Switching the whole example between modes implied a separate
 preview, contrary to Calliope's cursor-driven inline rendering. Calliope now
 uses only GlassButton; the native video works without React or page JavaScript.
+
+## Calliope interactive editor, 2026-12-10
+
+The recording correction did not meet the author's request for an animated,
+hands-on simulation. Replace it with one editable Markdown document, decorated
+according to caret position, and a short interruptible introductory animation.
+CodeMirror provides selection, composition, paste and history; a focused adapter
+provides Calliope-like presentation. The browser demo explicitly covers a subset
+of the extension. No preview switch or editor chrome is introduced. Existing
+published recording assets remain available at their original URLs.
