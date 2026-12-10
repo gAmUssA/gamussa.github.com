@@ -22,3 +22,6 @@ fix_asciidoc.rb
 _old_awestruct/
 .history
 .playwright-mcp
+node_modules/
+assets/generated/
+assets/jsconfig.json

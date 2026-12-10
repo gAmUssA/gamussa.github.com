@@ -1,0 +1,16 @@
+{
+  "source": "https://liquidglass.onemorethink.dev",
+  "registryItems": [
+    "button",
+    "tabs"
+  ],
+  "retrieved": "2026-12-09",
+  "files": {
+    "dom-snapshot.ts": "d3fe73c2918e1adb3c1534a4ee41dd87cdb115304508fa139957e359b3613629",
+    "engine.ts": "039cdf773335016243c7db7e60faf7038e555878bd8b6f34295e9a280acbd680",
+    "glass-button.tsx": "0d54e0b64d1592c38bad8e8f00254e37d3df82fb99ec846149068fcff24d31ad",
+    "glass-layer.tsx": "9d89d976522845d026efc7a69e82fda27c442901b6fdd7acd0101363447c0f42",
+    "glass-lens.tsx": "3eea7db919cba35a28b29cf6c2847f2568988e9935b814220dcc0ee84f44d0d9",
+    "glass-tabs.tsx": "0f891be29507b71eca623f0801c62496c867de42ec7b0fb34f330655a97b714a"
+  }
+}

@@ -10,21 +10,23 @@
   <link rel="canonical" href="{{ .Permalink }}">
   <link rel="icon" type="image/webp" href="{{ "koima/app/icon-64.webp" | relURL }}">
   <link rel="apple-touch-icon" href="{{ "koima/app/icon-180.png" | relURL }}">
-  <meta name="theme-color" content="#0b0a1f">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#faf8f5">
+  <meta name="color-scheme" content="light dark">
   {{- /* Safari Smart App Banner, derived from the App Store URL's id. */}}
   {{- with site.Params.koimaAppStoreURL }}{{ with findRESubmatch `/id([0-9]+)` . 1 }}
   <meta name="apple-itunes-app" content="app-id={{ index (index . 0) 1 }}">
   {{- end }}{{ end }}
-  {{- /* No extend_head on purpose: it loads Google Fonts, and a page that
-         promises "no tracking" makes no third-party requests. Type is the
-         Apple rounded system face, the same one the app uses. */}}
+  {{- $themeJS := resources.Get "js/koima-theme.ts" | js.Build (dict "minify" true "target" "es2022") }}
+  <script>{{ $themeJS.Content | safeJS }}</script>
   {{- partial "templates/opengraph.html" . }}
   {{- partial "templates/twitter_cards.html" . }}
-  {{- $koimaCSS := resources.Get "css/koima.css" | minify | fingerprint }}
+  {{- $koimaCSS := slice (resources.Get "generated/koima-glass.css") (resources.Get "css/koima.css") | resources.Concat "css/koima.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $koimaCSS.RelPermalink }}" integrity="{{ $koimaCSS.Data.Integrity }}" crossorigin="anonymous">
 </head>
 <body class="koima-page">
   {{- block "main" . }}{{ end }}
+  {{- $opts := dict "targetPath" "js/koima.js" "target" "es2022" "JSX" "automatic" "minify" true "defines" (dict "process.env.NODE_ENV" `"production"`) }}
+  {{- $script := resources.Get "js/koima.tsx" | js.Build $opts | fingerprint }}
+  <script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" crossorigin="anonymous"></script>
 </body>
 </html>
