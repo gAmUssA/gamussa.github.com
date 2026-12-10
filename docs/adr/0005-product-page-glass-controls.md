@@ -31,3 +31,12 @@ a JavaScript bundle and a Node build prerequisite; other pages load neither.
 Registry updates need explicit reinstallation, updated hashes, and browser
 verification. Future product pages may reuse these components, but this change
 does not redesign Tempus or Cueglass. Glass stays on controls, not content panels.
+
+## Tempus adoption, 2026-12-09
+
+Tempus now uses the same installed Button and Tabs components, with its own
+entry points, stylesheet, and appearance preference. No dependencies were added
+or upgraded. The static screenshot, links, content, and native disclosures work
+without JavaScript; the library still owns rendering and motion fallbacks.
+The build compiles both pages' utility styles separately. Cueglass and the blog
+continue to use their existing assets.

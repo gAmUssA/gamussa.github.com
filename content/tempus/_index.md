@@ -1,9 +1,10 @@
 ---
-title: "Tempus — World Clock & Meeting Finder for iPhone, iPad & Apple Watch"
+title: "Tempus | World Clock & Meeting Finder"
 layout: "tempus"
 url: "/tempus/"
-description: "New in 2.1: upcoming clock changes, meeting lengths, a World Clocks widget you can shift by an hour, and sunrise and sunset on Apple Watch. No accounts, ads, or tracking."
-summary: "New in 2.1: upcoming clock changes, meeting lengths, a World Clocks widget you can shift by an hour, and sunrise and sunset on Apple Watch. No accounts, ads, or tracking."
-images:
-  - "/images/og/tempus-landing.png"
+description: "Keep your cities together, compare local times, and find a meeting time that fits. Tempus for iPhone, iPad, and Apple Watch. No accounts, ads, or tracking."
+summary: "World clocks for the people you call, time conversion, and meeting planning across time zones."
+cover:
+  image: "images/og/tempus-timing-v1.png"
+  alt: "Tempus. Good timing, wherever they are. World clock and meeting finder, beside the app's clock list on iPhone."
 ---

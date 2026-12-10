@@ -21,24 +21,27 @@ The Ruby tools belong to this project; no global gem install is required.
 The theme's bundled assets follow its submodule pin. Giscus, Google Fonts, and
 PostHog are hosted services and do not have a site-managed package lock.
 
-## Koima controls
+## Product-page controls
 
 Use Node from `.node-version`. Install locally with `npm ci --ignore-scripts`,
 then run `npm run check` and `npm run assets` before a direct Hugo build.
 The `just build`, `just dev`, and `just preview` recipes run both commands.
 When editing utility classes during `hugo server`, run `npm run assets` again,
-or keep `npm run assets -- --watch` running in another terminal.
+or keep `npm run assets:koima -- --watch` or `npm run assets:tempus -- --watch`
+running in another terminal for the page being edited.
 
-Tailwind emits `assets/generated/koima-glass.css`, which is gitignored. Hugo
-bundles React and the controls with `js.Build`. Both assets load only on
-`/koima/`; other product pages and PaperMod do not load React or Tailwind.
-There is no runtime CDN or third-party font request on Koima.
+Tailwind emits separate `assets/generated/koima-glass.css` and
+`assets/generated/tempus-glass.css` files, which are gitignored. Hugo bundles
+React and each page's controls with `js.Build`. Each page loads its own assets;
+other product pages and PaperMod do not load React or Tailwind. Neither Koima
+nor Tempus makes runtime CDN, analytics, or third-party font requests.
 
 The author requested Liquid Glass's source-distribution integration. The Button
 and Tabs registry items are installed unchanged under
 `assets/js/components/liquid-glass/`, with their MIT license and SHA-256 manifest.
 `npm run check` verifies those hashes as well as TypeScript. Customize the
-components through props and classes in `assets/js/koima.tsx`; do not patch
+components through props and classes in `assets/js/koima.tsx` or
+`assets/js/tempus.tsx`; do not patch
 the installed engine. See [ADR 0005](adr/0005-product-page-glass-controls.md).
 
 Historical utility pages and the slide deck retain their original static assets.
