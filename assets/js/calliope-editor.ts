@@ -3,7 +3,7 @@ import { Decoration, type DecorationSet, EditorView, keymap, ViewPlugin, type Vi
 import { defaultKeymap, history, historyKeymap } from '@codemirror/commands';
 import { markdown, markdownLanguage } from '@codemirror/lang-markdown';
 import { syntaxTree } from '@codemirror/language';
-import { presentMarkdown, sample } from './calliope-markdown';
+import { presentMarkdown, sample as writingSample } from './calliope-markdown';
 
 const tourChange = Annotation.define<boolean>();
 const moveTourCaret = StateEffect.define<number | null>();
@@ -71,15 +71,15 @@ const inlineFormatting = ViewPlugin.fromClass(class {
   }
 }, { decorations: plugin => plugin.decorations });
 
-const host = document.getElementById('calliope-editor');
-const fallback = document.getElementById('calliope-editor-fallback');
-const controls = document.getElementById('calliope-demo-controls');
-const replay = document.querySelector<HTMLButtonElement>('[data-demo-replay]');
-const pause = document.querySelector<HTMLButtonElement>('[data-demo-pause]');
-const reset = document.querySelector<HTMLButtonElement>('[data-demo-reset]');
-const status = document.getElementById('calliope-demo-status');
-
-if (host && controls && replay && pause && reset && status) {
+function mountExample(editorId: string, controlsId: string, helpId: string, sample: string, tour: 'writing' | 'tasks') {
+  const host = document.getElementById(editorId);
+  const fallback = document.getElementById(`${editorId}-fallback`);
+  const controls = document.getElementById(controlsId);
+  const replay = controls?.querySelector<HTMLButtonElement>('[data-demo-replay]');
+  const pause = controls?.querySelector<HTMLButtonElement>('[data-demo-pause]');
+  const reset = controls?.querySelector<HTMLButtonElement>('[data-demo-reset]');
+  const status = controls?.querySelector<HTMLElement>('[role="status"]');
+  if (!host || !controls || !replay || !pause || !reset || !status) return;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let timer: ReturnType<typeof setTimeout> | undefined;
   let steps: { delay: number; run: () => void }[] = [];
@@ -98,7 +98,7 @@ if (host && controls && replay && pause && reset && status) {
     markdown({ base: markdownLanguage, completeHTMLTags: false, pasteURLAsLink: false }),
     history(), keymap.of([...defaultKeymap, ...historyKeymap]),
     EditorView.lineWrapping, tourCaret, inlineFormatting,
-    EditorView.contentAttributes.of({ 'aria-label': 'Try Calliope: editable Markdown', 'aria-describedby': 'calliope-demo-help', spellcheck: 'false' }),
+    EditorView.contentAttributes.of({ 'aria-label': tour === 'tasks' ? 'Edit the reading-list specification in Markdown' : 'Try Calliope: editable Markdown', 'aria-describedby': helpId, spellcheck: 'false' }),
     EditorView.updateListener.of(update => {
       if (update.docChanged && update.transactions.some(t => !t.annotation(tourChange))) {
         clearTimeout(timer);
@@ -138,6 +138,23 @@ if (host && controls && replay && pause && reset && status) {
   const animate = () => {
     if (dirty || reducedMotion.matches) return;
     stop();
+    if (tour === 'tasks') {
+      view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: sample }, annotations: [tourChange.of(true), Transaction.addToHistory.of(false)] });
+      say('Check a finished task in the document. Click anywhere to take over.');
+      const tasks = Array.from(sample.matchAll(/^- \[ \]/gm)).slice(0, 2);
+      steps = tasks.flatMap(task => {
+        const position = task.index + 3;
+        return [
+          { delay: 450, run: () => view.dispatch({ effects: moveTourCaret.of(position), annotations: tourChange.of(true) }) },
+          { delay: 450, run: () => view.dispatch({ changes: { from: position, to: position + 1, insert: 'x' }, effects: moveTourCaret.of(null), annotations: [tourChange.of(true), Transaction.addToHistory.of(false)] }) },
+        ];
+      });
+      steps.push({ delay: 400, run: () => {} });
+      playing = true;
+      syncControls();
+      advance();
+      return;
+    }
     const phrase = '**a thought worth keeping**';
     const from = sample.indexOf(phrase);
     view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: sample.replace(phrase, '') }, effects: moveTourCaret.of(from), annotations: [tourChange.of(true), Transaction.addToHistory.of(false)] });
@@ -176,5 +193,9 @@ if (host && controls && replay && pause && reset && status) {
       if (!interacted && !reducedMotion.matches) animate();
     }
   }, { threshold: .35 });
-  observer.observe(host);
+  observer.observe(tour === 'tasks' ? host.querySelector('.cl-md-task-line') ?? host : host);
 }
+
+mountExample('calliope-editor', 'calliope-demo-controls', 'calliope-demo-help', writingSample, 'writing');
+const specification = document.querySelector('#calliope-prd-editor-fallback code')?.textContent;
+if (specification) mountExample('calliope-prd-editor', 'calliope-prd-controls', 'calliope-prd-help', specification, 'tasks');

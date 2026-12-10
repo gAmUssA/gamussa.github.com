@@ -96,29 +96,15 @@ html { background: var(--cl-paper); scroll-behavior: smooth; scroll-padding-top:
 .cl-link-result { display: block; width: fit-content; margin-top: 1.15rem; color: var(--cl-green); font: italic 1.75rem/1.5 Lora,Georgia,serif; }
 .cl-diagram-example { min-width: 0; padding: 1.5rem; background: var(--cl-sheet); border: 1px solid var(--cl-line); }
 .cl-diagram-example img { width: 100%; max-width: 14rem; margin-inline: auto; padding: 16px; background: #fffdf8; }
-.cl-diagram-example summary, .cl-example-source summary { font-size: .875rem; }
-.cl-diagram-example pre, .cl-example-source pre { padding-top: .5rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8125rem; }
+.cl-diagram-example summary { font-size: .875rem; }
+.cl-diagram-example pre { padding-top: .5rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8125rem; }
 .cl-agent, .cl-theme { display: grid; grid-template-columns: 1fr 1.1fr; gap: 7rem; padding-block: 5.5rem; border-bottom: 1px solid var(--cl-line); }
 .cl-agent h2, .cl-theme h2 { margin-block: 1rem 1.5rem; font-size: clamp(2rem,3.5vw,3rem); line-height: 1.25; letter-spacing: -.035em; }
 .cl-agent-copy { align-self: center; }
 .cl-agent-copy > p + p { margin-top: 1rem; }
 .cl-spec-example { min-width: 0; padding: 1.5rem; background: var(--cl-sheet); border: 1px solid var(--cl-line); }
-.cl-spec-rendered { font: 1rem/1.75 Lora,Georgia,serif; }
-.cl-spec-rendered h3 { font-size: 1.5rem; line-height: 1.3; }
-.cl-spec-rendered h4 { margin-block: 1.5rem .5rem; color: var(--cl-accent); font: 600 1.125rem/1.4 Lora,Georgia,serif; }
-.cl-spec-rendered ul { margin-block: .65rem 0; }
-.cl-spec-rendered .cl-task-list { list-style: none; padding-left: 0; }
-.cl-task-list label { display: grid; grid-template-columns: 18px minmax(0,1fr); align-items: start; gap: .75rem; min-height: 44px; padding-block: .5rem; cursor: pointer; }
-.cl-task-list input { width: 18px; height: 18px; margin-top: 5px; accent-color: var(--cl-green); cursor: pointer; }
-.cl-task-list input:focus-visible { outline: 3px solid var(--cl-accent); outline-offset: 4px; }
-.cl-task-list label:hover .cl-task-text { color: var(--cl-accent); }
-.cl-task-list label:active { opacity: .8; }
-.cl-task-text { background-image: linear-gradient(currentColor,currentColor); background-repeat: no-repeat; background-position: left 55%; background-size: 0% 1px; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size 280ms ease-out, color 180ms ease-out; }
-.cl-task-list input:checked + span .cl-task-text { color: var(--cl-muted); background-size: 100% 1px; }
-@media (forced-colors: active) {
-  .cl-task-list input:checked + span .cl-task-text { text-decoration: line-through; }
-}
-.cl-example-source { margin-top: 1.5rem; border-top: 1px solid var(--cl-line); }
+.cl-spec-example:focus-within { outline: 2px solid var(--cl-accent); outline-offset: 4px; }
+.cl-prd-source { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .875rem; }
 .cl-ownership { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem 7rem; padding-block: 5.5rem; }
 .cl-ownership > .cl-kicker { grid-column: 1 / -1; }
 .cl-ownership h2 { font-size: clamp(2.4rem,4.2vw,3.5rem); line-height: 1.22; letter-spacing: -.04em; }
@@ -189,35 +175,35 @@ html { background: var(--cl-paper); scroll-behavior: smooth; scroll-padding-top:
 .cl-writing-surface { padding: 2rem 3rem 2.5rem; border: 1px solid var(--cl-editor-line); background: var(--cl-sheet); }
 .cl-writing-surface:focus-within { outline: 2px solid var(--cl-accent); outline-offset: 4px; }
 .cl-writing-surface .cl-file { padding-bottom: 1rem; }
-#calliope-editor { min-height: 400px; }
-#calliope-editor .cm-editor { background: transparent; color: var(--cl-ink); font: 1.125rem/1.8 Lora,Georgia,serif; }
-#calliope-editor .cm-editor.cm-focused { outline: none; }
-#calliope-editor .cm-scroller { font: inherit; overflow: visible; }
-#calliope-editor .cm-content { min-height: 400px; padding: 0; caret-color: var(--cl-accent); overflow-wrap: anywhere; }
-#calliope-editor .cm-line { padding-inline: 0; }
-#calliope-editor .cm-cursor { border-left-color: var(--cl-accent); }
-#calliope-editor .cm-selectionBackground { background: #b5c8af70; }
-#calliope-editor .cl-md-heading { font-weight: 500; line-height: 1.4; letter-spacing: -.035em; }
-#calliope-editor .cl-md-h1 { font-size: 2.25rem; }
-#calliope-editor .cl-md-h2 { font-size: 1.8rem; }
-#calliope-editor .cl-md-h3 { font-size: 1.5rem; }
-#calliope-editor .cl-md-strong { font-weight: 600; }
-#calliope-editor .cl-md-em { font-style: italic; }
-#calliope-editor .cl-md-strike, #calliope-editor .cl-md-done { text-decoration: line-through; }
-#calliope-editor .cl-md-done { color: var(--cl-muted); }
-#calliope-editor .cl-md-code { font-family: ui-monospace,monospace; font-size: .9em; background: var(--cl-note); border-radius: 3px; }
-#calliope-editor .cl-md-marker, #calliope-editor .cl-md-ghost { font-family: ui-monospace,monospace; font-size: .8em; font-style: normal; font-weight: 400; }
-#calliope-editor .cl-md-marker { color: var(--cl-accent); }
-#calliope-editor .cl-md-ghost { color: var(--cl-muted); }
-#calliope-editor .cl-md-quote { border-left: 2px solid var(--cl-accent); padding-left: 1rem; font-style: italic; }
-#calliope-editor .cl-md-task-line { min-height: 44px; }
+.cl-inline-editor { min-height: 400px; }
+.cl-inline-editor .cm-editor { background: transparent; color: var(--cl-ink); font: 1.125rem/1.8 Lora,Georgia,serif; }
+.cl-inline-editor .cm-editor.cm-focused { outline: none; }
+.cl-inline-editor .cm-scroller { font: inherit; overflow: visible; }
+.cl-inline-editor .cm-content { min-height: 400px; padding: 0; caret-color: var(--cl-accent); overflow-wrap: anywhere; }
+.cl-inline-editor .cm-line { padding-inline: 0; }
+.cl-inline-editor .cm-cursor { border-left-color: var(--cl-accent); }
+.cl-inline-editor .cm-selectionBackground { background: #b5c8af70; }
+.cl-inline-editor .cl-md-heading { font-weight: 500; line-height: 1.4; letter-spacing: -.035em; }
+.cl-inline-editor .cl-md-h1 { font-size: 2.25rem; }
+.cl-inline-editor .cl-md-h2 { font-size: 1.8rem; }
+.cl-inline-editor .cl-md-h3 { font-size: 1.5rem; }
+.cl-inline-editor .cl-md-strong { font-weight: 600; }
+.cl-inline-editor .cl-md-em { font-style: italic; }
+.cl-inline-editor .cl-md-strike, .cl-inline-editor .cl-md-done { text-decoration: line-through; }
+.cl-inline-editor .cl-md-done { color: var(--cl-muted); }
+.cl-inline-editor .cl-md-code { font-family: ui-monospace,monospace; font-size: .9em; background: var(--cl-note); border-radius: 3px; }
+.cl-inline-editor .cl-md-marker, .cl-inline-editor .cl-md-ghost { font-family: ui-monospace,monospace; font-size: .8em; font-style: normal; font-weight: 400; }
+.cl-inline-editor .cl-md-marker { color: var(--cl-accent); }
+.cl-inline-editor .cl-md-ghost { color: var(--cl-muted); }
+.cl-inline-editor .cl-md-quote { border-left: 2px solid var(--cl-accent); padding-left: 1rem; font-style: italic; }
+.cl-inline-editor .cl-md-task-line { min-height: 44px; }
 .cl-md-task-wrap { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0 -4px 0 -10px; vertical-align: middle; cursor: pointer; }
 .cl-md-task { width: 18px; height: 18px; accent-color: var(--cl-green); cursor: pointer; }
 .cl-md-task:focus-visible { outline: 2px solid var(--cl-accent); outline-offset: 4px; }
 .cl-md-task-wrap:hover { background: var(--cl-note); border-radius: 4px; }
 .cl-tour-caret { display: inline-block; height: 1.1em; border-left: 2px solid var(--cl-accent); vertical-align: -.15em; margin-right: -2px; }
 .cl-demo-controls { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
-#calliope-demo-status { flex: 1 1 20rem; color: var(--cl-muted); font-size: .875rem; }
+.cl-demo-controls [role="status"] { flex: 1 1 20rem; color: var(--cl-muted); font-size: .875rem; }
 .cl-demo-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .cl-demo-actions button { min-height: 44px; padding: .5rem .75rem; border: 1px solid var(--cl-editor-line); border-radius: 5px; color: var(--cl-ink); background: var(--cl-sheet); font: 500 .8125rem/1.4 Inter,sans-serif; }
 .cl-demo-actions button:hover:enabled { background: var(--cl-note); text-decoration: underline; }
@@ -227,8 +213,27 @@ html { background: var(--cl-paper); scroll-behavior: smooth; scroll-padding-top:
 .cl-editor-fallback blockquote { border-left: 2px solid var(--cl-accent); padding-left: 1rem; font-style: italic; }
 @media (max-width: 760px) {
   .cl-writing-surface { padding: 1.5rem 1.25rem 2rem; }
-  #calliope-editor .cm-editor, .cl-editor-fallback { font-size: 1rem; }
-  #calliope-editor .cl-md-h1, .cl-editor-fallback h2 { font-size: 1.75rem; }
+  .cl-inline-editor .cm-editor, .cl-editor-fallback { font-size: 1rem; }
+  .cl-inline-editor .cl-md-h1, .cl-editor-fallback h2 { font-size: 1.75rem; }
   .cl-demo-invitation { text-align: center; }
   .cl-demo-controls { gap: .75rem; }
+}
+
+.cl-prd-editor .cm-editor { font-size: 1rem; line-height: 1.75; }
+.cl-prd-editor .cm-content { min-height: 0; }
+.cl-prd-editor .cl-md-h1 { font-size: 1.5rem; }
+.cl-prd-editor .cl-md-h2 { font-size: 1.125rem; color: var(--cl-accent); }
+.cl-prd-editor .cl-md-done {
+  text-decoration: none;
+  background: linear-gradient(currentColor,currentColor) left 55% / 100% 1px no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: cl-task-complete 280ms ease-out;
+}
+@keyframes cl-task-complete {
+  from { background-size: 0% 1px; }
+  to { background-size: 100% 1px; }
+}
+@media (forced-colors: active) {
+  .cl-prd-editor .cl-md-done { text-decoration: line-through; }
 }

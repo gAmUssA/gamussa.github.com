@@ -78,15 +78,17 @@ unchanged by the interactive-demo correction.
 - Editing engine: https://codemirror.net/docs/
 - Component integration: https://liquidglass.onemorethink.dev/docs/ai
 
-## PRD task illustration
+## PRD editor
 
-The reading-list specification uses native labeled checkboxes. Completing a task
-animates a line across its text; wrapped text keeps a line on each text fragment.
-Unchecking reverses the stroke. The source disclosure updates `[ ]` / `[x]` to
-match the current state. Without JavaScript it is labeled as starting source,
-while the native controls and CSS completion state remain functional.
+The reading-list specification uses the same CodeMirror editor and Markdown
+presentation as the opening example. Visitors edit headings, requirements and
+tasks in place. Moving the caret reveals the Markdown on that line; selecting
+text reveals its source. There is no separate source disclosure or view switch.
 
-On the task list's first appearance, a short introduction completes the first
-two tasks and leaves the last for the visitor. Pointer, keyboard or focus input
-cancels pending steps. Reduced motion skips the introduction and transitions;
-backgrounding the tab cancels pending steps. No animation repeats automatically.
+Native checkboxes update the actual task markers, participate in undo/redo, and
+animate a stroke across completed text, including wrapped lines. The short
+introduction visits and completes two task markers, leaving the last task open.
+Each example has independent pause, replay, reset and edit state. Pointer,
+keyboard or focus input stops the introduction before the visitor edits.
+Reduced motion skips the introduction and strike animation. Without JavaScript,
+the PRD remains a visible, readable Markdown document with editing controls hidden.

@@ -32,7 +32,7 @@
       </div>
       <div class="cl-writing-surface">
         <p class="cl-file">a-place-to-start.md</p>
-        <div id="calliope-editor" hidden></div>
+        <div id="calliope-editor" class="cl-inline-editor" hidden></div>
         <article id="calliope-editor-fallback" class="cl-editor-fallback">
           <p class="cl-fine">Static example. The interactive editor needs JavaScript to load.</p>
           <h2>A place to start</h2>
@@ -137,23 +137,10 @@ flowchart TD
     </div>
     <figure class="cl-spec-example">
       <p class="cl-file">reading-list-spec.md</p>
-      <div class="cl-spec-rendered">
-        <h3>A reading list for later</h3>
-        <h4>PRD</h4>
-        <p>Save an article while writing, then return to it without leaving the editor.</p>
-        <ul><li>Save a title and URL.</li><li>Mark an article as read.</li></ul>
-        <h4>Design</h4>
-        <ul><li>A single list, newest first.</li><li>Title, source, and reading status.</li><li>An empty state: &quot;Nothing saved yet.&quot;</li></ul>
-        <h4>Tasks</h4>
-        <ul class="cl-task-list" aria-label="Reading-list project tasks">
-          <li><label><input type="checkbox"><span><span class="cl-task-text">Add the save command</span></span></label></li>
-          <li><label><input type="checkbox"><span><span class="cl-task-text">Build the list view</span></span></label></li>
-          <li><label><input type="checkbox"><span><span class="cl-task-text">Test the empty and saved states</span></span></label></li>
-        </ul>
-      </div>
-      <details class="cl-example-source">
-        <summary>Read the starting Markdown source</summary>
-        <pre tabindex="0" aria-label="Markdown source for the example specification"><code># A reading list for later
+      <div id="calliope-prd-editor" class="cl-inline-editor cl-prd-editor" hidden></div>
+      <div id="calliope-prd-editor-fallback">
+        <p class="cl-fine">Markdown example. Enable JavaScript to edit it in place.</p>
+        <pre class="cl-prd-source" tabindex="0" aria-label="Reading-list specification in Markdown"><code># A reading list for later
 
 ## PRD
 Save an article while writing, then return to it without leaving the editor.
@@ -170,8 +157,16 @@ Save an article while writing, then return to it without leaving the editor.
 - [ ] Add the save command
 - [ ] Build the list view
 - [ ] Test the empty and saved states</code></pre>
-      </details>
-      <figcaption class="cl-example-caption">Sample reading-list specification. Try checking off a task.</figcaption>
+      </div>
+      <div id="calliope-prd-controls" class="cl-demo-controls" hidden>
+        <p role="status">Edit a requirement or check off a finished task.</p>
+        <div class="cl-demo-actions">
+          <button type="button" data-demo-replay>Replay animation</button>
+          <button type="button" data-demo-pause hidden>Pause animation</button>
+          <button type="button" data-demo-reset>Reset example</button>
+        </div>
+      </div>
+      <figcaption id="calliope-prd-help" class="cl-example-caption">Editable sample specification. Click into a line to reveal its Markdown, or check off a task. Changes stay on this page.</figcaption>
     </figure>
   </section>
 
