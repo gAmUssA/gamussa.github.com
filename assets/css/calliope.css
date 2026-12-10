@@ -221,6 +221,7 @@ html { background: var(--cl-paper); scroll-behavior: smooth; scroll-padding-top:
 
 .cl-prd-editor .cm-editor { font-size: 1rem; line-height: 1.75; }
 .cl-prd-editor .cm-content { min-height: 0; }
+.cl-prd-editor .cl-md-source-line { font: .875rem/1.75 ui-monospace,monospace; min-height: 1.75rem; }
 .cl-prd-editor .cl-md-h1 { font-size: 1.5rem; }
 .cl-prd-editor .cl-md-h2 { font-size: 1.125rem; color: var(--cl-accent); }
 .cl-prd-editor .cl-md-done {

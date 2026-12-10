@@ -51,3 +51,48 @@ test('empty completed tasks and nested headings produce valid ranges', () => {
     else assert.ok(part.to > part.from);
   }
 });
+
+test('PRD reveals the whole active line even when the caret is outside its markers', () => {
+  const editor = state('# A heading\n\nKeep **bold** and `code`.\n\n- [x] Completed task\n- [ ] Open task');
+  for (const number of [1, 3, 5, 6]) {
+    const line = editor.doc.line(number);
+    for (const caret of [line.from, line.to]) {
+      const parts = presentMarkdown(editor, caret, undefined, true);
+      assert.deepEqual(parts.filter(p => p.from >= line.from && p.from <= line.to), [
+        { from: line.from, to: line.from, kind: 'line', className: 'cl-md-source-line' },
+      ]);
+      assert.equal(parts.filter(p => p.kind === 'task').length, number >= 5 ? 1 : 2);
+    }
+  }
+  const blurred = presentMarkdown(editor, null, undefined, true);
+  assert.equal(blurred.filter(p => p.kind === 'task').length, 2);
+  assert.ok(blurred.some(p => p.className === 'cl-md-done'));
+  assert.ok(blurred.some(p => p.className === 'cl-md-strong'));
+  assert.ok(!blurred.some(p => p.className === 'cl-md-source-line'));
+});
+
+test('PRD moving to another line restores task rendering without changing source', () => {
+  const doc = '- [x] First\n- [ ] Second';
+  const editor = state(doc);
+  const first = presentMarkdown(editor, 10, undefined, true);
+  assert.deepEqual(first.filter(p => p.kind === 'task').map(p => p.label), ['Second']);
+  const second = presentMarkdown(editor, doc.length, undefined, true);
+  assert.deepEqual(second.filter(p => p.kind === 'task').map(p => [p.label, p.checked]), [['First', true]]);
+  assert.equal(editor.doc.toString(), doc);
+});
+
+test('PRD multiline formatting remains rendered outside the active source line', () => {
+  const editor = state('**First line\nsecond line\nlast line**');
+  const line = editor.doc.line(2);
+  const parts = presentMarkdown(editor, line.from + 3, undefined, true);
+  assert.equal(parts.filter(p => p.className === 'cl-md-strong').length, 2);
+  assert.ok(parts.filter(p => p.kind !== 'line').every(p => p.to <= line.from || p.from >= line.to));
+});
+
+test('PRD bullets render away from the caret and expose source on selection', () => {
+  const editor = state('- Save an article\n- Read it later');
+  assert.equal(presentMarkdown(editor, null, undefined, true).filter(p => p.kind === 'bullet').length, 2);
+  assert.equal(presentMarkdown(editor, 10, undefined, true).filter(p => p.kind === 'bullet').length, 1);
+  const selection = { from: 0, to: editor.doc.length };
+  assert.equal(presentMarkdown(editor, editor.doc.length, selection, true).filter(p => p.kind === 'bullet').length, 0);
+});
