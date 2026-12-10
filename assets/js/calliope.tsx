@@ -10,3 +10,4 @@ if (install?.dataset.marketplace) {
 }
 
 import './calliope-editor';
+import './calliope-prd';
