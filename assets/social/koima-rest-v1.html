@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Koima social preview</title>
+  <link rel="stylesheet" href="../css/koima.css">
+  <style>
+    body { width: 1200px; height: 630px; }
+    main { position: relative; width: 1200px; height: 630px; padding: 50px 64px; }
+    .brand { font-size: 32px; gap: 14px; }
+    .brand img { border-radius: 14px; }
+    .copy { position: absolute; left: 64px; top: 192px; }
+    .copy .eyebrow { font-size: 23px; margin-bottom: 23px !important; }
+    .koima-page h1 { font-size: 92px; line-height: 1.03; letter-spacing: -.06em; font-weight: 600; }
+    h1 em { font-family: Georgia, serif; font-weight: 400; color: var(--accent); }
+    .product-stage { position: absolute; width: 440px; height: 470px; right: 50px; top: 89px; }
+    .stage-ring { width: 420px; }
+    .watch-case { width: 300px; }
+    .address { position: absolute; bottom: 48px; left: 64px; font-size: 23px; color: var(--muted); }
+  </style>
+</head>
+<body class="koima-page">
+  <main>
+    <div class="brand"><img src="../../static/koima/app/icon-180.png" width="52" height="52" alt="">Koima</div>
+    <div class="copy">
+      <p class="eyebrow">A nap timer for Apple Watch</p>
+      <h1>Time for<br>a little <em>rest.</em></h1>
+    </div>
+    <div class="product-stage">
+      <div class="stage-ring" aria-hidden="true"></div>
+      <figure class="watch-case">
+        <img src="../../static/koima/app/watch-02-active-nap.webp" width="416" height="496" alt="Koima's active nap screen on Apple Watch, showing 19 minutes 56 seconds remaining.">
+      </figure>
+    </div>
+    <p class="address">gamov.io/koima</p>
+  </main>
+</body>
+</html>
