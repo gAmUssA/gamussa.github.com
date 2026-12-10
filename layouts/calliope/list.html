@@ -112,17 +112,16 @@
         </div>
         <figure class="cl-diagram-example">
           <p class="cl-example-label">The shape of a draft</p>
-          <img src="{{ "images/calliope/writing-loop.svg" | relURL }}" alt="Notice leads to Draft, then Revise. Revise loops back to Draft to try again." width="194" height="423" loading="lazy">
-          <details>
-            <summary>Read the Mermaid source</summary>
-            <pre tabindex="0" aria-label="Mermaid source for the writing loop"><code>```mermaid
+          <div class="cl-diagram-surface">
+            <img id="calliope-diagram-image" src="{{ "images/calliope/writing-loop.svg" | relURL }}" alt="Notice leads to Draft, then Revise. Revise loops back to Draft to try again." width="194" height="423" loading="lazy" tabindex="0" role="button" aria-label="Show the Mermaid source for the writing loop">
+            <pre id="calliope-diagram-source" class="cl-diagram-source" tabindex="0" aria-label="Mermaid source for the writing loop" hidden><code>```mermaid
 flowchart TD
   notice[Notice] --> draft[Draft]
   draft --> revise[Revise]
   revise -->|Try again| draft
 ```</code></pre>
-          </details>
-          <figcaption class="cl-example-caption">Diagram illustration. Rendering in VS Code follows your editor theme.</figcaption>
+          </div>
+          <figcaption class="cl-example-caption">Click the diagram to read its Mermaid source. Click away to see the rendered diagram again.</figcaption>
         </figure>
       </div>
     </div>

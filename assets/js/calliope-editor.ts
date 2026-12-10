@@ -209,3 +209,30 @@ function mountExample(editorId: string, controlsId: string, helpId: string, samp
 mountExample('calliope-editor', 'calliope-demo-controls', 'calliope-demo-help', writingSample, 'writing');
 const specification = document.querySelector('#calliope-prd-editor-fallback code')?.textContent;
 if (specification) mountExample('calliope-prd-editor', 'calliope-prd-controls', 'calliope-prd-help', specification, 'tasks');
+
+const diagram = document.getElementById('calliope-diagram-image');
+const diagramSource = document.getElementById('calliope-diagram-source');
+if (diagram instanceof HTMLImageElement && diagramSource instanceof HTMLElement) {
+  const surface = diagram.parentElement;
+  const reveal = () => {
+    diagram.hidden = true;
+    diagramSource.hidden = false;
+    diagramSource.focus();
+  };
+  const restore = () => {
+    diagramSource.hidden = true;
+    diagram.hidden = false;
+  };
+  diagram.addEventListener('click', reveal);
+  diagram.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); reveal(); }
+  });
+  diagramSource.addEventListener('blur', restore);
+  surface?.addEventListener('pointerdown', event => {
+    if (diagramSource.hidden || surface.contains(event.target as Node)) return;
+    restore();
+  });
+  surface?.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !diagramSource.hidden) { restore(); diagram.focus(); }
+  });
+}
