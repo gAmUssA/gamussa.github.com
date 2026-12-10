@@ -20,7 +20,7 @@ preview: check assets
 build: check assets
     bundle exec hugo --gc --minify
 
-# Compile the utilities used by Koima's Liquid Glass controls
+# Compile the utilities used by product-page Liquid Glass controls
 assets:
     npm run check
     npm run assets

@@ -1,164 +1,95 @@
 {{ define "main" }}
+{{ $store := "https://apps.apple.com/app/tempus-world-clock/id6757654219" }}
 <a class="skip-link" href="#main-content">Skip to content</a>
-<header class="tempus-header" aria-label="Tempus">
-  <a class="brand" href="{{ .RelPermalink }}" aria-label="Tempus home"><picture><source type="image/webp" srcset="{{ "tempus/icon-1024-1x.webp" | relURL }} 1x, {{ "tempus/icon-1024-2x.webp" | relURL }} 2x"><img src="{{ "tempus/icon-1024.png" | relURL }}" width="1024" height="1024" alt="Tempus clock mark"></picture><span>Tempus</span></a>
-  <a class="gold-button nav-cta" href="https://apps.apple.com/app/tempus-world-clock/id6757654219">Get Tempus</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="{{ .RelPermalink }}"><img src="{{ "tempus/icon-1024-1x.webp" | relURL }}" width="40" height="40" alt="">Tempus</a>
+    <nav class="header-nav" aria-label="Main"><a href="#features">The app</a><a href="#ipad">On iPad</a><a href="#faq-title">Questions</a></nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark appearance" aria-pressed="false" hidden><svg class="theme-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14a8 8 0 0 1-10-10A8 8 0 1 0 20 14Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+    <a class="header-download" href="{{ $store }}">Get Tempus</a>
+  </div>
 </header>
 <main id="main-content">
-  <section class="hero ink-band" aria-labelledby="hero-title"><div class="content-wrap hero-layout"><div class="hero-copy"><p class="eyebrow">World clock · iPhone, iPad + Apple Watch</p><h1 id="hero-title">Every time zone.<br>One glance.</h1><p class="lede">Your cities, together. A new look for the clocks you name, the times you compare, and the meetings you plan — across iPhone, iPad and Apple Watch.</p><div class="badges" aria-label="Availability and privacy"><span class="badge badge-new">New in 2.1</span><span class="badge">Apple Watch</span><span class="badge">No ads</span></div><div class="hero-actions"><a class="app-store-badge" href="https://apps.apple.com/app/tempus-world-clock/id6757654219" aria-label="Download Tempus on the App Store"><svg aria-hidden="true" version="1.1" id="US_UK_Download_on_the" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-	 x="0px" y="0px" viewBox="0 0 135 40" enable-background="new 0 0 135 40" xml:space="preserve">
-<g>
-	<path fill="#A6A6A6" d="M130.197,40H4.729C2.122,40,0,37.872,0,35.267V4.726C0,2.12,2.122,0,4.729,0h125.468
-		C132.803,0,135,2.12,135,4.726v30.541C135,37.872,132.803,40,130.197,40L130.197,40z"/>
-	<path d="M134.032,35.268c0,2.116-1.714,3.83-3.834,3.83H4.729c-2.119,0-3.839-1.714-3.839-3.83V4.725
-		c0-2.115,1.72-3.835,3.839-3.835h125.468c2.121,0,3.834,1.72,3.834,3.835L134.032,35.268L134.032,35.268z"/>
-	<g>
-		<g>
-			<path fill="#FFFFFF" d="M30.128,19.784c-0.029-3.223,2.639-4.791,2.761-4.864c-1.511-2.203-3.853-2.504-4.676-2.528
-				c-1.967-0.207-3.875,1.177-4.877,1.177c-1.022,0-2.565-1.157-4.228-1.123c-2.14,0.033-4.142,1.272-5.24,3.196
-				c-2.266,3.923-0.576,9.688,1.595,12.859c1.086,1.553,2.355,3.287,4.016,3.226c1.625-0.067,2.232-1.036,4.193-1.036
-				c1.943,0,2.513,1.036,4.207,0.997c1.744-0.028,2.842-1.56,3.89-3.127c1.255-1.78,1.759-3.533,1.779-3.623
-				C33.507,24.924,30.161,23.647,30.128,19.784z"/>
-			<path fill="#FFFFFF" d="M26.928,10.306c0.874-1.093,1.472-2.58,1.306-4.089c-1.265,0.056-2.847,0.875-3.758,1.944
-				c-0.806,0.942-1.526,2.486-1.34,3.938C24.557,12.205,26.016,11.382,26.928,10.306z"/>
-		</g>
-	</g>
-	<g>
-		<path fill="#FFFFFF" d="M53.645,31.504h-2.271l-1.244-3.909h-4.324l-1.185,3.909h-2.211l4.284-13.308h2.646L53.645,31.504z
-			 M49.755,25.955L48.63,22.48c-0.119-0.355-0.342-1.191-0.671-2.507h-0.04c-0.131,0.566-0.342,1.402-0.632,2.507l-1.105,3.475
-			H49.755z"/>
-		<path fill="#FFFFFF" d="M64.662,26.588c0,1.632-0.441,2.922-1.323,3.869c-0.79,0.843-1.771,1.264-2.942,1.264
-			c-1.264,0-2.172-0.454-2.725-1.362h-0.04v5.055h-2.132V25.067c0-1.026-0.027-2.079-0.079-3.159h1.875l0.119,1.521h0.04
-			c0.711-1.146,1.79-1.718,3.238-1.718c1.132,0,2.077,0.447,2.833,1.342C64.284,23.949,64.662,25.127,64.662,26.588z M62.49,26.666
-			c0-0.934-0.21-1.704-0.632-2.31c-0.461-0.632-1.08-0.948-1.856-0.948c-0.526,0-1.004,0.176-1.431,0.523
-			c-0.428,0.35-0.708,0.807-0.839,1.373c-0.066,0.264-0.099,0.48-0.099,0.65v1.6c0,0.698,0.214,1.287,0.642,1.768
-			s0.984,0.721,1.668,0.721c0.803,0,1.428-0.31,1.875-0.928C62.266,28.496,62.49,27.68,62.49,26.666z"/>
-		<path fill="#FFFFFF" d="M75.699,26.588c0,1.632-0.441,2.922-1.324,3.869c-0.789,0.843-1.77,1.264-2.941,1.264
-			c-1.264,0-2.172-0.454-2.724-1.362H68.67v5.055h-2.132V25.067c0-1.026-0.027-2.079-0.079-3.159h1.875l0.119,1.521h0.04
-			c0.71-1.146,1.789-1.718,3.238-1.718c1.131,0,2.076,0.447,2.834,1.342C75.32,23.949,75.699,25.127,75.699,26.588z M73.527,26.666
-			c0-0.934-0.211-1.704-0.633-2.31c-0.461-0.632-1.078-0.948-1.855-0.948c-0.527,0-1.004,0.176-1.432,0.523
-			c-0.428,0.35-0.707,0.807-0.838,1.373c-0.065,0.264-0.099,0.48-0.099,0.65v1.6c0,0.698,0.214,1.287,0.64,1.768
-			c0.428,0.48,0.984,0.721,1.67,0.721c0.803,0,1.428-0.31,1.875-0.928C73.303,28.496,73.527,27.68,73.527,26.666z"/>
-		<path fill="#FFFFFF" d="M88.039,27.772c0,1.132-0.393,2.053-1.182,2.764c-0.867,0.777-2.074,1.165-3.625,1.165
-			c-1.432,0-2.58-0.276-3.449-0.829l0.494-1.777c0.936,0.566,1.963,0.85,3.082,0.85c0.803,0,1.428-0.182,1.877-0.544
-			c0.447-0.362,0.67-0.848,0.67-1.454c0-0.54-0.184-0.995-0.553-1.364c-0.367-0.369-0.98-0.712-1.836-1.029
-			c-2.33-0.869-3.494-2.142-3.494-3.816c0-1.094,0.408-1.991,1.225-2.689c0.814-0.699,1.9-1.048,3.258-1.048
-			c1.211,0,2.217,0.211,3.02,0.632l-0.533,1.738c-0.75-0.408-1.598-0.612-2.547-0.612c-0.75,0-1.336,0.185-1.756,0.553
-			c-0.355,0.329-0.533,0.73-0.533,1.205c0,0.526,0.203,0.961,0.611,1.303c0.355,0.316,1,0.658,1.936,1.027
-			c1.145,0.461,1.986,1,2.527,1.618C87.77,26.081,88.039,26.852,88.039,27.772z"/>
-		<path fill="#FFFFFF" d="M95.088,23.508h-2.35v4.659c0,1.185,0.414,1.777,1.244,1.777c0.381,0,0.697-0.033,0.947-0.099l0.059,1.619
-			c-0.42,0.157-0.973,0.236-1.658,0.236c-0.842,0-1.5-0.257-1.975-0.77c-0.473-0.514-0.711-1.376-0.711-2.587v-4.837h-1.4v-1.6h1.4
-			v-1.757l2.094-0.632v2.389h2.35V23.508z"/>
-		<path fill="#FFFFFF" d="M105.691,26.627c0,1.475-0.422,2.686-1.264,3.633c-0.883,0.975-2.055,1.461-3.516,1.461
-			c-1.408,0-2.529-0.467-3.365-1.401s-1.254-2.113-1.254-3.534c0-1.487,0.43-2.705,1.293-3.652c0.861-0.948,2.023-1.422,3.484-1.422
-			c1.408,0,2.541,0.467,3.396,1.402C105.283,24.021,105.691,25.192,105.691,26.627z M103.479,26.696
-			c0-0.885-0.189-1.644-0.572-2.277c-0.447-0.766-1.086-1.148-1.914-1.148c-0.857,0-1.508,0.383-1.955,1.148
-			c-0.383,0.634-0.572,1.405-0.572,2.317c0,0.885,0.189,1.644,0.572,2.276c0.461,0.766,1.105,1.148,1.936,1.148
-			c0.814,0,1.453-0.39,1.914-1.168C103.281,28.347,103.479,27.58,103.479,26.696z"/>
-		<path fill="#FFFFFF" d="M112.621,23.783c-0.211-0.039-0.436-0.059-0.672-0.059c-0.75,0-1.33,0.283-1.738,0.85
-			c-0.355,0.5-0.533,1.132-0.533,1.895v5.035h-2.131l0.02-6.574c0-1.106-0.027-2.113-0.08-3.021h1.857l0.078,1.836h0.059
-			c0.225-0.631,0.58-1.139,1.066-1.52c0.475-0.343,0.988-0.514,1.541-0.514c0.197,0,0.375,0.014,0.533,0.039V23.783z"/>
-		<path fill="#FFFFFF" d="M122.156,26.252c0,0.382-0.025,0.704-0.078,0.967h-6.396c0.025,0.948,0.334,1.673,0.928,2.173
-			c0.539,0.447,1.236,0.671,2.092,0.671c0.947,0,1.811-0.151,2.588-0.454l0.334,1.48c-0.908,0.396-1.98,0.593-3.217,0.593
-			c-1.488,0-2.656-0.438-3.506-1.313c-0.848-0.875-1.273-2.05-1.273-3.524c0-1.447,0.395-2.652,1.186-3.613
-			c0.828-1.026,1.947-1.539,3.355-1.539c1.383,0,2.43,0.513,3.141,1.539C121.873,24.047,122.156,25.055,122.156,26.252z
-			 M120.123,25.699c0.014-0.632-0.125-1.178-0.414-1.639c-0.369-0.593-0.936-0.889-1.699-0.889c-0.697,0-1.264,0.289-1.697,0.869
-			c-0.355,0.461-0.566,1.014-0.631,1.658H120.123z"/>
-	</g>
-	<g>
-		<g>
-			<path fill="#FFFFFF" d="M49.05,10.009c0,1.177-0.353,2.063-1.058,2.658c-0.653,0.549-1.581,0.824-2.783,0.824
-				c-0.596,0-1.106-0.026-1.533-0.078V6.982c0.557-0.09,1.157-0.136,1.805-0.136c1.145,0,2.008,0.249,2.59,0.747
-				C48.723,8.156,49.05,8.961,49.05,10.009z M47.945,10.038c0-0.763-0.202-1.348-0.606-1.756c-0.404-0.407-0.994-0.611-1.771-0.611
-				c-0.33,0-0.611,0.022-0.844,0.068v4.889c0.129,0.02,0.365,0.029,0.708,0.029c0.802,0,1.421-0.223,1.857-0.669
-				S47.945,10.892,47.945,10.038z"/>
-			<path fill="#FFFFFF" d="M54.909,11.037c0,0.725-0.207,1.319-0.621,1.785c-0.434,0.479-1.009,0.718-1.727,0.718
-				c-0.692,0-1.243-0.229-1.654-0.689c-0.41-0.459-0.615-1.038-0.615-1.736c0-0.73,0.211-1.329,0.635-1.794s0.994-0.698,1.712-0.698
-				c0.692,0,1.248,0.229,1.669,0.688C54.708,9.757,54.909,10.333,54.909,11.037z M53.822,11.071c0-0.435-0.094-0.808-0.281-1.119
-				c-0.22-0.376-0.533-0.564-0.94-0.564c-0.421,0-0.741,0.188-0.961,0.564c-0.188,0.311-0.281,0.69-0.281,1.138
-				c0,0.435,0.094,0.808,0.281,1.119c0.227,0.376,0.543,0.564,0.951,0.564c0.4,0,0.714-0.191,0.94-0.574
-				C53.725,11.882,53.822,11.506,53.822,11.071z"/>
-			<path fill="#FFFFFF" d="M62.765,8.719l-1.475,4.714h-0.96l-0.611-2.047c-0.155-0.511-0.281-1.019-0.379-1.523h-0.019
-				c-0.091,0.518-0.217,1.025-0.379,1.523l-0.649,2.047h-0.971l-1.387-4.714h1.077l0.533,2.241c0.129,0.53,0.235,1.035,0.32,1.513
-				h0.019c0.078-0.394,0.207-0.896,0.389-1.503l0.669-2.25h0.854l0.641,2.202c0.155,0.537,0.281,1.054,0.378,1.552h0.029
-				c0.071-0.485,0.178-1.002,0.32-1.552l0.572-2.202H62.765z"/>
-			<path fill="#FFFFFF" d="M68.198,13.433H67.15v-2.7c0-0.832-0.316-1.248-0.95-1.248c-0.311,0-0.562,0.114-0.757,0.343
-				c-0.193,0.229-0.291,0.499-0.291,0.808v2.796h-1.048v-3.366c0-0.414-0.013-0.863-0.038-1.349h0.921l0.049,0.737h0.029
-				c0.122-0.229,0.304-0.418,0.543-0.569c0.284-0.176,0.602-0.265,0.95-0.265c0.44,0,0.806,0.142,1.097,0.427
-				c0.362,0.349,0.543,0.87,0.543,1.562V13.433z"/>
-			<path fill="#FFFFFF" d="M71.088,13.433h-1.047V6.556h1.047V13.433z"/>
-			<path fill="#FFFFFF" d="M77.258,11.037c0,0.725-0.207,1.319-0.621,1.785c-0.434,0.479-1.01,0.718-1.727,0.718
-				c-0.693,0-1.244-0.229-1.654-0.689c-0.41-0.459-0.615-1.038-0.615-1.736c0-0.73,0.211-1.329,0.635-1.794s0.994-0.698,1.711-0.698
-				c0.693,0,1.248,0.229,1.67,0.688C77.057,9.757,77.258,10.333,77.258,11.037z M76.17,11.071c0-0.435-0.094-0.808-0.281-1.119
-				c-0.219-0.376-0.533-0.564-0.939-0.564c-0.422,0-0.742,0.188-0.961,0.564c-0.188,0.311-0.281,0.69-0.281,1.138
-				c0,0.435,0.094,0.808,0.281,1.119c0.227,0.376,0.543,0.564,0.951,0.564c0.4,0,0.713-0.191,0.939-0.574
-				C76.074,11.882,76.17,11.506,76.17,11.071z"/>
-			<path fill="#FFFFFF" d="M82.33,13.433h-0.941l-0.078-0.543h-0.029c-0.322,0.433-0.781,0.65-1.377,0.65
-				c-0.445,0-0.805-0.143-1.076-0.427c-0.246-0.258-0.369-0.579-0.369-0.96c0-0.576,0.24-1.015,0.723-1.319
-				c0.482-0.304,1.16-0.453,2.033-0.446V10.3c0-0.621-0.326-0.931-0.979-0.931c-0.465,0-0.875,0.117-1.229,0.349l-0.213-0.688
-				c0.438-0.271,0.979-0.407,1.617-0.407c1.232,0,1.85,0.65,1.85,1.95v1.736C82.262,12.78,82.285,13.155,82.33,13.433z
-				 M81.242,11.813v-0.727c-1.156-0.02-1.734,0.297-1.734,0.95c0,0.246,0.066,0.43,0.201,0.553c0.135,0.123,0.307,0.184,0.512,0.184
-				c0.23,0,0.445-0.073,0.641-0.218c0.197-0.146,0.318-0.331,0.363-0.558C81.236,11.946,81.242,11.884,81.242,11.813z"/>
-			<path fill="#FFFFFF" d="M88.285,13.433h-0.93l-0.049-0.757h-0.029c-0.297,0.576-0.803,0.864-1.514,0.864
-				c-0.568,0-1.041-0.223-1.416-0.669s-0.562-1.025-0.562-1.736c0-0.763,0.203-1.381,0.611-1.853c0.395-0.44,0.879-0.66,1.455-0.66
-				c0.633,0,1.076,0.213,1.328,0.64h0.02V6.556h1.049v5.607C88.248,12.622,88.26,13.045,88.285,13.433z M87.199,11.445v-0.786
-				c0-0.136-0.01-0.246-0.029-0.33c-0.059-0.252-0.186-0.464-0.379-0.635c-0.195-0.171-0.43-0.257-0.701-0.257
-				c-0.391,0-0.697,0.155-0.922,0.466c-0.223,0.311-0.336,0.708-0.336,1.193c0,0.466,0.107,0.844,0.322,1.135
-				c0.227,0.31,0.533,0.465,0.916,0.465c0.344,0,0.619-0.129,0.828-0.388C87.1,12.069,87.199,11.781,87.199,11.445z"/>
-			<path fill="#FFFFFF" d="M97.248,11.037c0,0.725-0.207,1.319-0.621,1.785c-0.434,0.479-1.008,0.718-1.727,0.718
-				c-0.691,0-1.242-0.229-1.654-0.689c-0.41-0.459-0.615-1.038-0.615-1.736c0-0.73,0.211-1.329,0.635-1.794s0.994-0.698,1.713-0.698
-				c0.691,0,1.248,0.229,1.668,0.688C97.047,9.757,97.248,10.333,97.248,11.037z M96.162,11.071c0-0.435-0.094-0.808-0.281-1.119
-				c-0.221-0.376-0.533-0.564-0.941-0.564c-0.42,0-0.74,0.188-0.961,0.564c-0.188,0.311-0.281,0.69-0.281,1.138
-				c0,0.435,0.094,0.808,0.281,1.119c0.227,0.376,0.543,0.564,0.951,0.564c0.4,0,0.715-0.191,0.941-0.574
-				C96.064,11.882,96.162,11.506,96.162,11.071z"/>
-			<path fill="#FFFFFF" d="M102.883,13.433h-1.047v-2.7c0-0.832-0.316-1.248-0.951-1.248c-0.311,0-0.562,0.114-0.756,0.343
-				s-0.291,0.499-0.291,0.808v2.796h-1.049v-3.366c0-0.414-0.012-0.863-0.037-1.349h0.92l0.049,0.737h0.029
-				c0.123-0.229,0.305-0.418,0.543-0.569c0.285-0.176,0.602-0.265,0.951-0.265c0.439,0,0.805,0.142,1.096,0.427
-				c0.363,0.349,0.543,0.87,0.543,1.562V13.433z"/>
-			<path fill="#FFFFFF" d="M109.936,9.504h-1.154v2.29c0,0.582,0.205,0.873,0.611,0.873c0.188,0,0.344-0.016,0.467-0.049
-				l0.027,0.795c-0.207,0.078-0.479,0.117-0.814,0.117c-0.414,0-0.736-0.126-0.969-0.378c-0.234-0.252-0.35-0.676-0.35-1.271V9.504
-				h-0.689V8.719h0.689V7.855l1.027-0.31v1.173h1.154V9.504z"/>
-			<path fill="#FFFFFF" d="M115.484,13.433h-1.049v-2.68c0-0.845-0.316-1.268-0.949-1.268c-0.486,0-0.818,0.245-1,0.735
-				c-0.031,0.103-0.049,0.229-0.049,0.377v2.835h-1.047V6.556h1.047v2.841h0.02c0.33-0.517,0.803-0.775,1.416-0.775
-				c0.434,0,0.793,0.142,1.078,0.427c0.355,0.355,0.533,0.883,0.533,1.581V13.433z"/>
-			<path fill="#FFFFFF" d="M121.207,10.853c0,0.188-0.014,0.346-0.039,0.475h-3.143c0.014,0.466,0.164,0.821,0.455,1.067
-				c0.266,0.22,0.609,0.33,1.029,0.33c0.465,0,0.889-0.074,1.271-0.223l0.164,0.728c-0.447,0.194-0.973,0.291-1.582,0.291
-				c-0.73,0-1.305-0.215-1.721-0.645c-0.418-0.43-0.625-1.007-0.625-1.731c0-0.711,0.193-1.303,0.582-1.775
-				c0.406-0.504,0.955-0.756,1.648-0.756c0.678,0,1.193,0.252,1.541,0.756C121.068,9.77,121.207,10.265,121.207,10.853z
-				 M120.207,10.582c0.008-0.311-0.061-0.579-0.203-0.805c-0.182-0.291-0.459-0.437-0.834-0.437c-0.342,0-0.621,0.142-0.834,0.427
-				c-0.174,0.227-0.277,0.498-0.311,0.815H120.207z"/>
-		</g>
-	</g>
-</g>
-</svg></a><a class="text-link" href="#features">See how it works <span aria-hidden="true">↓</span></a></div></div><div class="hero-crop"><picture><source type="image/webp" srcset="{{ "tempus/hero/00b_clock_list_hero-1x.webp" | relURL }} 1x, {{ "tempus/hero/00b_clock_list_hero-2x.webp" | relURL }} 2x"><img src="{{ "tempus/hero/00b_clock_list_hero.png" | relURL }}" width="1320" height="2868" alt="Tempus 2.0 clock workspace at 12:51 PM in New York, with a skyline and sun above the horizon and saved clocks for Tokyo Office, London and Sydney." fetchpriority="high" decoding="async"></picture></div></div></section>
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">World clock &amp; meeting finder</p>
+      <h1 id="hero-title">Good timing, <br><span>wherever they are.</span></h1>
+      <p class="lede">Keep the people you call close, even when their days start hours apart. See their local time, compare your schedules, and find a time to meet.</p>
+      <div id="tempus-download" data-app-store="{{ $store }}"><a class="download-link" href="{{ $store }}">Download on the App Store</a></div>
+      <p class="availability">For iPhone, iPad, and Apple Watch</p>
+      <a class="text-link" href="#features">Take a look inside <span aria-hidden="true">↓</span></a>
+    </div>
+    <div id="tempus-preview" data-asset-base="{{ "tempus/screens/" | relURL }}">
+      <div class="phone-stage"><figure class="phone"><img src="{{ "tempus/screens/01_clock_list-1x.webp" | relURL }}" srcset="{{ "tempus/screens/01_clock_list-1x.webp" | relURL }} 660w, {{ "tempus/screens/01_clock_list-2x.webp" | relURL }} 1320w" sizes="280px" width="660" height="1434" alt="Tempus clock list showing New York, Tokyo Office, London, and Sydney, with their local times and working-hours status." fetchpriority="high"></figure></div>
+      <div class="preview-controls"><p>Clocks, time conversion, and meeting planning.</p></div>
+      <p class="preview-caption">Give each clock a name. See the time where they are.</p>
+      <p class="preview-label">Actual screens from Tempus</p>
+    </div>
+  </section>
+  <div class="wrap essentials"><p>No accounts, ads, or tracking</p><p>Your clocks, synced with iCloud</p><p>Light and dark appearance in the app</p></div>
 
-  <section class="value-props section" aria-labelledby="why-tempus"><div class="content-wrap"><p class="eyebrow">Why Tempus</p><h2 id="why-tempus">Built for people juggling time zones, not tourists checking one.</h2><div class="value-grid">
-    <article><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7zM13 3v5h5M8 12h8M8 16h6"/></svg></span><h3>Clocks with names, not just cities</h3><p>Add a clock for a city or a person — “Mum in Sydney,” “Design team, Berlin” — with a custom name, emoji, and color tag so it’s readable at a glance.</p></article>
-    <article><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg></span><h3>Convert instantly</h3><p>Pick any time in any zone and every clock updates together. Drag the time scrubber to slide through the day and see who’s awake.</p></article>
-    <article><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-9 4v4m-3-2h6"/></svg></span><h3>Find a meeting that actually works</h3><p>Set working hours per clock and Tempus shows the overlap. Add it to your calendar in one tap or share an .ics invite.</p></article>
-    <article><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>Private by design</h3><p>No account, no ads, no tracking. Your clocks live on your device and in your own private iCloud database.</p></article>
-  </div></div></section>
+  <section class="wrap section intro-layout" id="why-tempus" aria-labelledby="people-title">
+    <div><p class="eyebrow">People, places, and the time between</p><h2 id="people-title">A clock can be a person.</h2></div>
+    <div class="intro-copy"><p>Name it Mum in Sydney or Tokyo Office. Add an emoji and a color so you can pick it out quickly, then choose an analog or digital face and 12- or 24-hour time.</p><p id="profiles">Keep Work, Family, and a Trip in separate profiles. A city can belong to more than one, and your active profile follows you to your other devices, including Apple Watch. Deleting a profile keeps its cities.</p></div>
+  </section>
 
-  <section class="features ink-band section" id="features" aria-labelledby="features-title"><div class="content-wrap"><h2 id="features-title">See how it works</h2>
-    <article class="feature feature-reverse"><div class="feature-copy"><p class="feature-number">01 · Meeting Finder</p><h3>Find the window that works for everyone</h3><p>Select two or more clocks, set working hours for each, and choose a meeting length from 30 minutes to 2 hours. Tempus highlights the windows where everyone is available for the whole meeting and shows every city&rsquo;s local start and end. Pick a time and add it to your calendar, copy it, or export it as an .ics invite.</p></div><picture class="device-shot"><source type="image/webp" srcset="{{ "tempus/screens/03_meeting_finder-1x.webp" | relURL }} 1x, {{ "tempus/screens/03_meeting_finder-2x.webp" | relURL }} 2x"><img src="{{ "tempus/screens/03_meeting_finder.png" | relURL }}" width="1320" height="2868" alt="Tempus 2.0 Meeting Finder with New York and London, their working-hours timeline, a five-hour overlap and a meeting at 12:45 PM in New York marked All available, with Copy, Add to Calendar and Export." loading="lazy" decoding="async"></picture></article>
-    <article class="feature"><div class="feature-copy"><p class="feature-number">02 · Time Converter</p><h3>Drag once, see every zone move</h3><p>Pick a time in any clock and every other clock updates with it. Drag the scrubber to slide through the day; day/night dots show who’s awake.</p></div><picture class="device-shot"><source type="image/webp" srcset="{{ "tempus/screens/02_converter-1x.webp" | relURL }} 1x, {{ "tempus/screens/02_converter-2x.webp" | relURL }} 2x"><img src="{{ "tempus/screens/02_converter.png" | relURL }}" width="1320" height="2868" alt="Tempus 2.0 Time Converter moved about three hours ahead to 3:45 PM on Saturday, October 31 in New York, with a skyline and converted times for Tokyo Office, London and Sydney." loading="lazy" decoding="async"></picture></article>
-    <article class="feature feature-reverse"><div class="feature-copy"><p class="feature-number">03 · City Detail</p><h3>A place, not just an offset</h3><p>Tap any clock for a full city view — a skyline that shifts with the time of day, sunrise and sunset, and current conditions from Apple Weather.</p><div class="feature-supporting">{{ with dict "dir" "screens" "file" "11_reminder_editor" "w" 1320 "h" 2868 "caption" "Reminder editor" "alt" "Tempus 2.0 reminder editor with Tokyo check-in at 7:00 PM in Tokyo Office, the next occurrence in local time, and a Lock Screen countdown option." }}<figure><div class="device-shot">{{ partial "tempus-picture.html" . }}</div><figcaption>{{ .caption }}</figcaption></figure>{{ end }}</div></div><picture class="device-shot"><source type="image/webp" srcset="{{ "tempus/screens/07_city_detail-1x.webp" | relURL }} 1x, {{ "tempus/screens/07_city_detail-2x.webp" | relURL }} 2x"><img src="{{ "tempus/screens/07_city_detail.png" | relURL }}" width="1320" height="2868" alt="Tokyo Office City Detail in Tempus 2.0, with its full night Tokyo skyline and reflection, local time, sunrise and sunset." loading="lazy" decoding="async"></picture></article>
-    <article class="feature"><div class="feature-copy"><p class="feature-number">04 · Apple Watch</p><h3>Time on your wrist</h3><p>Tempus on Apple Watch shows your clocks and converts with the Digital Crown while the reference city stays pinned at the top. Tap a city for its card with local time, offset and today&rsquo;s sunrise and sunset. Complications show your favorite cities or, with Tempus Sun, the next sunrise or sunset. Choose a Dark or Light appearance. Clocks sync between iPhone and Watch.</p><p class="feature-caption">iCloud keeps your clocks in sync on every device.</p></div><div class="watch-crop"><picture><source type="image/webp" srcset="{{ "tempus/hero/00c_watch_hero-1x.webp" | relURL }} 1x, {{ "tempus/hero/00c_watch_hero-2x.webp" | relURL }} 2x"><img src="{{ "tempus/hero/00c_watch_hero.png" | relURL }}" width="1320" height="2035" alt="Apple Watch on a wrist showing the redesigned Tempus clock list against a city skyline at dusk." loading="lazy" decoding="async"></picture></div></article>
-    <article class="feature feature-reverse" id="profiles"><div class="feature-copy"><p class="feature-number">05 · Profiles</p><h3>A list for work, another for family</h3><p>Group your clocks into named profiles — Work, Family, a Trip — and switch from the title menu on iPhone or the sidebar on iPad. Choose Find Meeting Time for a profile to open its cities in the Meeting Finder. Apple Watch shows the profile you picked.</p><div class="feature-supporting">{{ range slice (dict "dir" "screens" "file" "09_profile_list" "w" 1320 "h" 2868 "caption" "Profiles" "alt" "The Tempus 2.0 Profiles screen with a Work profile containing two cities.") (dict "dir" "screens" "file" "10_profile_editor" "w" 1320 "h" 2868 "caption" "Profile editor" "alt" "The Work profile editor in Tempus 2.0 with a briefcase symbol and Tokyo Office and Sydney selected.") }}<figure><div class="device-shot">{{ partial "tempus-picture.html" . }}</div><figcaption>{{ .caption }}</figcaption></figure>{{ end }}</div></div><picture class="device-shot"><source type="image/webp" srcset="{{ "tempus/screens/08_profile_picker-1x.webp" | relURL }} 1x, {{ "tempus/screens/08_profile_picker-2x.webp" | relURL }} 2x"><img src="{{ "tempus/screens/08_profile_picker.png" | relURL }}" width="1320" height="2868" alt="Tempus 2.0 on iPhone with the profile menu open, showing All, Work and Manage Profiles." loading="lazy" decoding="async"></picture></article>
-    <article class="feature" id="widgets"><div class="feature-copy"><p class="feature-number">06 · Widgets</p><h3>Your cities, on the Home Screen</h3><p>A city widget shows one city drawn as its skyline, lit for the time of day, with an optional weekday and date. The World Clocks widget shows the cities you choose on the Home Screen or the Lock Screen; on medium and large widgets, tap &minus;1h or +1h to see them an hour earlier or later, and Now to return.</p></div><picture class="device-shot"><source type="image/webp" srcset="{{ "tempus/screens/widgets_home-1x.webp" | relURL }} 1x, {{ "tempus/screens/widgets_home-2x.webp" | relURL }} 2x"><img src="{{ "tempus/screens/widgets_home.png" | relURL }}" width="1320" height="2868" alt="Three Tempus widgets on an iPhone Home Screen: New York at 12:49 PM over a daytime skyline; a World Clocks list with Tokyo Office at 1:49 AM (+13h), London at 4:49 PM (+4h), New York at 12:49 PM and Sydney at 3:49 AM (+15h); and Tokyo Office at 1:49 AM over a night skyline, dated Sun, Nov 1 · Tomorrow." loading="lazy" decoding="async"></picture></article>
+  <section class="feature-band" id="features" aria-labelledby="features-title">
+    <div class="wrap section feature-layout">
+      <div class="feature-copy"><p class="eyebrow">Meeting Finder</p><h2 id="features-title">Find a time you can all make.</h2><p>Choose two or more clocks and set each city's working hours. Pick a meeting length from 30 minutes to two hours, and Tempus finds the windows that fit the whole meeting.</p><p>Each city shows its local start and end. Add the meeting to your calendar, copy the times, or share an .ics invite.</p><div class="text-note"><h3>A quick time check, too.</h3><p>Open Time Converter and drag the scrubber. Every clock moves together, with working-hours indicators and, when weather is enabled, the forecast for that hour.</p></div></div>
+      <figure class="phone feature-phone"><img src="{{ "tempus/screens/21_meeting_length-1x.webp" | relURL }}" srcset="{{ "tempus/screens/21_meeting_length-1x.webp" | relURL }} 660w, {{ "tempus/screens/21_meeting_length-2x.webp" | relURL }} 1320w" sizes="(max-width: 760px) 260px, 300px" width="660" height="1434" alt="Meeting Finder showing a 90-minute meeting from 9 AM in New York and 2 PM in London." loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="wrap section ipad-layout" id="ipad" aria-labelledby="ipad-title">
+    <figure class="tablet"><img src="{{ "tempus/ipad/ipad_01_sidebar_city_detail-1x.webp" | relURL }}" srcset="{{ "tempus/ipad/ipad_01_sidebar_city_detail-1x.webp" | relURL }} 1032w, {{ "tempus/ipad/ipad_01_sidebar_city_detail-2x.webp" | relURL }} 2064w" sizes="(max-width: 760px) 90vw, 48vw" width="1032" height="1376" alt="Tempus on iPad with the clock sidebar and a city's skyline, weather, and daylight information side by side." loading="lazy"></figure>
+    <div class="ipad-copy"><p class="eyebrow">Tempus on iPad</p><h2 id="ipad-title">Keep the list. See the detail.</h2><p>Your clocks stay in the sidebar while you open a city's skyline, weather, sunrise, and sunset beside them. Time Converter and Meeting Finder use the same detail pane.</p><p>Portrait or landscape, you keep your place. Keyboard shortcuts, pointer support, and drag-to-reorder clocks make use of the extra room.</p><dl class="shortcuts" aria-label="iPad keyboard shortcuts"><div><dt>New clock</dt><dd><kbd>⌘N</kbd></dd></div><div><dt>Search clocks</dt><dd><kbd>⌘F</kbd></dd></div><div><dt>Time Converter</dt><dd><kbd>⌘⌥C</kbd></dd></div><div><dt>Meeting Finder</dt><dd><kbd>⌘⇧M</kbd></dd></div><div><dt>Return to clocks</dt><dd><kbd>⌘1</kbd></dd></div><div><dt>Settings</dt><dd><kbd>⌘,</kbd></dd></div></dl></div>
+  </section>
+
+  <section class="watch-band" aria-labelledby="watch-title"><div class="wrap section watch-layout">
+    <div><p class="eyebrow">Apple Watch</p><h2 id="watch-title">Their time. On your wrist.</h2><p>Turn the Digital Crown to convert times while your reference city stays pinned. Tap a city for its local time, offset, and today's sunrise and sunset.</p><p>Choose a clock complication or use Tempus Sun for the next sunrise or sunset. Your clocks and selected profile sync from iPhone; the watch has its own light and dark appearance.</p></div>
+    <figure class="watch"><img src="{{ "tempus/screens/watch_21_city_card-2x.webp" | relURL }}" width="416" height="496" alt="Tempus on Apple Watch showing London's time, its offset from New York, and sunrise and sunset." loading="lazy"></figure>
   </div></section>
-  <section class="privacy-promise section" aria-labelledby="privacy-title"><div class="content-wrap narrow"><p class="eyebrow">Privacy first</p><h2 id="privacy-title">No accounts. No ads. No tracking.</h2><p>Tempus doesn’t know who you are and doesn’t want to. Your clocks are stored on your device and, if you turn on iCloud, in your own private iCloud database — never on our servers, because we don’t have any. Weather comes from Apple Weather for the cities you add, never for your location.</p><a class="text-link" href="{{ "/tempus/privacy/" | relURL }}">Read the full privacy policy <span aria-hidden="true">→</span></a></div></section>
-  <section class="ipad-feature ink-band section" id="ipad" aria-labelledby="ipad-title">{{ $ipadPrimary := dict "dir" "ipad" "file" "ipad_01_sidebar_city_detail" "w" 2064 "h" 2752 "alt" "Tempus 2.0 on iPad with its sidebar beside Tokyo Office City Detail: a night Tokyo skyline, 2:10 AM on Sunday, November 1, the sun card, current weather and the Tokyo check-in reminder." }}{{ $ipadSupporting := slice (dict "dir" "ipad" "file" "ipad_02_meeting_finder" "w" 2064 "h" 2752 "caption" "Meeting Finder" "alt" "Tempus 2.0 Meeting Finder on iPad with New York and London, a five-hour overlap on the timeline, a meeting at the selected time and suggested times, all available.") (dict "dir" "ipad" "file" "ipad_03_converter" "w" 2064 "h" 2752 "caption" "Time Converter" "alt" "Tempus 2.0 Time Converter on iPad moved about three hours ahead to 4:00 PM on Saturday, October 31 in New York, showing converted times for Tokyo Office, London and Sydney.") }}<div class="content-wrap"><div class="ipad-lead"><div class="ipad-copy"><p class="eyebrow">Tempus on iPad</p><h2 id="ipad-title">More room for every time zone.</h2><p>Tempus is a native iPad app, not a stretched-up phone screen. Your clocks sit in a sidebar and stay there while City Detail — skyline, weather, sunrise and sunset — fills the pane beside them. Time Converter and Meeting Finder open in that same detail column, so a full day of overlap finally has the width it needs. Portrait or landscape, iPad Pro or iPad mini, the split holds its shape and your selection stays put.</p><ul class="ipad-feature-list"><li>Clocks in a sidebar with City Detail open beside them — you no longer lose the list to look at one city.</li><li>Time Converter and Meeting Finder run in the detail column, with a full-width overlap timeline.</li><li>Toolbars, menu commands and keyboard shortcuts for iPad.</li><li>Pointer hover highlights rows and cards, and Manual sort lets you drag the sidebar into order.</li></ul><a class="text-link" href="https://apps.apple.com/app/tempus-world-clock/id6757654219">View Tempus on the App Store <span aria-hidden="true">→</span></a></div><figure class="ipad-frame ipad-primary">{{ partial "tempus-picture.html" $ipadPrimary }}</figure></div><div class="ipad-supporting"><table class="ipad-shortcuts"><caption>A few iPad shortcuts</caption><tbody><tr><th scope="row"><kbd>⌘N</kbd></th><td>New clock</td></tr><tr><th scope="row"><kbd>⌘F</kbd></th><td>Search clocks</td></tr><tr><th scope="row"><kbd>⌘⌥C</kbd></th><td>Time Converter</td></tr><tr><th scope="row"><kbd>⌘⇧M</kbd></th><td>Meeting Finder</td></tr><tr><th scope="row"><kbd>⌘1</kbd></th><td>Return to clocks</td></tr><tr><th scope="row"><kbd>⌘,</kbd></th><td>Settings</td></tr></tbody></table>{{ range $ipadSupporting }}<figure class="ipad-shot"><div class="ipad-frame">{{ partial "tempus-picture.html" . }}</div><figcaption>{{ .caption }}</figcaption></figure>{{ end }}</div></div></section>
-  <section class="whats-new section" aria-labelledby="whats-new-title"><div class="content-wrap"><p class="eyebrow">New in 2.1</p><h2 id="whats-new-title">What&rsquo;s new in Tempus 2.1.</h2><p class="whats-new-lede">See clock changes before they happen, plan meetings of the right length, shift the World Clocks widget by an hour, and get sunrise and sunset on Apple Watch. Tempus 2.0 brought the redesign: light and dark surfaces, skyline readouts and <a href="#widgets">widgets</a> drawn from each city&rsquo;s skyline.</p><ul class="whats-new-list"><li><h3>Upcoming Time Changes</h3><p>Open <strong>More</strong> to see every clock change in the next 90 days for your cities, such as &ldquo;London will be 4 hours ahead instead of 5&rdquo;, with an example time. City Detail opens the same list for one city.</p>{{ with dict "dir" "screens" "file" "21_upcoming_time_changes" "w" 1320 "h" 2868 "alt" "Tempus 2.1 Upcoming Time Changes, relative to New York. Sunday, March 14, 2027 at 3:00 AM in New York: Tokyo Office will be 13 hours ahead instead of 14, London 4 hours ahead instead of 5, and Sydney 15 hours ahead instead of 16. Saturday, March 27: London will be 5 hours ahead instead of 4. Saturday, April 3: Sydney will be 14 hours ahead instead of 15. Each entry gives an example, such as 10:00 AM in New York → 2:00 PM in London." }}<div class="device-shot">{{ partial "tempus-picture.html" . }}</div>{{ end }}</li><li><h3>Choose a meeting length</h3><p>Pick 30 minutes to 2 hours in Meeting Finder. Every city shows its local start and end, a city is flagged when any part of the meeting falls outside its working hours, and Copy, Add to Calendar and Export use the length you chose.</p>{{ with dict "dir" "screens" "file" "21_meeting_length" "w" 1320 "h" 2868 "alt" "Tempus 2.1 Meeting Finder on a Wednesday with New York and London, a four-hour overlap and Duration set to 1.5 h: the meeting runs 9:00 to 10:30 AM in New York and 2:00 to 3:30 PM in London." }}<div class="device-shot">{{ partial "tempus-picture.html" . }}</div>{{ end }}</li><li><h3>Shift the World Clocks widget</h3><p>Tap &minus;1h or +1h on a medium or large World Clocks widget to see every city an hour earlier or later, without opening Tempus, and Now to return. A shifted widget shows the shift, draws its times in blue and goes back to Now on its own ten minutes after your last tap.</p>{{ with dict "dir" "screens" "file" "21_widget_shift_home" "w" 1320 "h" 2868 "alt" "An iPhone Home Screen with the medium Tempus World Clocks widget shifted one hour ahead: a blue +1h label beside the −1h, Now and +1h buttons, and times in blue for Tokyo Office 2:40 AM (+14h), London 5:40 PM (+5h), New York 12:40 PM and Sydney 4:40 AM (+16h)." }}<div class="device-shot">{{ partial "tempus-picture.html" . }}</div>{{ end }}</li><li><h3>Weather while you scrub</h3><p>Drag the time and each city shows the forecast for that hour, marked Forecast and in your saved temperature unit.</p>{{ with dict "dir" "screens" "file" "21_forecast_scrub" "w" 1320 "h" 2868 "alt" "The Tempus 2.1 clock list moved ahead to 1:45 PM on Sunday, November 15 in New York, with an hourly forecast under each city: New York Mostly Cloudy, 9°C; Tokyo Office Clear, 13°C; London Drizzle, 9°C." }}<div class="device-shot">{{ partial "tempus-picture.html" . }}</div>{{ end }}</li><li><h3>More on Apple Watch</h3><p>Tempus Sun complications show the next sunrise or sunset for your reference city or a city you choose. Tap a city for its card with local time, offset and today&rsquo;s sunrise and sunset. Convert keeps the reference city at the top while the Digital Crown changes the time. Settings adds a Dark or Light appearance and a switch to hide the day bar.</p><div class="watch-shots">{{ range slice (dict "dir" "screens" "file" "watch_21_city_card" "w" 416 "h" 496 "alt" "Apple Watch city card for London: 4:42 PM, Sun, Nov 15, Today, 5 hours ahead of New York, a day bar, sunrise 7:17 AM and sunset 4:12 PM.") (dict "dir" "screens" "file" "watch_21_list_light" "w" 416 "h" 496 "alt" "Tempus on Apple Watch in the Light appearance: Convert Time above New York at 11:43 AM, Tokyo Office at 1:43 AM, +14h, and London at 4:43 PM, +5h, each with a day bar.") (dict "dir" "screens" "file" "watch_21_convert_pinned" "w" 416 "h" 496 "alt" "Apple Watch Convert with New York pinned at the top at 11:44 AM, Now, turn the crown, above Tokyo Office at 1:44 AM, +14h, and London at 4:44 PM, +5h.") }}<figure class="watch-shot">{{ partial "tempus-picture.html" . }}</figure>{{ end }}</div></li><li><h3>More cities, and airport codes</h3><p>Search finds more than 740 additional cities, including Yekaterinburg, Omsk and Novosibirsk, and finds cities by their airport codes.</p></li></ul></div></section>
-  <section class="faq section" aria-labelledby="faq-title"><div class="content-wrap narrow"><p class="eyebrow">Support</p><h2 id="faq-title">Questions</h2><div class="faq-list"><details><summary>How do I add a clock?</summary><p>Tap <strong>+</strong> on the clock list, search for a city, then optionally give it a custom name, emoji and color.</p></details><details><summary>How do I convert a time?</summary><p>Open <strong>Time Converter</strong>, choose a source clock and time, or drag the scrubber. All your clocks update together.</p></details><details><summary>How does the Meeting Finder work?</summary><p>Pick two or more clocks, set working hours for each, choose a meeting length from 30 minutes to 2 hours, and Tempus shows the windows where everyone is available for the whole meeting. Tap a slot to add it to your calendar or share an .ics invite.</p></details><details><summary>What are Upcoming Time Changes?</summary><p>A list of every clock change in the next 90 days for the cities in your active profile, relative to your reference city, such as &ldquo;London will be 4 hours ahead instead of 5&rdquo;, with an example time, so a daylight saving switch does not catch you out. Open it from <strong>More</strong> on the clock list; City Detail opens the same list for one city.</p></details><details><summary>What are profiles?</summary><p>Profiles are named sets of your clocks, such as Work or Family. Tap the title on iPhone, or use the sidebar on iPad, to switch between a profile and All; <strong>Manage Profiles</strong> creates and edits them. A city can be in several profiles, and deleting a profile keeps its cities. Switch between the people and places that matter to you.</p></details><details><summary>How do reminders work?</summary><p>A reminder is a time in a city&rsquo;s own clock. Set 9:00 in Tokyo and Tempus alerts you when it is 9:00 in Tokyo, whatever time it is where you are. Anchor it to the city or to your own time, repeat it daily or on chosen weekdays, or set a single date. Reminders can be labelled and paused, and you can turn alerts off per device under <strong>Settings &rsaquo; Reminders</strong>. Use the city’s time wherever you happen to be.</p></details><details><summary>What shows in the Dynamic Island?</summary><p>Pick a reference city and Tempus can keep it on the Lock Screen and in the Dynamic Island, with its current time and how far ahead or behind you it is. A countdown also appears before a reminder is due. The session runs for up to eight hours, and you can stop it from the expanded view at any time. </p></details><details><summary>Do reminders sync between my devices?</summary><p>Yes. Reminders sync through iCloud alongside your clocks and profiles, so one set on your iPhone shows up on your iPad. Whether a given device actually alerts you is separate: each one has its own <strong>Settings &rsaquo; Reminders &rsaquo; Alert on This Device</strong> switch, and that switch never syncs. </p></details><details><summary>Why don't I see weather?</summary><p>Weather is optional. Turn it on in <strong>Settings › Weather</strong>. It needs an internet connection and is provided by Apple Weather for the cities you added, never for your location.</p></details><details><summary>My clocks are not syncing to my Apple Watch.</summary><p>Make sure both devices are signed into the same iCloud account and that the watch app is installed. Opening Tempus on the iPhone triggers an immediate sync to the watch.</p></details><details><summary>Can I use Tempus on iPad or Mac?</summary><p>iPad, yes — Tempus is a native iPad app with a clock sidebar, City Detail beside it, keyboard shortcuts and pointer support. There is no separate Mac app.</p></details></div><p class="faq-contact">Still stuck? Email <a href="mailto:viktor@gamov.io">viktor@gamov.io</a> — see the <a href="{{ "/tempus/support/" | relURL }}">full support page</a>.</p></div></section>
+
+  <section class="wrap section everyday-layout" aria-labelledby="everyday-title">
+    <div class="everyday-intro"><p class="eyebrow">Between calls</p><h2 id="everyday-title">Time zones are part of your day.</h2><p>Keep a city nearby, check the next clock change, or set a reminder in someone else's time.</p></div>
+    <div class="everyday-details">
+      <article id="widgets"><h3>Your cities on the Home Screen.</h3><p>A city widget shows its skyline in the light of its local day. World Clocks widgets show the cities you choose on the Home Screen or Lock Screen. On medium and large widgets, tap −1h or +1h to compare times, then Now to return.</p></article>
+      <article><h3>Remind me at nine. In Tokyo.</h3><p>Set a reminder in a city's time or anchor it to your own. Repeat it daily, on chosen weekdays, or on one date. Reminders sync through iCloud; whether a device alerts you is a separate setting.</p></article>
+      <article><h3>A reference city, always nearby.</h3><p>A Live Activity keeps a city's time and offset on the Lock Screen and in the Dynamic Island. A countdown appears before a reminder. A session lasts up to eight hours, and you can stop it at any time.</p></article>
+    </div>
+  </section>
+
+  <section class="updates-band" aria-labelledby="whats-new-title"><div class="wrap section updates-layout">
+    <div><p class="eyebrow">Available in 2.1</p><h2 id="whats-new-title">Ahead of the next clock change.</h2><p>See upcoming changes for your cities, plan the full length of a meeting, and check more from your watch.</p></div>
+    <div class="updates-list">
+      <details><summary>Upcoming Time Changes</summary><p>Open More for clock changes in the next 90 days across your cities, relative to your reference city. Each change includes an example time. City Detail opens the same list for one city.</p></details>
+      <details><summary>Meeting lengths</summary><p>Choose 30 minutes to two hours. A city is flagged if any part falls outside its working hours. Copy, Add to Calendar, and Export use the selected duration.</p></details>
+      <details><summary>Interactive World Clocks widgets</summary><p>Medium and large widgets can shift by an hour. Shifted times appear in blue, with the shift shown, and return to Now ten minutes after your last tap.</p></details>
+      <details><summary>Weather while you scrub</summary><p>See each city's forecast for the selected hour, marked Forecast and shown in your saved temperature unit. Weather is optional and requires an internet connection.</p></details>
+      <details><summary>More on Apple Watch</summary><p>Tempus Sun complications, city cards with sunrise and sunset, a pinned reference city in Convert, and light or dark appearance. You can also hide the day bar.</p></details>
+      <details><summary>City and airport-code search</summary><p>Search includes more than 740 additional cities, including Yekaterinburg, Omsk, and Novosibirsk. You can find cities by their airport codes, too.</p></details>
+    </div>
+  </div></section>
+
+  <section class="wrap section privacy-layout" aria-labelledby="privacy-title"><p class="eyebrow">Your clocks stay yours</p><h2 id="privacy-title">No account to create. No ads or tracking.</h2><p>Tempus stores your clocks on your device and, if you enable iCloud, in your private iCloud database. Weather comes from Apple Weather for the cities you add, not your current location.</p><a class="text-link" href="{{ "tempus/privacy/" | relURL }}">Read the privacy policy</a></section>
+
+  <section class="wrap section faq-layout" aria-labelledby="faq-title">
+    <div><p class="eyebrow">A little help</p><h2 id="faq-title">Questions about Tempus.</h2><a class="text-link" href="{{ "tempus/support/" | relURL }}">Tempus support</a></div>
+    <div class="faq">
+      <details><summary>How do I add a clock?</summary><p>Tap + in the clock list, search for a city, then add an optional name, emoji, and color.</p></details>
+      <details><summary>How do I convert a time?</summary><p>Open Time Converter, choose a source clock and time, or drag the scrubber. All your clocks update together.</p></details>
+      <details><summary>How does Meeting Finder work?</summary><p>Pick two or more clocks, set working hours for each, and choose a meeting length. Tempus shows windows where everyone is available for the whole meeting. Select one to add it to your calendar, copy it, or share an .ics invite.</p></details>
+      <details><summary>Where are Upcoming Time Changes?</summary><p>Open More on the clock list for changes in the next 90 days in the active profile. City Detail opens the same list for one city.</p></details>
+      <details><summary>How do I use profiles?</summary><p>Tap the title on iPhone or use the iPad sidebar to switch profiles. Manage Profiles creates and edits them. A city can be in several profiles, and deleting a profile keeps its cities.</p></details>
+      <details><summary>Which time zone does a reminder use?</summary><p>You choose whether to anchor it to a city's clock or your own time. A reminder anchored to 9:00 in Tokyo alerts you when it is 9:00 there, wherever you happen to be. You can label, repeat, pause, or schedule it for one date.</p></details>
+      <details><summary>Do reminders alert on every device?</summary><p>Reminders sync through iCloud, but Alert on This Device stays local. Set it under Settings › Reminders on each device you want to alert.</p></details>
+      <details><summary>What appears in the Dynamic Island?</summary><p>A reference city's time and offset, with a countdown before a reminder. The Live Activity runs for up to eight hours; stop it from the expanded view at any time.</p></details>
+      <details><summary>Why isn't weather showing?</summary><p>Turn it on under Settings › Weather. It needs an internet connection and uses Apple Weather for the cities you added.</p></details>
+      <details><summary>Why aren't my watch clocks syncing?</summary><p>Check that iPhone and Apple Watch use the same iCloud account and that the watch app is installed. Open Tempus on iPhone to trigger a sync.</p></details>
+      <details><summary>Is there an iPad or Mac app?</summary><p>Tempus has a native iPad layout with keyboard and pointer support. There is no separate Mac app.</p></details>
+    </div>
+  </section>
+  <section class="wrap final-section"><div><h2>Make time across time zones.</h2><p>Tempus for iPhone, iPad, and Apple Watch.</p></div><a class="download-link" href="{{ $store }}">Get Tempus</a></section>
 </main>
-<footer class="tempus-footer ink-band"><span>© 2026 Viktor Gamov</span><nav aria-label="Footer navigation"><span aria-hidden="true">·</span><a href="{{ "/tempus/privacy/" | relURL }}">Privacy</a><span aria-hidden="true">·</span><a href="{{ "/tempus/support/" | relURL }}">Support</a><span aria-hidden="true">·</span><a href="mailto:viktor@gamov.io">viktor@gamov.io</a></nav></footer>
-<script>
-  const tempusHeader = document.querySelector('.tempus-header');
-  const tempusHero = document.querySelector('.hero');
-  const updateTempusHeader = () => tempusHeader.classList.toggle('is-scrolled', window.scrollY >= tempusHero.offsetHeight - tempusHeader.offsetHeight);
-  window.addEventListener('scroll', updateTempusHeader, { passive: true });
-  window.addEventListener('resize', updateTempusHeader);
-  updateTempusHeader();
-</script>
+<footer class="wrap site-footer"><a class="brand" href="{{ .RelPermalink }}">Tempus</a><p>© {{ now.Year }} <a href="{{ "/" | relURL }}">Viktor Gamov</a></p><nav aria-label="Footer"><a href="{{ "tempus/privacy/" | relURL }}">Privacy</a><a href="{{ "tempus/support/" | relURL }}">Support</a><a href="mailto:viktor@gamov.io">Email</a></nav></footer>
 {{ end }}

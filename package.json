@@ -3,8 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "assets": "tailwindcss -i assets/css/koima-glass.css -o assets/generated/koima-glass.css --minify",
-    "check": "tsc --noEmit && node scripts/check-liquid-glass.mjs"
+    "assets": "npm run assets:koima && npm run assets:tempus",
+    "check": "tsc --noEmit && node scripts/check-liquid-glass.mjs",
+    "assets:koima": "tailwindcss -i assets/css/koima-glass.css -o assets/generated/koima-glass.css --minify",
+    "assets:tempus": "tailwindcss -i assets/css/tempus-glass.css -o assets/generated/tempus-glass.css --minify"
   },
   "dependencies": {
     "@ui-sdk/core": "0.1.0-beta.13",
