@@ -102,7 +102,12 @@ function mountExample(editorId: string, controlsId: string, helpId: string, samp
     replay.title = dirty ? 'Reset the example to replay the animation.' : '';
     replay.hidden = reducedMotion.matches || playing || steps.length > 0;
     pause.hidden = steps.length === 0;
-    pause.textContent = playing ? 'Pause animation' : 'Resume animation';
+    pause.setAttribute('aria-label', playing ? 'Pause animation' : 'Resume animation');
+    pause.title = playing ? 'Pause animation' : 'Resume animation';
+    const pauseIcon = pause.querySelector<HTMLElement>('[data-pause-icon]');
+    const pauseLabel = pause.querySelector<HTMLElement>('[data-pause-label]');
+    if (pauseIcon) pauseIcon.textContent = playing ? 'Ⅱ' : '▶';
+    if (pauseLabel) pauseLabel.textContent = playing ? 'Pause' : 'Resume';
   };
   const extensions = [
     markdown({ base: markdownLanguage, completeHTMLTags: false, pasteURLAsLink: false }),

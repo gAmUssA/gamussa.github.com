@@ -209,6 +209,11 @@ html { background: var(--cl-paper); scroll-behavior: smooth; scroll-padding-top:
 .cl-demo-controls [role="status"] { flex: 1 1 20rem; color: var(--cl-muted); font-size: .875rem; }
 .cl-demo-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .cl-demo-actions button { min-height: 44px; padding: .5rem .75rem; border: 1px solid var(--cl-editor-line); border-radius: 5px; color: var(--cl-ink); background: var(--cl-sheet); font: 500 .8125rem/1.4 Inter,sans-serif; }
+.cl-demo-actions .cl-demo-text-button { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .5rem .45rem; border-color: transparent; color: var(--cl-muted); background: transparent; }
+.cl-demo-text-button [aria-hidden="true"] { font-size: 1rem; line-height: 1; }
+.cl-demo-text-button:hover:enabled { color: var(--cl-ink); background: var(--cl-note); text-decoration: underline; }
+.cl-demo-text-button:focus-visible { outline: 2px solid var(--cl-accent); outline-offset: 2px; }
+.cl-demo-text-button:disabled { cursor: not-allowed; opacity: .55; }
 .cl-demo-actions button:hover:enabled { background: var(--cl-note); text-decoration: underline; }
 .cl-editor-fallback { min-height: 400px; font: 1.125rem/1.8 Lora,Georgia,serif; }
 .cl-editor-fallback h2 { font-size: 2.25rem; line-height: 1.4; }
