@@ -112,8 +112,8 @@ function mountExample(editorId: string, controlsId: string, helpId: string, samp
   const extensions = [
     markdown({ base: markdownLanguage, completeHTMLTags: false, pasteURLAsLink: false }),
     history(), keymap.of([...defaultKeymap, ...historyKeymap]),
-    EditorView.lineWrapping, tourCaret, inlineFormatting, revealActiveLine.of(tour === 'tasks'),
-    EditorView.contentAttributes.of({ 'aria-label': tour === 'tasks' ? 'Edit the reading-list specification in Markdown' : 'Try Calliope: editable Markdown', 'aria-describedby': helpId, spellcheck: 'false' }),
+    EditorView.lineWrapping, tourCaret, inlineFormatting, revealActiveLine.of(true), EditorState.readOnly.of(tour === 'writing'),
+    EditorView.contentAttributes.of({ 'aria-label': tour === 'tasks' ? 'Edit the reading-list specification in Markdown' : 'Explore formatted Markdown by clicking each line', 'aria-describedby': helpId, spellcheck: 'false' }),
     EditorView.updateListener.of(update => {
       if (update.docChanged && update.transactions.some(t => !t.annotation(tourChange))) {
         clearTimeout(timer);
@@ -140,14 +140,14 @@ function mountExample(editorId: string, controlsId: string, helpId: string, samp
   const takeOver = () => {
     interacted = true;
     stop();
-    if (!dirty) say('Click into a sentence. The Markdown follows your cursor.');
+    if (!dirty) say(tour === 'writing' ? 'Click a line to reveal its Markdown. The sample is read-only.' : 'Click into a sentence. The Markdown follows your cursor.');
   };
   host.addEventListener('pointerdown', takeOver, true);
   host.addEventListener('keydown', takeOver, true);
   host.addEventListener('focusin', takeOver);
   const advance = () => {
     const step = steps[0];
-    if (!step) { stop(); say('Your turn. Click anywhere in the page and write.'); return; }
+    if (!step) { stop(); say(tour === 'writing' ? 'Click a line to reveal its Markdown. The sample is read-only.' : 'Your turn. Click anywhere in the page and write.'); return; }
     timer = setTimeout(() => { steps.shift(); step.run(); advance(); }, step.delay);
   };
   const animate = () => {
@@ -173,7 +173,7 @@ function mountExample(editorId: string, controlsId: string, helpId: string, samp
     const phrase = '**a thought worth keeping**';
     const from = sample.indexOf(phrase);
     view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: sample.replace(phrase, '') }, effects: moveTourCaret.of(from), annotations: [tourChange.of(true), Transaction.addToHistory.of(false)] });
-    say('Watch the Markdown become part of the sentence. Click to take over.');
+    say('Watch the Markdown become part of the sentence. Click a line to explore the source.');
     steps = [{ delay: 500, run: () => {} }, ...Array.from(phrase, (character, index) => ({ delay: 65, run: () => {
       view.dispatch({ changes: { from: from + index, insert: character }, effects: moveTourCaret.of(from + index + 1), annotations: [tourChange.of(true), Transaction.addToHistory.of(false)] });
     } })), { delay: 650, run: () => {
