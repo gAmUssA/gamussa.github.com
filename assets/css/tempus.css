@@ -77,6 +77,16 @@ html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 100px
 .shortcuts { margin-top: 28px !important; font-size: 14px; }
 .shortcuts > div { display: flex; justify-content: space-between; gap: 20px; padding-block: 9px; border-bottom: 1px solid var(--line); }
 .shortcuts kbd { font: inherit; font-weight: 600; }
+.duo-band { background: var(--surface); }
+.duo-layout { display: grid; grid-template-columns: 1fr auto; gap: 56px 90px; align-items: center; }
+.duo-copy > p:not(.eyebrow) { margin-top: 24px; color: var(--muted); }
+.duo-frame { padding: 8px; background: #17202c; border: 2px solid #667281; border-radius: 30px; }
+.duo-frame img { width: 100%; border-radius: 21px; background: #f4f4f1; }
+.duo-closed { width: 300px; }
+.duo-closed img { aspect-ratio: 699/1017; }
+.duo-open { grid-column: 1 / -1; width: min(100%,860px); justify-self: center; }
+.duo-open img { aspect-ratio: 1427/1004; }
+.duo-layout figcaption { margin-top: 14px; text-align: center; font-size: 14px; color: var(--muted); }
 .watch-band { background: #14263b; color: #edf2f7; }
 .watch-band .eyebrow { color: #e9c575; }
 .watch-band .watch-layout p:not(.eyebrow) { color: #b4c1cf; }
@@ -108,6 +118,8 @@ html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 100px
   .hero h1 { font-size: 68px; }
   .phone { width: 260px; }
   .intro-layout, .feature-layout, .ipad-layout, .watch-layout, .everyday-layout, .updates-layout, .faq-layout { gap: 46px; }
+  .duo-layout { gap: 46px; }
+  .duo-closed { width: 260px; }
   .section { padding-block: 80px; }
   .header-nav { gap: 18px; }
 }
@@ -131,6 +143,10 @@ html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 100px
   .intro-layout, .feature-layout, .ipad-layout, .watch-layout, .everyday-layout, .updates-layout, .faq-layout { grid-template-columns: 1fr; gap: 34px; }
   .intro-copy { font-size: 17px; }
   .ipad-copy { order: -1; }
+  .duo-layout { grid-template-columns: 1fr; gap: 34px; }
+  .duo-closed { justify-self: center; }
+  .duo-frame { padding: 6px; border-radius: 22px; }
+  .duo-frame img { border-radius: 16px; }
   .tablet { width: min(100%,500px); margin-inline: auto !important; }
   .watch { width: 240px; }
   .privacy-layout { text-align: left; }
