@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071222">
+  <meta name="color-scheme" content="dark">
+  <title>{{ .Title }}</title>
+  <meta name="description" content="{{ .Description }}">
+  <meta name="author" content="Viktor Gamov">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="{{ "images/delta-shift/mark.svg" | relURL }}" type="image/svg+xml">
+  {{- partial "templates/opengraph.html" . }}
+  {{- partial "templates/twitter_cards.html" . }}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="{{ .Params.cover.alt }}">
+  <meta name="twitter:image:alt" content="{{ .Params.cover.alt }}">
+  <link rel="preload" href="{{ "fonts/calliope/inter-normal-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  {{- $css := resources.Get "css/delta-shift.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
+</head>
+<body>
+  {{- block "main" . }}{{ end }}
+  {{- $js := resources.Get "js/delta-shift.ts" | js.Build (dict "target" "es2022" "minify" true) | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>
+</body>
+</html>

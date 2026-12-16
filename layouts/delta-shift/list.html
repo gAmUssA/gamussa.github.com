@@ -1,0 +1,155 @@
+{{ define "main" }}
+<a href="#main" class="skip">Skip to content</a>
+<div class="sky" aria-hidden="true">
+  <div class="stars"></div>
+  <div class="horizon"></div>
+</div>
+<header class="wrap mast">
+  <a class="brand" href="{{ .RelPermalink }}" aria-label="Delta Shift home"><img src="{{ "images/delta-shift/wordmark.svg" | relURL }}" width="2042" height="340" alt="Delta Shift"></a>
+  <nav aria-label="On this page">
+    <a href="#tour">App tour</a>
+    <a href="#forecast">Disk forecast</a>
+    <a href="#questions">FAQ</a>
+  </nav>
+  <div class="share" hidden>
+    <button type="button" id="share">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 14V2m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/>
+      </svg>
+      <span>Copy link</span>
+    </button>
+    <span role="status"></span>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="wrap hero" aria-labelledby="welcome">
+    <div class="pitch">
+      <h1 id="welcome">The night shift <em>for your Macs.</em></h1>
+      <p>Leave a build or a coding agent running overnight. Delta Shift can ping you on Telegram when the disk is filling up or a job needs your input.</p>
+      <a class="primary" href="#tour">Tour Delta Shift</a>
+      <p class="compat">Private preview for Apple silicon · macOS 14+</p>
+    </div>
+    <figure>
+      {{ template "screen" (dict "id" "overview" "name" "Overview" "height" 1640 "alt" "Discovery has 18 GiB free. Codex needs authentication, Claude may be stalled and the video encode is running.") }}
+    </figure>
+  </section>
+
+  <section class="wrap tour" id="tour" aria-labelledby="tour-title">
+    <h2 id="tour-title">A shift aboard <em>Discovery</em></h2>
+    <p class="lede">I name my Macs after starships. These six screens show the app running with a simulated fleet.</p>
+    <div class="tabs" role="tablist" aria-label="App screens" hidden>
+      {{- range .Params.screens }}
+      <button type="button" id="tab-{{ .id }}" role="tab" aria-controls="screen-{{ .id }}">{{ .name }}</button>
+      {{- end }}
+    </div>
+    {{- range .Params.screens }}
+    <div class="slide" id="screen-{{ .id }}">
+      <div class="story">
+        <h3>{{ .title }}</h3>
+        <p>{{ .body }}</p>
+        <p>{{ .detail }}</p>
+      </div>
+      <figure>{{ template "screen" . }}</figure>
+    </div>
+    {{- end }}
+  </section>
+
+  <section class="forecast" id="forecast" aria-labelledby="forecast-title">
+    <div class="wrap">
+      <div class="forecast-copy">
+        <h2 id="forecast-title">How long will <em>18 GiB</em> last?</h2>
+        <p>In the demo, Discovery keeps 12 GiB in reserve. That leaves 6 GiB for the build, or 40 minutes at 9 GiB an hour.</p>
+        <p>Delta Shift uses recent disk readings to estimate when you'll reach your reserve. A burst of writes can bring that deadline closer.</p>
+        <p class="hint" hidden>Try a different rate or reserve. This example runs in your browser.</p>
+      </div>
+      <div class="experiment">
+        <div class="result">
+          <div aria-live="polite" aria-atomic="true">
+            <h3 id="result-label">Time to reserve</h3>
+            <strong id="duration">40 min</strong>
+          </div>
+          <button type="button" id="reset" hidden>Reset</button>
+        </div>
+        <svg class="chart" viewBox="0 0 320 151" role="img" aria-label="At 9 GiB per hour, the disk drops from 18 GiB to the 12 GiB reserve in 40 minutes.">
+          <path class="axis" d="M0 120H320"/>
+          <path id="reserve-line" d="M0 60H320"/>
+          <path id="slope" d="M0 30L320 75"/>
+          <circle id="crossing" cx="213.33" cy="60" r="4"/>
+          <text x="0" y="13">18 GiB free</text>
+          <text x="0" y="142">Now</text>
+          <text x="320" y="142" text-anchor="end">+1 hour</text>
+        </svg>
+        <div class="key"><span>Projected free space</span><span id="reserve-label">12 GiB reserve</span></div>
+        <div class="sliders" hidden>
+          <label for="rate">Disk use <span id="rate-value">9 GiB/h</span></label>
+          <input id="rate" type="range" min="0" max="18" value="9">
+          <label for="reserve">Reserve <span id="reserve-value">12 GiB</span></label>
+          <input id="reserve" type="range" min="0" max="18" value="12">
+        </div>
+        <noscript><p>Disk use 9 GiB/h · Reserve 12 GiB</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap questions" id="questions" aria-labelledby="faq-title">
+    <h2 id="faq-title">Before you <em>call it a night.</em></h2>
+    <div>
+      <details>
+        <summary>Can I check on a job from my iPhone?</summary>
+        <p>Yes. Pair a private Telegram bot and send <code>/status</code>. Tap Jobs, Disk or Alerts, then refresh the card for a new reading. If a job needs a password, sign in on the Mac through your usual remote desktop app.</p>
+      </details>
+      <details>
+        <summary>What happens when my Mac sleeps?</summary>
+        <p>The login watcher checks once a minute while you're signed in and the Mac is awake. Quitting the dashboard leaves it running. If the Mac sleeps, only a separate observer can tell you it stopped reporting.</p>
+      </details>
+      <details>
+        <summary>What leaves the Mac?</summary>
+        <p>Monitoring starts locally. Delta Shift reads system measurements and job metadata without recording your terminal transcript. You choose whether to send alerts to Telegram, publish readings to Kafka or share a read-only view with an MCP client.</p>
+      </details>
+      <details>
+        <summary>Can it stop my build or delete files?</summary>
+        <p>Delta Shift leaves running jobs alone. It can flag a possible stall or point you to large caches. You choose whether to interrupt a job or clean up the disk.</p>
+      </details>
+      <details>
+        <summary>Can I try it on my Mac?</summary>
+        <p>I'm testing Delta Shift on my own Macs. There's no public installer yet. If you'd like to try it, tell me what you leave running overnight.</p>
+        <a href="mailto:viktor@gamov.io?subject=Delta%20Shift%20preview">Email me about the preview</a>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <div><img src="{{ "images/delta-shift/mark.svg" | relURL }}" alt="" width="34" height="34"><span>Built by <a href="{{ "/" | relURL }}">Viktor Gamov</a></span></div>
+  <a href="mailto:viktor@gamov.io?subject=Delta%20Shift">Get in touch</a>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar">
+    <strong id="viewer-title" aria-live="polite"></strong>
+    <div class="paging">
+      <button id="prev" type="button" aria-label="Previous screenshot">‹</button>
+      <span id="counter"></span>
+      <button id="next" type="button" aria-label="Next screenshot">›</button>
+    </div>
+    <button type="button" id="zoom" aria-pressed="false">Zoom in</button>
+    <button type="button" id="close" autofocus>Close</button>
+  </div>
+  <div class="viewport" tabindex="0" role="region" aria-label="Screenshot" aria-describedby="pan-help"></div>
+  <p id="pan-help" hidden>Scroll to see the rest of the screenshot.</p>
+</dialog>
+{{ end }}
+
+{{ define "screen" }}
+{{- $src := printf "images/delta-shift/%s.webp" .id | relURL }}
+<div class="screen">
+  <img src="{{ $src }}" width="2240" height="{{ .height }}" alt="{{ .alt }}" {{ if eq .id "overview" }}fetchpriority="high"{{ else }}loading="lazy"{{ end }}>
+</div>
+<figcaption>
+  <span>{{ .name }} · Demo data</span>
+  <a href="{{ $src }}" class="expand" data-name="{{ .name }}" aria-label="Enlarge {{ .name }}">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/>
+    </svg>
+    Enlarge
+  </a>
+</figcaption>
+{{ end }}

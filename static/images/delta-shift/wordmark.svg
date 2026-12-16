@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2042" height="340" viewBox="0 0 2042 340" role="img" aria-label="Delta Shift">
+  <title>Delta Shift</title>
+  <g id="insignia" transform="translate(28 31) scale(.776)">
+    <path id="delta" fill="#ADF2FF" d="M200 0C191 0 184 5 179 14L4 323C-7 343 4 358 23 358L55 328L84 286L200 86L316 286L345 328L377 358C396 358 407 343 396 323L221 14C216 5 209 0 200 0Z"/>
+    <path id="horizon" fill="#18D9CF" d="M23 358C37 336 61 305 84 286C152 247.33 248 247.33 316 286C339 305 363 336 377 358C354 358 301 342 200 342C99 342 46 358 23 358Z"/>
+    <path id="beacon" fill="#FFB334" d="M200 131C207 188 211 194 257 202C213 209 207 211 200 255C193 211 187 209 143 202C189 194 193 188 200 131Z"/>
+  </g>
+  <g id="wordmark" transform="translate(410 88)" fill="#F3F7FF" fill-rule="evenodd">
+    <path id="letter-1-D" transform="translate(0 0)" d="M0 0H110C154 0 179 26 179 82S154 164 110 164H0ZM47 41V123H101C124 123 131 110 131 82S124 41 101 41Z"/>
+    <path id="letter-2-E" transform="translate(199 0)" d="M43 0H154V40H54Q46 40 46 48V63H144V100H46V116Q46 124 54 124H154V164H43Q0 164 0 121V43Q0 0 43 0Z"/>
+    <path id="letter-3-L" transform="translate(375 0)" d="M0 0H47V114Q47 122 55 122H132V164H29Q0 164 0 135Z"/>
+    <path id="letter-4-T" transform="translate(472 0)" d="M0 0H153V42H100V164H53V42H0Z"/>
+    <path id="letter-5-A" transform="translate(596 0)" d="M0 164L67 21Q77 -1 99 -1H110Q132 -1 142 21L209 164H158L144 132H65L51 164ZM82 94H127L104.5 42Z"/>
+    <path id="letter-6-S" transform="translate(858 0)" d="M155 0V40H59C50 40 46 43 46 51C46 59 50 62 59 62H109C145 62 161 78 161 111V115C161 148 143 164 109 164H3V124H102C111 124 115 121 115 113C115 105 111 102 102 102H52C17 102 0 85 0 53V49C0 17 18 0 52 0Z"/>
+    <path id="letter-7-H" transform="translate(1040 0)" d="M0 0H47V61H117V0H164V164H117V103H47V164H0Z"/>
+    <path id="letter-8-I" transform="translate(1228 0)" d="M0 0H47V164H0Z"/>
+    <path id="letter-9-F" transform="translate(1299 0)" d="M43 0H137V40H55Q47 40 47 48V65H132V104H47V164H0V43Q0 0 43 0Z"/>
+    <path id="letter-10-T" transform="translate(1451 0)" d="M0 0H153V42H100V164H53V42H0Z"/>
+  </g>
+</svg>
