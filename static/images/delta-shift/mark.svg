@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 432 432" role="img" aria-label="Delta Shift insignia">
+  <title>Delta Shift insignia</title>
+  <g id="insignia" transform="translate(16 37)">
+    <path id="delta" fill="#ADF2FF" d="M200 0C191 0 184 5 179 14L4 323C-7 343 4 358 23 358L55 328L84 286L200 86L316 286L345 328L377 358C396 358 407 343 396 323L221 14C216 5 209 0 200 0Z"/>
+    <path id="horizon" fill="#18D9CF" d="M23 358C37 336 61 305 84 286C152 247.33 248 247.33 316 286C339 305 363 336 377 358C354 358 301 342 200 342C99 342 46 358 23 358Z"/>
+    <path id="beacon" fill="#FFB334" d="M200 131C207 188 211 194 257 202C213 209 207 211 200 255C193 211 187 209 143 202C189 194 193 188 200 131Z"/>
+  </g>
+</svg>
