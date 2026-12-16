@@ -25,3 +25,9 @@ _old_awestruct/
 node_modules/
 assets/generated/
 assets/jsconfig.json
+
+# ACR keeps the dependency lock in Git and regenerates local skills.
+!/.agents/
+.agents/*
+!.agents/.gitignore
+!.agents/registry.lock
