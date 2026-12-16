@@ -24,7 +24,7 @@ Tempus is a world clock, time zone converter and meeting finder for iPhone, iPho
 
 **How do I pair with someone?** Open **Settings › Pair with Partner**. Send an invitation in Messages, or choose **Pair Nearby** when you are together and confirm the same code on both iPhones. You each need your own iCloud account. Opening an invitation asks you to choose **Join Pair** or **Not Now** before anything is shared.
 
-**What does Pair with Partner share?** Your time zone and the time it changed, sent to the one person you pair with through a private iCloud share. Tempus doesn't share your location. **Pause Sharing** stops new updates from your phone, and **Unpair** ends the share and keeps the last clock as an ordinary clock. Read the [privacy policy](/tempus/privacy/) for the details.
+**What does Pair with Partner share?** Your time zone and the time it changed, sent to the one person you pair with through a private iCloud share. Tempus doesn't share your GPS location, but a time zone can suggest your region or a change in travel plans. **Pause Sharing** stops new updates from your phone, and **Unpair** ends the share and keeps the last clock as an ordinary clock. Read the [privacy policy](/tempus/privacy/) for the details.
 
 **Why don't I see weather?** Weather is optional. Turn it on in **Settings › Weather**. It needs an internet connection and is provided by Apple Weather for the cities you added, not for your location.
 
