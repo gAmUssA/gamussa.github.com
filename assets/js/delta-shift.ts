@@ -1,3 +1,4 @@
+import { estimateNight } from "./delta-shift/fleet";
 import { forecast } from "./delta-shift/forecast";
 
 function element<T extends Element = HTMLElement>(selector: string): T {
@@ -6,8 +7,8 @@ function element<T extends Element = HTMLElement>(selector: string): T {
   return match;
 }
 
-function setUpTour() {
-  const list = element(".tabs");
+function setUpTabs(section: string) {
+  const list = element(section + " .tabs");
   const tabs = [...list.querySelectorAll<HTMLButtonElement>("[role=tab]")];
   const panels = tabs.map(tab => element("#" + tab.getAttribute("aria-controls")));
 
@@ -23,7 +24,7 @@ function setUpTour() {
     const index = panels.findIndex(panel => "#" + panel.id === location.hash);
     if (index < 0) return;
     select(index);
-    element("#tour").scrollIntoView();
+    element(section).scrollIntoView();
   }
 
   tabs.forEach((tab, index) => {
@@ -91,7 +92,24 @@ function setUpForecast() {
     update();
   });
   update();
-  reset.hidden = element(".sliders").hidden = element(".hint").hidden = false;
+  reset.hidden = element("#forecast .sliders").hidden = element(".hint").hidden = false;
+}
+
+function setUpEstimate() {
+  const macs = element<HTMLInputElement>("#macs");
+  const readings = element<HTMLOutputElement>("#readings");
+
+  function update() {
+    const estimate = estimateNight(macs.valueAsNumber);
+    element("#mac-count").textContent = estimate.fleet;
+    macs.setAttribute("aria-valuetext", estimate.fleet);
+    readings.value = estimate.readings.toLocaleString("en-US") + " local readings";
+    element("#roster-note").textContent = estimate.roster;
+  }
+
+  macs.addEventListener("input", update);
+  update();
+  element(".estimate .sliders").hidden = false;
 }
 
 function setUpViewer() {
@@ -173,7 +191,9 @@ function setUpShare() {
   });
 }
 
-setUpTour();
+setUpTabs("#tour");
+setUpTabs("#deployments");
 setUpForecast();
+setUpEstimate();
 setUpViewer();
 setUpShare();

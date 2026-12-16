@@ -91,13 +91,15 @@ diagrams:
         name=$(basename "$f" .d2)
         if [[ "$name" == "calliope-writing-loop" ]]; then
             out="static/images/calliope/writing-loop.svg"
+        elif [[ "$name" == delta-shift-deploy-* ]]; then
+            out="static/images/delta-shift/${name#delta-shift-}.svg"
         elif [[ "$name" == "when-claude-is-offline" || "$name" == "beyond-ollama-stack" ]]; then
             out="static/images/${name}.svg"
         else
             out="static/images/workshops/cc-workshop/${name}.svg"
         fi
         mkdir -p "$(dirname "$out")"
-        if [[ "$name" == "calliope-writing-loop" ]]; then
+        if [[ "$name" == "calliope-writing-loop" || "$name" == delta-shift-deploy-* ]]; then
             d2 "$f" "$out"
         elif [[ "$name" == "beyond-ollama-stack" ]]; then
             d2 --theme 1 --pad 16 "$f" "$out"

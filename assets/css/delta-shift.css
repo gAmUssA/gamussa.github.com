@@ -264,6 +264,41 @@ figcaption {
 .sliders span { color: var(--paper); font-weight: 570; }
 .sliders input { width: 100%; min-height: 44px; margin-bottom: .5rem; accent-color: var(--teal); cursor: pointer; }
 .sliders #reserve { accent-color: var(--amber); }
+.related {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 1rem;
+  color: var(--frost);
+  font-weight: 540;
+}
+.story p a { color: var(--frost); }
+.deployments { padding-block: var(--space); border-bottom: 1px solid var(--rule); }
+#deploy-title span { white-space: nowrap; }
+.deployment, .scale {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 8%;
+}
+.deployment { padding-block: clamp(2.5rem, 5vw, 5rem); }
+.deployment .story { margin: 0; max-width: 37rem; }
+.deployment figure { justify-self: center; width: 100%; }
+.deployment img { margin-inline: auto; height: 22rem; width: 100%; object-fit: contain; }
+.deployment figcaption { justify-content: center; gap: .65rem; margin-top: 1.2rem; }
+.deployment figcaption::before { content: ""; width: 1.5rem; border-top: 2px dashed var(--amber); }
+.scale { border-top: 1px solid var(--rule); padding-top: clamp(2.5rem, 4vw, 4rem); }
+.scale p { margin-top: .9rem; max-width: 55ch; }
+.estimate { font-variant-numeric: tabular-nums; }
+.estimate output {
+  display: block;
+  color: var(--frost);
+  font-size: clamp(1.6rem, 2.75vw, 2.7rem);
+  font-weight: 560;
+  letter-spacing: -.045em;
+}
+.estimate .sliders { margin-top: 1.25rem; }
+#roster-note { margin: 0; color: #aec4dc; font-size: .95rem; }
 .questions {
   display: grid;
   grid-template-columns: 2fr 3fr;
@@ -361,14 +396,23 @@ button:active { color: var(--amber); }
   .story, .forecast-copy { max-width: 39rem; }
   .experiment { width: min(100%, 36rem); }
   .tabs { gap: .5rem; justify-content: space-between; }
+  .deployment, .scale { gap: 5%; }
+  .deployment img { height: 20rem; }
   .questions h2 em { display: inline; }
   .chart text { font-size: .7rem; }
 }
-@media (max-width: 44rem) {
+@media (max-width: 49rem) {
   .mast { display: grid; grid-template-columns: 1fr auto; gap: .4rem; padding-block: 1rem 0; }
   .brand img { width: clamp(8rem, 39vw, 10rem); }
   .share button { padding-inline: .7rem; min-width: 0; font-size: .9rem; }
-  nav { grid-row: 2; grid-column: 1 / -1; gap: clamp(1rem, 6vw, 2rem); border-bottom: 1px solid var(--rule); }
+  nav { grid-row: 2; grid-column: 1 / -1; justify-content: space-between; gap: .4rem; border-bottom: 1px solid var(--rule); }
+  .deployment, .scale { grid-template-columns: 1fr; gap: 1.8rem; }
+  .deployment figure { grid-row: 1; }
+  .deployment img { height: auto; max-height: 22rem; }
+  .deployment figcaption { margin-top: .8rem; }
+  .estimate { max-width: 33rem; }
+}
+@media (max-width: 44rem) {
   .hero { padding-block: 2.8rem 2rem; gap: 2rem; }
   h1 { font-size: clamp(2.4rem, 11.3vw, 4rem); }
   .sky { height: 55rem; }
@@ -377,6 +421,9 @@ button:active { color: var(--amber); }
   .tabs { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: .4rem; border: none; margin-top: 1.55rem; }
   .tabs button { border: 1px solid #394a5c; border-radius: .53rem; padding: .4rem .2rem; font-size: .89rem; color: var(--text); }
   .tabs button[aria-selected=true] { border-color: var(--teal); background: #103038; }
+  .deployments { padding-block-start: 3rem; }
+  .deployments .tabs { grid-template-columns: 1fr 1.2fr 1fr; }
+  .deployment { padding-block: 2rem; }
   .slide { gap: 1.5rem; }
   .story p { margin-top: .8rem; }
   .viewer-bar { display: grid; grid-template-columns: 1fr auto auto; padding: max(.55rem, env(safe-area-inset-top)) .55rem .55rem; gap: .45rem; }
@@ -390,8 +437,8 @@ button:active { color: var(--amber); }
   .key span::before { width: .75rem; }
 }
 @media (max-width: 23rem) {
-  nav { justify-content: space-between; gap: .4rem; }
-  .tabs { grid-template-columns: 1fr 1fr; }
+  nav a { font-size: .875rem; }
+  .tour .tabs { grid-template-columns: 1fr 1fr; }
   .viewer-bar strong { font-size: .77rem; }
 }
 @media (forced-colors: active) {

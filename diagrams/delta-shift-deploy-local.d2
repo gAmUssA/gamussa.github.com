@@ -1,0 +1,9 @@
+...@delta-shift/theme
+
+watch: Login watcher {class: service; width: 208}
+history: SQLite history {class: data; width: 208}
+app: Mac app {class: service; width: 151}
+chat: Private bot {class: optional; width: 151}
+
+watch -> history -> app: {class: flow}
+history -> chat: {class: branch}

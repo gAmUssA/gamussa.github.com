@@ -1,0 +1,13 @@
+...@delta-shift/theme
+
+state: Latest state in Kafka {class: data; width: 276}
+writer: Fleet observer {class: service; width: 214}
+reports: Current + history topics {class: data; width: 309}
+trends: Trends {class: service; width: 109}
+mcp: MCP {class: service; width: 95}
+sql: SQL {class: optional; width: 95}
+
+state -> writer -> reports: {class: flow}
+reports -> trends: {class: flow}
+reports -> mcp: {class: flow}
+reports -> sql: {class: branch}

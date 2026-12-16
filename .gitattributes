@@ -2,5 +2,6 @@
 static/images/og/calliope-paper-v1.png linguist-generated=true merge=ours
 static/images/workshops/codepocalypse-langchain4j-workflow.png linguist-generated=true merge=ours
 static/images/calliope/writing-loop.svg linguist-generated=true merge=ours
+static/images/delta-shift/deploy-*.svg linguist-generated=true merge=ours
 static/calliope/downloads/*.vsix binary linguist-generated=true merge=ours
 static/calliope/downloads/*.json linguist-generated=true merge=ours

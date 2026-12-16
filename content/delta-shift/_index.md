@@ -49,4 +49,38 @@ screens:
     body: "Night Manager, the AI supervisor in Delta Shift, puts the sign-in request first. The morning briefing also shows which processes wrote the most data."
     detail: "The briefing works without a model. For a second opinion on a possible stall, connect a local model through oMLX or Ollama. It can't run commands."
     alt: "Night Manager shows three open incidents, the Codex sign-in request and disk writes by Codex and the video encoder."
+deployments:
+  - id: local
+    name: One Mac
+    width: 340
+    height: 330
+    title: "Can I close the dashboard?"
+    body: "Yes. Enable the watcher at login and it keeps running after you quit the app. While you're signed in and the Mac is awake, it saves a reading to SQLite every minute."
+    detail: "I use a private Telegram bot for disk warnings on my phone. This works without Kafka. When the Mac goes to sleep, the alerts stop too."
+    alt: "The login watcher writes to SQLite on one Mac. The app and an optional private bot read that history."
+    caption: "Optional Telegram alerts"
+    link: "#forecast"
+    action: "Try the disk forecast"
+  - id: fleet
+    name: Kafka fleet
+    width: 398
+    height: 340
+    title: "What if the lead Mac sleeps?"
+    body: "Voyager keeps reporting as long as it can reach Kafka. Run Kafka on a separate host or use Confluent Cloud. To add a Mac, set up its own relay and put its name on the fleet observer's roster."
+    detail: "Discovery runs the only Telegram listener, so the bot stops answering `/fleet` whenever Discovery sleeps. To catch missed check-ins, run the heartbeat guard on another machine that stays awake."
+    alt: "The relays on Discovery and Voyager publish independently to Kafka. A fleet observer and an optional Telegram listener on the lead Mac read from Kafka."
+    caption: "Optional bot on the lead Mac"
+    link: "#screen-fleet"
+    action: "See the fleet dashboard"
+  - id: analytics
+    name: Analytics
+    width: 357
+    height: 454
+    title: "Did disk pressure ease overnight?"
+    body: "Check how many Macs reported in Trends. If Defiant stops checking in, the lowest disk margin can rise even though nobody freed any space. Only fresh readings count."
+    detail: "One observer per Kafka topic prefix publishes three topics covering individual Macs, current fleet totals and historical totals. MCP gives agents read-only access to that history. I tested the [Lightning Tables](https://docs.confluent.io/cloud/current/topics/lightning-tables.html) SQL client locally and still need to verify it on Confluent Cloud."
+    alt: "One observer turns Kafka state into reports for Trends and read-only MCP tools. A dashed arrow marks the optional SQL preview."
+    caption: "SQL preview via Lightning Tables"
+    link: "#screen-trends"
+    action: "See last night's readings"
 ---

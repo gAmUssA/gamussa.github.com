@@ -1,0 +1,12 @@
+...@delta-shift/theme
+
+lead: Discovery relay {class: service; width: 188}
+member: Voyager relay {class: service; width: 172}
+state: Shared Kafka {class: data; width: 212}
+fleet: Fleet observer {class: service; width: 188}
+chat: Bot on lead {class: optional; width: 154}
+
+lead -> state: {class: flow}
+member -> state: {class: flow}
+state -> fleet: {class: flow}
+state -> chat: {class: branch}

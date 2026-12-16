@@ -8,7 +8,8 @@
   <a class="brand" href="{{ .RelPermalink }}" aria-label="Delta Shift home"><img src="{{ "images/delta-shift/wordmark.svg" | relURL }}" width="2042" height="340" alt="Delta Shift"></a>
   <nav aria-label="On this page">
     <a href="#tour">App tour</a>
-    <a href="#forecast">Disk forecast</a>
+    <a href="#forecast">Forecast</a>
+    <a href="#deployments">Deployments</a>
     <a href="#questions">FAQ</a>
   </nav>
   <div class="share" hidden>
@@ -48,6 +49,9 @@
         <h3>{{ .title }}</h3>
         <p>{{ .body }}</p>
         <p>{{ .detail }}</p>
+        {{- if eq .id "fleet" }}
+        <a class="related" href="#deploy-fleet">How the Macs connect</a>
+        {{- end }}
       </div>
       <figure>{{ template "screen" . }}</figure>
     </div>
@@ -91,6 +95,46 @@
     </div>
   </section>
 
+  <section class="wrap deployments" id="deployments" aria-labelledby="deploy-title">
+    <h2 id="deploy-title">From <span>one Mac</span> to a <em>fleet.</em></h2>
+    <p class="lede">Each Mac keeps its own history. Add Kafka when you want to see the whole fleet.</p>
+    <div class="tabs" role="tablist" aria-label="Deployment strategies" hidden>
+      {{- range .Params.deployments }}
+      <button type="button" id="tab-deploy-{{ .id }}" role="tab" aria-controls="deploy-{{ .id }}">{{ .name }}</button>
+      {{- end }}
+    </div>
+    {{- range .Params.deployments }}
+    <div class="deployment" id="deploy-{{ .id }}">
+      <div class="story">
+        <h3>{{ .title }}</h3>
+        <p>{{ .body }}</p>
+        <p>{{ $.RenderString .detail }}</p>
+        <a class="related" href="{{ .link }}">{{ .action }}</a>
+      </div>
+      <figure>
+        <img src="{{ printf "images/delta-shift/deploy-%s.svg" .id | relURL }}" width="{{ .width }}" height="{{ .height }}" alt="{{ .alt }}">
+        <figcaption>{{ .caption }}</figcaption>
+      </figure>
+    </div>
+    {{- end }}
+    <div class="scale">
+      <div>
+        <h3>How many readings in one night?</h3>
+        <p>Assume each Mac stays awake for eight hours and saves one reading a minute. Kafka traffic varies with job and disk activity.</p>
+        <p>I've tested Kafka with two Macs. You can list up to 128 names in an analytics roster and 32 in a Telegram roster.</p>
+      </div>
+      <div class="estimate">
+        <output for="macs" id="readings">1,440 local readings</output>
+        <div class="sliders" hidden>
+          <label for="macs">Fleet size <span id="mac-count" aria-hidden="true"></span></label>
+          <input id="macs" type="range" min="1" max="128" value="3" aria-describedby="roster-note">
+          <p id="roster-note"></p>
+        </div>
+        <noscript><p>3 Macs over 8 hours</p></noscript>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap questions" id="questions" aria-labelledby="faq-title">
     <h2 id="faq-title">Before you <em>call it a night.</em></h2>
     <div>
@@ -101,6 +145,10 @@
       <details>
         <summary>What happens when my Mac sleeps?</summary>
         <p>The login watcher checks once a minute while you're signed in and the Mac is awake. Quitting the dashboard leaves it running. If the Mac sleeps, only a separate observer can tell you it stopped reporting.</p>
+      </details>
+      <details>
+        <summary>What if I have more than 128 Macs?</summary>
+        <p>I'd split them into smaller fleets, each with its own Kafka topic prefix, roster and publishing observer. That gives you a history for each group. A single view across groups would take another step to combine those reports. I haven't tested that scale yet.</p>
       </details>
       <details>
         <summary>What leaves the Mac?</summary>
