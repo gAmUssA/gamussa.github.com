@@ -1,15 +1,13 @@
 ---
 title: "Select Star"
-description: "Interactive tutorial on Flink SQL and the Table API — explains dynamic tables, changelog streams, and table/stream duality through live examples."
+description: "Watch Kafka messages turn into rows in a Flink table, then see how changes to that table become a stream."
 externalURL: "https://selectstar.stream/"
-github: "https://github.com/gamussa/flink-stream-table-animated"
-weight: 10
+siteLabel: "Start the tutorial"
+github: "https://github.com/gAmUssA/flink-stream-table-animated"
+weight: 100
 cover:
-  image: "/images/projects/selectstar-stream.png"
-  alt: "Select Star — Flink SQL interactive tutorial"
-  relative: false
+  image: "/images/projects/selectstar-stream-v2.png"
+  alt: "The Select Star tutorial shows the relationship between a changelog stream and a dynamic table in Flink."
 ---
 
-**Select Star** is an interactive, browser-based tutorial that makes Flink SQL and the Table API click. It walks through the core idea of a *dynamic table* — data that changes over time but can be queried like a regular table — and shows how streams and tables are really two views of the same thing.
-
-[Visit selectstar.stream →](https://selectstar.stream/) · [Source on GitHub](https://github.com/gamussa/flink-stream-table-animated)
+Pause the orders demo after a few messages to compare the Kafka records with the rows in the dynamic table. The tutorial covers both Flink SQL and the Table API.

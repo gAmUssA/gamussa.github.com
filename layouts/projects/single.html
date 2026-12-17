@@ -1,0 +1,15 @@
+{{- define "main" }}
+<article class="post-single project-detail">
+  <header class="post-header">
+    <a class="projects-profile" href="{{ .Parent.RelPermalink }}">All projects</a>
+    <h1 class="post-title">{{ .Title }}</h1>
+    <div class="post-description">{{ .Description }}</div>
+    {{- partial "project-links.html" . }}
+  </header>
+  {{- partial "project-cover.html" (dict "project" . "priority" true) }}
+  {{- with .Content }}
+  <div class="post-content md-content">{{ . }}</div>
+  {{- end }}
+  {{- partial "comments.html" . }}
+</article>
+{{- end }}

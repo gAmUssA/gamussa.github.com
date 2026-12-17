@@ -1,17 +1,15 @@
 ---
 title: "Time My Talk"
-description: "Agenda defender for conference speakers and meetings — paste an agenda with times, hit GO, and watch the clock keep you honest."
+description: "Paste an agenda and hit Go live. The timer keeps you honest about how much time you have left for the demo."
 externalURL: "https://timemytalk.app/"
-github: "https://github.com/gamussa/agendadefender"
-weight: 30
+siteLabel: "Start a timer"
+github: "https://github.com/gAmUssA/timemytalk-web"
+weight: 70
 cover:
-  image: "/images/projects/timemytalk.png"
-  alt: "Time My Talk — agenda defender timer"
-  relative: false
+  image: "/images/projects/timemytalk-v2.png"
+  alt: "Time My Talk counts down the opening section of a Kafka talk with 2 minutes and 59 seconds left."
 ---
 
-**Time My Talk** (aka *Agenda Defender*) is a dead-simple timer for talks, workshops, and meetings. Drop in an agenda with timestamps, click GO, and it shows you where you should be right now — so you stop running over on slide 3 and crashing through the Q&A.
+Give each section of your talk a start time. Time My Talk works out how long you have for each one, so you can see when you're running over on slide 3 and eating into the Q&A.
 
-Inspired by [Dylan Beattie's blog](https://www.dylanbeattie.net/).
-
-[Visit timemytalk.app →](https://timemytalk.app/) · [Source on GitHub](https://github.com/gamussa/agendadefender)
+Inspired by [Dylan Beattie's Agenda Defender](https://dylanbeattie.net/2019/12/02/better-meetings-with-agenda-defender.html).

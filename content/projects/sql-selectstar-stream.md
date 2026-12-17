@@ -1,15 +1,13 @@
 ---
 title: "Flink SQL Playground"
-description: "Browser-based Flink SQL fiddle — define a schema, write a query, hit run. No install, no cluster setup, streaming results in the browser."
+description: "Run a Flink SQL query in your browser. Switch between batch and streaming to see how the same query updates its results."
 externalURL: "https://sql.selectstar.stream/"
-github: "https://github.com/gamussa/flink-sql-playground"
-weight: 20
+siteLabel: "Open the playground"
+github: "https://github.com/gAmUssA/flink-sql-playground"
+weight: 90
 cover:
-  image: "/images/projects/sql-selectstar-stream.png"
-  alt: "Flink SQL Playground — schema, query, results"
-  relative: false
+  image: "/images/projects/sql-selectstar-stream-v2.png"
+  alt: "Flink SQL Playground shows the orders schema, an aggregation query, and totals for five users."
 ---
 
-**Flink SQL Playground** is a zero-setup sandbox for Apache Flink SQL. Pick a template, tweak the DDL, run a query, and watch results stream in — useful for teaching, conference demos, or just sketching out an idea without standing up a cluster.
-
-[Visit sql.selectstar.stream →](https://sql.selectstar.stream/) · [Source on GitHub](https://github.com/gamussa/flink-sql-playground)
+Start with the Simple Aggregation example. Build the orders table and run the query to see how much each user spent. You can edit the DDL and SQL without setting up a Flink cluster.

@@ -1,0 +1,6 @@
+{{- with .project.Params.cover }}
+  {{- $size := images.Config (path.Join "static" .image) }}
+  <img class="project-cover" src="{{ .image | relURL }}" alt="{{ .alt | default $.project.Title }}"
+       width="{{ $size.Width }}" height="{{ $size.Height }}"
+       {{ if $.priority }}fetchpriority="high"{{ else }}loading="lazy"{{ end }}>
+{{- end }}
