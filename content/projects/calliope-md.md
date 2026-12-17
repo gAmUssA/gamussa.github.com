@@ -1,17 +1,18 @@
 ---
-title: "Calliope | Hybrid Markdown Editor"
-description: "A writing companion for VS Code. Render Markdown inline, fold callouts, and connect your notes with Wikilinks."
+title: "Calliope"
+description: "Write Markdown in VS Code and see the formatting as you type. Move the cursor to a heading or link to edit the markup."
 externalURL: "https://gamov.io/calliope/"
-github: "https://github.com/gamussa/calliope-md"
-weight: 40
+siteLabel: "Try the editor"
+github: "https://github.com/gAmUssA/calliope-md"
+store:
+  name: "VS Code Marketplace"
+  url: "https://marketplace.visualstudio.com/items?itemName=vikgamov.calliope-md"
+weight: 30
 cover:
-  image: "/images/projects/calliope-md.png"
-  alt: "Calliope — Hybrid Markdown Editor on the VS Code Marketplace"
-  relative: false
+  image: "/images/projects/calliope.png"
+  alt: "Calliope's website introduces the Markdown editor and links to VS Code Marketplace and Open VSX."
 ---
 
-**Calliope** is a VS Code extension that brings Ulysses-style hybrid WYSIWYG editing to Markdown. Headers, bold, and italics render inline as you type — syntax markers stay hidden until the cursor is nearby. Three-state visibility (hidden / ghost / visible) keeps the writing experience distraction-free without losing the escape hatch back to raw Markdown.
+Click a line in the sample document on Calliope's site to see the Markdown behind it. In VS Code you can also fold callouts and connect your notes with Wikilinks.
 
-Named after Calliope (Καλλιόπη), the Greek Muse of eloquence and epic poetry — *"she of the beautiful voice."*
-
-[Install from VS Code Marketplace →](https://marketplace.visualstudio.com/items?itemName=vikgamov.calliope-md) · [Source on GitHub](https://github.com/gamussa/calliope-md)
+The name comes from Calliope (Καλλιόπη), the Greek Muse of eloquence and epic poetry, *"she of the beautiful voice."*
