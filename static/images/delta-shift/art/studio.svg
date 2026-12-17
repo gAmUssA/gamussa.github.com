@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 168">
+  <title>Delta Shift on a Mac Studio</title>
+  <defs>
+    <linearGradient id="face">
+      <stop stop-color="#558196"/><stop offset=".065" stop-color="#d5e6ec"/>
+      <stop offset=".14" stop-color="#abbecf"/><stop offset=".5" stop-color="#758da4"/>
+      <stop offset=".57" stop-color="#93aabd"/><stop offset=".67" stop-color="#32455e"/>
+      <stop offset=".88" stop-color="#273952"/><stop offset="1" stop-color="#7395a8"/>
+    </linearGradient>
+    <linearGradient id="lid" x1=".15" x2=".85" y2="1">
+      <stop stop-color="#fff"/><stop offset=".36" stop-color="#c9dce5"/>
+      <stop offset=".8" stop-color="#9eb7cb"/><stop offset="1" stop-color="#8ca7be"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#f5ffff"/><stop offset=".55" stop-color="#e0ecfa"/><stop offset="1" stop-color="#75c4db"/>
+    </linearGradient>
+    <radialGradient id="ground">
+      <stop stop-color="#14293e"/><stop offset=".76" stop-color="#103450" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#0a1827" stop-opacity="0"/>
+    </radialGradient>
+    <path id="lidShape" d="M24 46 90 12Q100 7 118 12L211 39C228 44 231 52 218 59L153 94Q142 100 122 95L27 68C10 63 9 54 24 46Z"/>
+  </defs>
+  <ellipse cx="118" cy="122" rx="118" ry="46" fill="url(#ground)"/>
+  <ellipse cx="119" cy="113" rx="86" ry="34" fill="#040f1f" stroke="#3d697b" stroke-width="2"/>
+  <path fill="url(#face)" stroke="#6994ad" d="M14 56v45q0 8 13 12l95 27q20 5 31-1l65-35q8-4 8-10V49Z"/>
+  <use href="#lidShape" fill="url(#lid)" stroke="url(#edge)" stroke-width="1.7"/>
+  <g transform="matrix(.143 .041 -.116 .061 112 34)" fill="#293f56">
+    <path d="M200 0C191 0 184 5 179 14L4 323C-7 343 4 358 23 358L55 328L84 286L200 86L316 286L345 328L377 358C396 358 407 343 396 323L221 14C216 5 209 0 200 0Z"/>
+    <path d="M23 358C37 336 61 305 84 286C152 247.33 248 247.33 316 286C339 305 363 336 377 358C354 358 301 342 200 342C99 342 46 358 23 358Z"/>
+    <path d="M200 131C207 188 211 194 257 202C213 209 207 211 200 255C193 211 187 209 143 202C189 194 193 188 200 131Z"/>
+  </g>
+  <g transform="matrix(1 .284 0 1 32 91)" stroke="#d8eef8" stroke-width=".85" fill="#0b1827">
+    <rect width="11" height="4" rx="2"/><rect x="17" width="11" height="4" rx="2"/>
+    <rect x="39" y=".8" width="35" height="2.4" rx="1"/>
+    <circle cx="88" cy="2" r="2.4" fill="#d0fff7" stroke="#33e7db" stroke-width="1.5"/>
+  </g>
+  <path d="m30 111 93 27q18 5 28 0l65-34" fill="none" stroke="#83e6f7" stroke-opacity=".55"/>
+</svg>

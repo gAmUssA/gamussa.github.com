@@ -2,7 +2,7 @@
 title: "Delta Shift | Overnight Mac monitoring for builds and coding agents"
 layout: "delta-shift"
 url: "/delta-shift/"
-description: "Catch low disk space or a coding agent waiting for input while you're away from your Mac. Tour Delta Shift with a simulated fleet."
+description: "Catch low disk space or a coding agent waiting for input while you're away from your Mac. Explore macOS widgets and a simulated Kafka fleet."
 cover:
   image: "images/og/delta-shift-v1.png"
   alt: "Delta Shift. The night shift for your Macs. The app shows Discovery approaching its disk reserve while Codex waits for authentication."
@@ -49,38 +49,48 @@ screens:
     body: "Night Manager, the AI supervisor in Delta Shift, puts the sign-in request first. The morning briefing also shows which processes wrote the most data."
     detail: "The briefing works without a model. For a second opinion on a possible stall, connect a local model through oMLX or Ollama. It can't run commands."
     alt: "Night Manager shows three open incidents, the Codex sign-in request and disk writes by Codex and the video encoder."
+widgets:
+  - id: disk
+    name: Low disk
+    caption: "Reliant has 8 GiB free, 4 GiB below its reserve."
+    small: "Reliant, below reserve. 8 GiB free, 12 GiB reserve. Reading from one minute ago."
+    medium: "CPU 88%, 49 GiB of memory in use, 3 jobs working, none blocked, 2 Rex sessions and 1 incident."
+  - id: input
+    name: Needs input
+    caption: "Voyager has plenty of space, but two jobs need you."
+    small: "Voyager, needs input. 191 GiB free, 12 GiB reserve. Reading from one minute ago."
+    medium: "CPU 41%, 27 GiB of memory in use, 4 jobs working, 2 blocked, 12 Rex sessions and 2 incidents."
+  - id: clear
+    name: All clear
+    caption: "Discovery is 24 GiB above reserve, with three jobs running."
+    small: "Discovery, nominal. 36 GiB free, 12 GiB reserve. Reading from one minute ago."
+    medium: "CPU 22%, 27 GiB of memory in use, 3 jobs working, none blocked, 2 Rex sessions and no incidents."
 deployments:
   - id: local
     name: One Mac
-    width: 340
-    height: 330
     title: "Can I close the dashboard?"
-    body: "Yes. Enable the watcher at login and it keeps running after you quit the app. While you're signed in and the Mac is awake, it saves a reading to SQLite every minute."
-    detail: "I use a private Telegram bot for disk warnings on my phone. This works without Kafka. When the Mac goes to sleep, the alerts stop too."
-    alt: "The login watcher writes to SQLite on one Mac. The app and an optional private bot read that history."
+    body: "Yes. Enable the watcher at login and it keeps running when you quit the app. While you're signed in and the Mac is awake, it saves a reading to SQLite every minute."
+    detail: "I use a private Telegram bot for disk warnings on my phone. This works without Kafka. When the Mac sleeps, its alerts stop too."
+    alt: "The login watcher saves readings in SQLite. The Mac app and an optional private Telegram bot read that history."
     caption: "Optional Telegram alerts"
     link: "#forecast"
     action: "Try the disk forecast"
   - id: fleet
     name: Kafka fleet
-    width: 398
-    height: 340
     title: "What if the lead Mac sleeps?"
-    body: "Voyager keeps reporting as long as it can reach Kafka. Run Kafka on a separate host or use Confluent Cloud. To add a Mac, set up its own relay and put its name on the fleet observer's roster."
-    detail: "Discovery runs the only Telegram listener, so the bot stops answering `/fleet` whenever Discovery sleeps. To catch missed check-ins, run the heartbeat guard on another machine that stays awake."
-    alt: "The relays on Discovery and Voyager publish independently to Kafka. A fleet observer and an optional Telegram listener on the lead Mac read from Kafka."
-    caption: "Optional bot on the lead Mac"
+    body: "Voyager keeps reporting directly to Kafka. Run Kafka on a separate host or use Confluent Cloud. Give each Mac its own relay and add its name to the fleet observer's roster."
+    detail: "Discovery runs my only Telegram listener. While it sleeps, the bot stops answering `/fleet`. To catch missed check-ins, run the heartbeat guard on another machine that stays awake."
+    alt: "Discovery and Voyager each publish to Apache Kafka. The fleet observer and the optional Telegram listener on Discovery read from Kafka."
+    caption: "Optional bot on Discovery"
     link: "#screen-fleet"
     action: "See the fleet dashboard"
   - id: analytics
     name: Analytics
-    width: 357
-    height: 454
     title: "Did disk pressure ease overnight?"
     body: "Check how many Macs reported in Trends. If Defiant stops checking in, the lowest disk margin can rise even though nobody freed any space. Only fresh readings count."
-    detail: "One observer per Kafka topic prefix publishes three topics covering individual Macs, current fleet totals and historical totals. MCP gives agents read-only access to that history. I tested the [Lightning Tables](https://docs.confluent.io/cloud/current/topics/lightning-tables.html) SQL client locally and still need to verify it on Confluent Cloud."
-    alt: "One observer turns Kafka state into reports for Trends and read-only MCP tools. A dashed arrow marks the optional SQL preview."
-    caption: "SQL preview via Lightning Tables"
+    detail: "One observer per Kafka topic prefix publishes three topics for individual Macs, fleet totals and history. MCP gives agents read-only access. I tested the [Lightning Tables](https://docs.confluent.io/cloud/current/topics/lightning-tables.html) SQL client locally and still need to verify it on Confluent Cloud."
+    alt: "One observer reads the latest state in Kafka and publishes current and historical report topics for Trends, read-only MCP tools and the optional SQL preview."
+    caption: "Optional SQL preview"
     link: "#screen-trends"
     action: "See last night's readings"
 ---

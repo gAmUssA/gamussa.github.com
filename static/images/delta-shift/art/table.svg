@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 168">
+  <title>SQL tables</title>
+  <defs>
+    <linearGradient id="edge" x2="1" y2="1">
+      <stop stop-color="#fff1bc"/><stop offset=".6" stop-color="#d08243"/><stop offset="1" stop-color="#a95c29"/>
+    </linearGradient>
+    <linearGradient id="bolt" x2=".35" y2="1">
+      <stop stop-color="#ffee98"/><stop offset="1" stop-color="#ff9950"/>
+    </linearGradient>
+  </defs>
+  <rect x="35" y="33" width="156" height="103" rx="15" fill="#894529"/>
+  <rect x="35" y="26" width="156" height="103" rx="14" fill="#23354e" stroke="url(#edge)" stroke-width="4"/>
+  <path d="M37 53V40q0-12 12-12h128q12 0 12 12v13Z" fill="#e1a258"/>
+  <g stroke="#ecbc82" fill="none" stroke-width="3">
+    <path d="M85 52v76m54-76v76M36 78h153M36 103h153"/>
+  </g>
+  <path d="m197 49-55 62h33l-13 43 55-65h-34Z" fill="url(#bolt)" stroke="#ffde96" stroke-width="3" stroke-linejoin="round"/>
+</svg>

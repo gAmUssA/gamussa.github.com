@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 168">
+  <title>Local SQLite history</title>
+  <defs>
+    <linearGradient id="cylinder">
+      <stop stop-color="#145066"/><stop offset=".06" stop-color="#21a398"/>
+      <stop offset=".18" stop-color="#209692"/><stop offset=".55" stop-color="#145363"/>
+      <stop offset=".87" stop-color="#0c3049"/><stop offset="1" stop-color="#17606e"/>
+    </linearGradient>
+    <linearGradient id="top" x2=".2" y2="1">
+      <stop stop-color="#b8fff2"/><stop offset=".45" stop-color="#66f0db"/><stop offset="1" stop-color="#32b6b6"/>
+    </linearGradient>
+    <radialGradient id="pool">
+      <stop stop-color="#1aa2af" stop-opacity=".55"/><stop offset="1" stop-color="#0c3442" stop-opacity="0"/>
+    </radialGradient>
+    <g id="disk">
+      <path d="M56 39v23a64 23 0 0 0 128 0V39Z" fill="url(#cylinder)" stroke="#55bed0"/>
+      <path d="M62 68a60 20 0 0 0 115 0" fill="none" stroke="#43f5d8" stroke-width="2"/>
+      <ellipse cx="120" cy="39" rx="64" ry="23" fill="url(#top)" stroke="#befffc" stroke-width="1.5"/>
+      <circle cx="157" cy="68" r="2.6" fill="#aefff6"/><circle cx="166" cy="65" r="2" fill="#39ccc7"/>
+    </g>
+  </defs>
+  <ellipse cx="120" cy="136" rx="111" ry="32" fill="url(#pool)"/>
+  <use href="#disk" y="62"/><use href="#disk" y="31"/><use href="#disk"/>
+  <ellipse cx="120" cy="39" rx="48" ry="15" fill="none" stroke="#179d98"/>
+  <ellipse cx="120" cy="39" rx="18" ry="6" fill="#127481"/><ellipse cx="120" cy="40" rx="13" ry="4" fill="#57d7c7"/>
+</svg>
