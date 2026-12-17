@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 168">
+  <title>Delta Shift on a Mac mini</title>
+  <defs>
+    <linearGradient id="edge">
+      <stop stop-color="#9ab9cb"/><stop offset=".06" stop-color="#304b62"/>
+      <stop offset=".36" stop-color="#405a75"/><stop offset=".44" stop-color="#c7dfed"/>
+      <stop offset=".52" stop-color="#859cb4"/><stop offset=".9" stop-color="#afc2d7"/>
+      <stop offset="1" stop-color="#e9fbff"/>
+    </linearGradient>
+    <linearGradient id="lid" x1=".2" x2=".75" y2="1">
+      <stop stop-color="#92b5c8"/><stop offset=".53" stop-color="#c2d8e5"/><stop offset="1" stop-color="#f3ffff"/>
+    </linearGradient>
+    <radialGradient id="shade">
+      <stop stop-color="#327397"/><stop offset="1" stop-color="#11263b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="118" cy="124" rx="111" ry="43" fill="url(#shade)"/>
+  <ellipse cx="120" cy="114" rx="75" ry="29" fill="#060f1c" stroke="#527389" stroke-width="1.5"/>
+  <path fill="url(#edge)" stroke="#598ba8" d="M22 65v26q0 4 9 9l58 30q12 6 30 1l87-25q12-4 12-11V70Z"/>
+  <path fill="url(#lid)" stroke="#d7f6ff" stroke-width="1.6" d="m31 56 88-26q16-4 27 1l60 30q24 12 0 20l-87 25q-18 5-30-1L31 75q-18-11 0-19Z"/>
+  <g transform="matrix(.124 -.035 .103 .055 76 66)" fill="#283d57">
+    <path d="M200 0C191 0 184 5 179 14L4 323C-7 343 4 358 23 358L55 328L84 286L200 86L316 286L345 328L377 358C396 358 407 343 396 323L221 14C216 5 209 0 200 0Z"/>
+    <path d="M23 358C37 336 61 305 84 286C152 247.33 248 247.33 316 286C339 305 363 336 377 358C354 358 301 342 200 342C99 342 46 358 23 358Z"/>
+    <path d="M200 131C207 188 211 194 257 202C213 209 207 211 200 255C193 211 187 209 143 202C189 194 193 188 200 131Z"/>
+  </g>
+  <g transform="matrix(1 -.288 0 1 120 118)" fill="#0a1422" stroke="#f4ffff" stroke-width=".65">
+    <rect width="10" height="3.5" rx="1.7"/><rect x="15" width="10" height="3.5" rx="1.7"/>
+    <circle cx="72" cy="1" r="2.3" fill="#ddfff7" stroke="#46eed6" stroke-width="1.25"/>
+    <circle cx="84" cy="1" r="2.8"/>
+  </g>
+</svg>

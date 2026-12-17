@@ -7,7 +7,8 @@
 <header class="wrap mast">
   <a class="brand" href="{{ .RelPermalink }}" aria-label="Delta Shift home"><img src="{{ "images/delta-shift/wordmark.svg" | relURL }}" width="2042" height="340" alt="Delta Shift"></a>
   <nav aria-label="On this page">
-    <a href="#tour">App tour</a>
+    <a href="#tour"><span>App&nbsp;</span>tour</a>
+    <a href="#widgets">Widgets</a>
     <a href="#forecast">Forecast</a>
     <a href="#deployments">Deployments</a>
     <a href="#questions">FAQ</a>
@@ -57,6 +58,8 @@
     </div>
     {{- end }}
   </section>
+
+  {{ partial "delta-shift/widgets.html" . }}
 
   <section class="forecast" id="forecast" aria-labelledby="forecast-title">
     <div class="wrap">
@@ -111,10 +114,7 @@
         <p>{{ $.RenderString .detail }}</p>
         <a class="related" href="{{ .link }}">{{ .action }}</a>
       </div>
-      <figure>
-        <img src="{{ printf "images/delta-shift/deploy-%s.svg" .id | relURL }}" width="{{ .width }}" height="{{ .height }}" alt="{{ .alt }}">
-        <figcaption>{{ .caption }}</figcaption>
-      </figure>
+      {{ partial "delta-shift/deployment.html" . }}
     </div>
     {{- end }}
     <div class="scale">
@@ -174,9 +174,17 @@
   <div class="viewer-bar">
     <strong id="viewer-title" aria-live="polite"></strong>
     <div class="paging">
-      <button id="prev" type="button" aria-label="Previous screenshot">‹</button>
+      <button id="prev" type="button" aria-label="Previous screenshot">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 4-6 6 6 6"/>
+        </svg>
+      </button>
       <span id="counter"></span>
-      <button id="next" type="button" aria-label="Next screenshot">›</button>
+      <button id="next" type="button" aria-label="Next screenshot">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m8 4 6 6-6 6"/>
+        </svg>
+      </button>
     </div>
     <button type="button" id="zoom" aria-pressed="false">Zoom in</button>
     <button type="button" id="close" autofocus>Close</button>

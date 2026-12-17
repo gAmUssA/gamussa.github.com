@@ -8,6 +8,7 @@ function element<T extends Element = HTMLElement>(selector: string): T {
 }
 
 function setUpTabs(section: string) {
+  const root = element(section);
   const list = element(section + " .tabs");
   const tabs = [...list.querySelectorAll<HTMLButtonElement>("[role=tab]")];
   const panels = tabs.map(tab => element("#" + tab.getAttribute("aria-controls")));
@@ -24,7 +25,11 @@ function setUpTabs(section: string) {
     const index = panels.findIndex(panel => "#" + panel.id === location.hash);
     if (index < 0) return;
     select(index);
-    element(section).scrollIntoView();
+    const panel = panels[index];
+    // WebKit can scroll to the fragment again as fonts and images finish loading.
+    panel.style.scrollMarginTop = (panel.getBoundingClientRect().top - root.getBoundingClientRect().top) + "px";
+    if (document.activeElement === panel) tabs[index].focus({ preventScroll: true });
+    root.scrollIntoView();
   }
 
   tabs.forEach((tab, index) => {
@@ -117,33 +122,46 @@ function setUpViewer() {
   if (!dialog.showModal) return;
   const viewport = element(".viewport");
   const zoom = element<HTMLButtonElement>("#zoom");
+  const screens = [...document.querySelectorAll<HTMLAnchorElement>("a.expand[data-name]")];
+  let gallery = screens;
+  let current = 0;
+
   function setZoom(large: boolean) {
     viewport.classList.toggle("large", large);
     zoom.textContent = large ? "Fit screen" : "Zoom in";
     zoom.setAttribute("aria-pressed", String(large));
-    viewport.scrollTo(large ? Math.min(viewport.scrollWidth * .185, viewport.scrollWidth - viewport.clientWidth) : 0, 0);
+    viewport.scrollTo(large && gallery === screens ? Math.min(viewport.scrollWidth * .185, viewport.scrollWidth - viewport.clientWidth) : 0, 0);
     element("#pan-help").hidden = !large;
   }
-  const screens = [...document.querySelectorAll<HTMLAnchorElement>("a[data-name]")];
-  let current = 0;
+
   function show(index: number) {
-    current = (index + screens.length) % screens.length;
-    const link = screens[current];
-    const photo = link.closest("figure")!.querySelector("img")!.cloneNode() as HTMLImageElement;
+    current = (index + gallery.length) % gallery.length;
+    const link = gallery[current];
+    const source = link.querySelector("img") ?? link.closest("figure")!.querySelector("img")!;
+    const photo = source.cloneNode() as HTMLImageElement;
     photo.loading = "eager";
     viewport.replaceChildren(photo);
     element("#viewer-title").textContent = link.dataset.name + " · Demo";
-    element("#counter").textContent = (current + 1) + " / " + screens.length;
-    setZoom(matchMedia("(max-width: 36rem) and (orientation: portrait)").matches);
+    element("#counter").textContent = (current + 1) + " / " + gallery.length;
+    setZoom(gallery === screens && matchMedia("(max-width: 36rem) and (orientation: portrait)").matches);
   }
-  screens.forEach((link, index) => {
-    link.addEventListener("click", event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-      event.preventDefault();
-      dialog.showModal();
-      show(index);
+
+  function bind(links: HTMLAnchorElement[]) {
+    links.forEach((link, index) => {
+      link.addEventListener("click", event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        gallery = links;
+        dialog.classList.toggle("widget-viewer", gallery !== screens);
+        dialog.showModal();
+        show(index);
+      });
     });
-  });
+  }
+  bind(screens);
+  for (const desktop of document.querySelectorAll(".desktop")) {
+    bind([...desktop.querySelectorAll<HTMLAnchorElement>("a[data-name]")]);
+  }
   element("#prev").addEventListener("click", () => show(current - 1));
   element("#next").addEventListener("click", () => show(current + 1));
   dialog.addEventListener("keydown", event => {
@@ -192,6 +210,7 @@ function setUpShare() {
 }
 
 setUpTabs("#tour");
+setUpTabs("#widgets");
 setUpTabs("#deployments");
 setUpForecast();
 setUpEstimate();

@@ -1,0 +1,87 @@
+<figure class="flow">
+  <div class="route {{ .id }}" role="img" aria-label="{{ .alt }}">
+    <svg class="arrowheads" width="0" height="0" aria-hidden="true">
+      <defs>
+        {{- range $type := slice "main" "optional" }}
+        <marker id="{{ $.id }}-{{ $type }}" class="{{ $type }}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M0 0 10 5 0 10 2 5Z"/>
+        </marker>
+        {{- end }}
+      </defs>
+    </svg>
+    {{- if eq .id "analytics" }}
+    <svg class="wide" viewBox="0 0 720 400" aria-hidden="true">
+      <g marker-end="url(#analytics-main)">
+        <path d="M179 76H280"/><path d="M425 76H537"/>
+        <path d="M620 173V190Q620 204 606 204H116Q100 204 100 220V230"/>
+        <path d="M360 204V237"/>
+      </g>
+      <path class="optional" d="M620 189V236" marker-end="url(#analytics-optional)"/>
+    </svg>
+    <svg class="narrow" viewBox="0 0 360 420" aria-hidden="true">
+      <g marker-end="url(#analytics-main)">
+        <path d="M140 50H223"/><path d="M278 121Q278 180 233 180"/>
+        <path d="M180 249V265H74Q60 265 60 279V299"/><path d="M180 265V301"/>
+      </g>
+      <path class="optional" d="M180 265H286Q300 265 300 279V300" marker-end="url(#analytics-optional)"/>
+    </svg>
+    {{ template "station" (slice "stream" "left top" "Kafka state") }}
+    {{ template "station" (slice "observer" "center top" "Fleet observer") }}
+    {{ template "station" (slice "reports" "right top" "Report topics") }}
+    {{ template "station" (slice "display" "left bottom" "Trends") }}
+    {{ template "station" (slice "mcp" "center bottom" "Read-only MCP") }}
+    {{ template "station" (slice "table" "right bottom" "SQL preview") }}
+    {{- else }}
+    <svg class="wide" viewBox="0 0 720 400" aria-hidden="true">
+      <g marker-end="url(#{{ .id }}-main)">
+        {{- if eq .id "local" }}
+        <path d="M190 188H292"/>
+        {{- else }}
+        <path d="M187 76C240 76 230 174 281 174"/>
+        <path d="M187 300C240 300 230 202 281 202"/>
+        {{- end }}
+        <path d="M435 174C484 174 472 76 532 76"/>
+      </g>
+      <path class="optional" d="M435 202C484 202 472 300 548 300" marker-end="url(#{{ .id }}-optional)"/>
+    </svg>
+    <svg class="narrow" viewBox="0 0 360 420" aria-hidden="true">
+      <g marker-end="url(#{{ .id }}-main)">
+        {{- if eq .id "local" }}
+        <path d="M180 118V142"/>
+        {{- else }}
+        <path d="M141 50C172 50 153 109 169 135"/>
+        <path d="M219 50C188 50 207 109 191 135"/>
+        {{- end }}
+        <path d="M119 197C76 197 82 253 82 288"/>
+      </g>
+      <path class="optional" d="M241 197C284 197 278 253 278 288" marker-end="url(#{{ .id }}-optional)"/>
+    </svg>
+    {{- if eq .id "local" }}
+      {{ template "station" (slice "studio" "left middle" "Login watcher") }}
+      {{ template "station" (slice "history" "center middle" "SQLite history") }}
+      {{ template "station" (slice "display" "right top" "Mac app") }}
+    {{- else }}
+      {{ template "station" (slice "studio" "left top" "Discovery relay") }}
+      {{ template "station" (slice "mini" "left bottom" "Voyager relay") }}
+      {{ template "station" (slice "stream" "center middle" "Apache Kafka") }}
+      {{ template "station" (slice "observer" "right top" "Fleet observer") }}
+    {{- end }}
+    {{ template "station" (slice "phone" "right bottom" "Telegram") }}
+    {{- end }}
+  </div>
+  <figcaption>
+    <span>{{ .caption }}</span>
+    <a href="{{ printf "images/delta-shift/deploy-%s.svg" .id | relURL }}" aria-label="Technical diagram for {{ .name }} (SVG)">Technical diagram</a>
+  </figcaption>
+</figure>
+
+{{ define "station" }}
+{{- $icon := index . 0 -}}
+<div class="station {{ index . 1 }}">
+  <img src="{{ printf "images/delta-shift/art/%s.svg" $icon | relURL }}" alt="" width="240" height="168" loading="lazy">
+  {{- if eq $icon "stream" }}
+  <img class="kafka" src="{{ "images/delta-shift/art/kafka.png" | relURL }}" alt="" width="512" height="512" loading="lazy">
+  {{- end }}
+  <span>{{ index . 2 }}</span>
+</div>
+{{ end }}

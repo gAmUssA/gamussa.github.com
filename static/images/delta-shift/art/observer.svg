@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 168">
+  <title>Fleet observer</title>
+  <defs>
+    <linearGradient id="dome" x2=".72" y2="1">
+      <stop stop-color="#e9f7ff"/><stop offset=".55" stop-color="#718ca8"/><stop offset="1" stop-color="#315474"/>
+    </linearGradient>
+    <linearGradient id="dish" x2="1" y2=".8">
+      <stop stop-color="#92f5ef"/><stop offset=".45" stop-color="#cffef4"/><stop offset="1" stop-color="#66a6c4"/>
+    </linearGradient>
+    <linearGradient id="base">
+      <stop stop-color="#517591"/><stop offset=".25" stop-color="#b9d3e3"/><stop offset=".6" stop-color="#6489a3"/><stop offset="1" stop-color="#283f5f"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="120" cy="141" rx="76" ry="14" fill="#0a192b"/>
+  <path d="M60 131v9q60 22 120 0v-9Z" fill="#245e75" stroke="#4fd1d7" stroke-width="1.7"/>
+  <ellipse cx="120" cy="131" rx="60" ry="11" fill="#97b7ca"/>
+  <path d="M85 133q33 8 70 0l-16-37H97Z" fill="url(#base)" stroke="#7f9dbb"/>
+  <path d="M116 116a68 68 0 0 1-66-87l122 77q-22 13-56 10Z" fill="url(#dome)" stroke="#4d748c"/>
+  <path d="M79 67a68 68 0 0 0 31 48M58 55q2 23 23 49" fill="none" stroke="#496f90" stroke-width="2"/>
+  <ellipse cx="111" cy="67" rx="73" ry="22" transform="rotate(32 111 67)" fill="url(#dish)" stroke="#deffff" stroke-width="3"/>
+  <path d="m75 49 61-21-25 48m25-48 16 67" fill="none" stroke="#2e6589" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="137" cy="27" r="8" fill="#1b6e81" stroke="#8bfffb" stroke-width="3"/>
+  <path d="M154 17q9 6 10 17m4-26q14 9 15 26" fill="none" stroke="#65ead7" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="109" cy="126" r="3.5" fill="#a8fff2"/>
+</svg>

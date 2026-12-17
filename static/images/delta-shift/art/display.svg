@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 168">
+  <title>Delta Shift dashboard</title>
+  <defs>
+    <linearGradient id="stand" x2="0" y2="1">
+      <stop stop-color="#455c76"/><stop offset=".64" stop-color="#b8cada"/><stop offset="1" stop-color="#86a1b4"/>
+    </linearGradient>
+    <linearGradient id="frame" x2="1" y2=".9">
+      <stop stop-color="#f9fdff"/><stop offset=".27" stop-color="#b6d6df"/>
+      <stop offset=".9" stop-color="#4d6f85"/><stop offset="1" stop-color="#c3e5f5"/>
+    </linearGradient>
+    <linearGradient id="panel" x2="1" y2="1">
+      <stop stop-color="#1b3850"/><stop offset="1" stop-color="#0b1728"/>
+    </linearGradient>
+    <linearGradient id="area" x2="0" y2="1">
+      <stop stop-color="#2cebd5" stop-opacity=".65"/><stop offset="1" stop-color="#2799a5" stop-opacity=".12"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="118" cy="151" rx="84" ry="8" fill="#030d17"/>
+  <path fill="url(#stand)" stroke="#7893a9" d="M95 121h50l3 18 19 7q5 4-1 5H74q-6-1-1-5l19-7Z"/>
+  <path d="M73 148h94" stroke="#dbf3fa" stroke-width="2"/>
+  <rect x="12" y="8" width="216" height="120" rx="10" fill="#060c17" stroke="url(#frame)" stroke-width="3"/>
+  <rect x="19" y="15" width="202" height="106" rx="4" fill="url(#panel)"/>
+  <path fill="#0a192b" d="M19 19q0-4 4-4h32v106H23q-4 0-4-4Z"/>
+  <g transform="translate(24 24) scale(.063)" fill="#92ffff">
+    <path d="M200 0C191 0 184 5 179 14L4 323C-7 343 4 358 23 358L55 328L84 286L200 86L316 286L345 328L377 358C396 358 407 343 396 323L221 14C216 5 209 0 200 0Z"/>
+    <path d="M23 358C37 336 61 305 84 286C152 247.33 248 247.33 316 286C339 305 363 336 377 358C354 358 301 342 200 342C99 342 46 358 23 358Z"/>
+    <path d="M200 131C207 188 211 194 257 202C213 209 207 211 200 255C193 211 187 209 143 202C189 194 193 188 200 131Z"/>
+  </g>
+  <g stroke-linecap="round">
+    <path stroke="#267f88" stroke-width="6" d="M27 64h20"/>
+    <path stroke="#465e73" stroke-width="4" d="M29 80h16m-16 14h16"/>
+    <path stroke="#d0e6f2" stroke-width="5" d="M71 30h46"/>
+    <path stroke="#386178" stroke-width="1.4" d="M70 52h134M70 71h134M70 90h134"/>
+    <path fill="url(#area)" d="m70 53 25 11 26-6 34 13 23-2 25 12v9H70Z"/>
+    <path stroke="#6ff5dc" stroke-width="3.8" stroke-linejoin="round" fill="none" d="m70 53 25 11 26-6 34 13 23-2 25 12"/>
+    <circle cx="203" cy="81" r="4.2" fill="#a2fff2"/>
+    <path stroke="#8aabc4" stroke-width="4" d="M80 106h32m30 0h32"/>
+    <path stroke="#ffbb58" stroke-width="6" d="M70 106h.1M189 30h14"/>
+    <path stroke="#69e4db" stroke-width="6" d="M132 106h.1"/>
+  </g>
+</svg>

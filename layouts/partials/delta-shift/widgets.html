@@ -1,0 +1,32 @@
+<section class="wrap widgets" id="widgets" aria-labelledby="widget-title">
+  <div class="widget-copy">
+    <h2 id="widget-title">Desktop <em>widgets</em></h2>
+    <p class="lede">The small widget shows free space on this Mac, your reserve and the age of the reading. The medium one adds CPU, memory, jobs, Rex sessions and incidents.</p>
+    <p>macOS decides when to refresh each widget. Select either preview to enlarge it.</p>
+    <div class="tabs" role="tablist" aria-label="Widget examples" hidden>
+      {{- range .Params.widgets }}
+      <button type="button" id="tab-widget-{{ .id }}" role="tab" aria-controls="widget-{{ .id }}">{{ .name }}</button>
+      {{- end }}
+    </div>
+  </div>
+  <div class="widget-examples">
+    {{- range .Params.widgets }}
+    <div class="widget-example" id="widget-{{ .id }}">
+      <figure>
+        <div class="desktop">
+          {{- $small := printf "images/delta-shift/widgets/%s-small.webp" .id | relURL }}
+          {{- $medium := printf "images/delta-shift/widgets/%s-medium.webp" .id | relURL }}
+          <a href="{{ $small }}" data-name="Small · {{ .name }}" aria-label="Enlarge small widget, {{ .name }}">
+            <img width="510" height="510" loading="lazy" src="{{ $small }}" alt="Small widget. {{ .small }}">
+          </a>
+          <a href="{{ $medium }}" data-name="Medium · {{ .name }}" aria-label="Enlarge medium widget, {{ .name }}">
+            <img width="1092" height="510" loading="lazy" src="{{ $medium }}" alt="Medium widget. {{ .small }} {{ .medium }}">
+          </a>
+        </div>
+        <figcaption>{{ .caption }}</figcaption>
+      </figure>
+    </div>
+    {{- end }}
+  </div>
+  <p class="widget-note">Demo data · Widgets require the signed macOS preview.</p>
+</section>

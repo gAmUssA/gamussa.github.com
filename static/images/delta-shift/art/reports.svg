@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 168">
+  <title>Fleet report topics</title>
+  <defs>
+    <linearGradient id="face" x2=".7" y2="1">
+      <stop stop-color="#7bf3db"/><stop offset="1" stop-color="#29989e"/>
+    </linearGradient>
+    <linearGradient id="base">
+      <stop stop-color="#157880"/><stop offset=".35" stop-color="#2c94ab"/><stop offset="1" stop-color="#134960"/>
+    </linearGradient>
+    <g id="topic">
+      <path fill="url(#base)" d="M38 47v9q0 7 13 10l90 18q13 3 22-4l34-23q5-4 5-8v-9Z"/>
+      <path fill="url(#face)" stroke="#a7fff3" stroke-width="1.6" d="m45 40 35-22q8-5 21-2l88 17q22 4 8 15l-34 23q-10 7-23 4L51 57q-23-5-6-17Z"/>
+      <g transform="matrix(1 .2 -.98 .65 90 26)" fill="#116578">
+        <rect width="21" height="30" rx="4"/><rect x="28" width="21" height="30" rx="4"/>
+        <rect x="56" width="21" height="30" rx="4"/><rect x="84" width="12" height="30" rx="4" fill="#b5fff3"/>
+      </g>
+    </g>
+  </defs>
+  <use href="#topic" y="68"/><use href="#topic" y="34"/><use href="#topic"/>
+</svg>
