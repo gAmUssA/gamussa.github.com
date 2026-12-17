@@ -36,6 +36,7 @@ test("project cards and detail pages link to the same products and downloads", (
       "https://github.com/gAmUssA/calliope-md",
       "https://marketplace.visualstudio.com/items?itemName=vikgamov.calliope-md",
     ],
+    "vibekey-driver": ["https://github.com/gAmUssA/vibekey-driver/"],
     cueglass: ["https://gamov.io/cueglass/", "https://github.com/gAmUssA/CueGlass"],
     tempus: ["https://gamov.io/tempus/", "https://apps.apple.com/us/app/tempus-world-clock/id6757654219"],
     koima: ["https://gamov.io/koima/", "https://apps.apple.com/us/app/koima/id6790511430"],
