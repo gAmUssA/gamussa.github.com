@@ -121,6 +121,10 @@ footer, footer div, .viewer-bar { display: flex; align-items: center; }
 .brand { margin-right: auto; min-height: 44px; }
 .brand img { width: clamp(9.5rem, 14vw, 12.5rem); }
 nav { flex-wrap: wrap; gap: clamp(1.25rem, 2.6vw, 2.625rem); }
+nav a { min-width: 44px; justify-content: center; }
+nav a:first-child { justify-content: start; }
+nav a:last-child { justify-content: end; }
+nav .short { display: none; }
 nav a, .share button, .expand, footer > a, .viewer-bar button, #reset {
   color: var(--text);
   font-size: .925rem;
@@ -585,11 +589,13 @@ button:active { color: var(--amber); }
   .questions h2 em { display: inline; }
   .chart text { font-size: .7rem; }
 }
-@media (max-width: 49rem) {
+@media (max-width: 52rem) {
   .mast { display: grid; grid-template-columns: 1fr auto; gap: .4rem; padding-block: 1rem 0; }
   .brand img { width: clamp(8rem, 39vw, 10rem); }
   .share button { padding-inline: .7rem; min-width: 0; font-size: .9rem; }
   nav { grid-row: 2; grid-column: 1 / -1; justify-content: space-between; gap: .4rem; border-bottom: 1px solid var(--rule); }
+}
+@media (max-width: 49rem) {
   .scale { grid-template-columns: 1fr; gap: 1.8rem; }
   .estimate { max-width: 33rem; }
 }
@@ -621,10 +627,10 @@ button:active { color: var(--amber); }
 @media (max-width: 26rem) {
   nav a { font-size: .86rem; }
   nav span { display: none; }
+  nav .short { display: inline; }
   nav a:first-child { text-transform: capitalize; }
 }
 @media (max-width: 23rem) {
-  nav a { font-size: .8rem; }
   .tour .tabs { grid-template-columns: 1fr 1fr; }
   .viewer-bar strong { font-size: .77rem; }
 }
