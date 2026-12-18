@@ -1,5 +1,9 @@
 ---
-title: "Tempus"
+title: "Tempus World Clock and Meeting Finder"
+linkTitle: "Tempus"
+date: 2026-12-17
+projectType: "SoftwareApplication"
+operatingSystem: ["iOS", "iPadOS", "watchOS"]
 description: "Give each world clock a name and find a time to meet across time zones. Tempus runs on iPhone, iPad, and Apple Watch."
 externalURL: "https://gamov.io/tempus/"
 siteLabel: "See Tempus"

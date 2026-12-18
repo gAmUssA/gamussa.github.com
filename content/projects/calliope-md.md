@@ -1,5 +1,9 @@
 ---
-title: "Calliope"
+title: "Calliope Markdown Editor for VS Code"
+linkTitle: "Calliope"
+date: 2026-04-23
+lastmod: 2026-12-17
+projectType: "SoftwareApplication"
 description: "Write Markdown in VS Code and see the formatting as you type. Move the cursor to a heading or link to edit the markup."
 externalURL: "https://gamov.io/calliope/"
 siteLabel: "Try the editor"

@@ -1,5 +1,9 @@
 ---
-title: "AI-Assisted Engineering"
+title: "AI-Assisted Engineering Talks and Coding Demos"
+linkTitle: "AI-Assisted Engineering"
+date: 2026-04-23
+lastmod: 2026-12-17
+projectType: "WebSite"
 description: "Conference talks and coding demos about working with AI agents, including how to check the code they write."
 externalURL: "https://ai-assisted.engineering/"
 siteLabel: "Watch the talks"

@@ -1,5 +1,9 @@
 ---
-title: "cp-testcontainers"
+title: "cp-testcontainers for Confluent Platform Integration Tests"
+linkTitle: "cp-testcontainers"
+date: 2026-04-23
+lastmod: 2026-12-17
+projectType: "SoftwareSourceCode"
 description: "Start Kafka and Schema Registry from a JVM integration test. Add a Kafka Connect worker with the connectors your test needs."
 github: "https://github.com/testcontainers-all-things-kafka/cp-testcontainers"
 weight: 120

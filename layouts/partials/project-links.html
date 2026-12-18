@@ -1,16 +1,16 @@
 <div class="project-card__links">
   {{- with .Params.externalURL }}
   <a class="project-card__link project-card__link--primary" href="{{ . }}">
-    {{ $.Params.siteLabel | default (printf "Visit %s" $.Title) }}
+    {{ $.Params.siteLabel | default (printf "Visit %s" $.LinkTitle) }}
   </a>
   {{- end }}
   {{- with .Params.store }}
-  <a class="project-card__link" href="{{ .url }}" aria-label="{{ $.Title }} on the {{ .name }}">
+  <a class="project-card__link" href="{{ .url }}" aria-label="{{ $.LinkTitle }} on the {{ .name }}">
     {{ .name }}
   </a>
   {{- end }}
   {{- with .Params.github }}
-  <a class="project-card__link" href="{{ . }}" aria-label="{{ $.Title }} on GitHub">
+  <a class="project-card__link" href="{{ . }}" aria-label="{{ $.LinkTitle }} on GitHub">
     <span aria-hidden="true">{{ partial "svg.html" (dict "name" "github") }}</span>
     GitHub
   </a>

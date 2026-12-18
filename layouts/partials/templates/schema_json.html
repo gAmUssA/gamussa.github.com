@@ -60,7 +60,9 @@
   ]
 }
 </script>
-{{- if .IsPage }}
+{{- if and .IsPage (eq .Section "projects") }}
+  {{- partial "projects/schema.html" . }}
+{{- else if .IsPage }}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

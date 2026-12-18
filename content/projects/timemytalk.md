@@ -1,5 +1,9 @@
 ---
-title: "Time My Talk"
+title: "Time My Talk, an Agenda Timer for Presentations"
+linkTitle: "Time My Talk"
+date: 2026-04-23
+lastmod: 2026-12-17
+projectType: "WebApplication"
 description: "Paste an agenda and hit Go live. The timer keeps you honest about how much time you have left for the demo."
 externalURL: "https://timemytalk.app/"
 siteLabel: "Start a timer"

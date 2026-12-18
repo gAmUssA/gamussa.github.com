@@ -1,5 +1,9 @@
 ---
-title: "Delta Shift"
+title: "Monitor Mac Builds and Coding Agents with Delta Shift"
+linkTitle: "Delta Shift"
+date: 2026-12-17
+projectType: "SoftwareApplication"
+operatingSystem: "macOS"
 description: "Leave a build running overnight on your Mac. Delta Shift can ping you on Telegram if disk space runs low or a coding agent needs input."
 externalURL: "https://gamov.io/delta-shift/"
 siteLabel: "Tour Delta Shift"

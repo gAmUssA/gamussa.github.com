@@ -999,6 +999,10 @@ pre.rouge.highlight.collapsible.expanded {
   margin-bottom: 1.5rem;
 }
 
+.project-detail .post-title {
+  text-wrap: balance;
+}
+
 .project-detail .project-card__links {
   margin-top: 1rem;
 }

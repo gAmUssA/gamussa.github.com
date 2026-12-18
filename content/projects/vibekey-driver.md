@@ -1,5 +1,9 @@
 ---
-title: "VibeKey driver"
+title: "VibeKey Driver for macOS"
+linkTitle: "VibeKey Driver"
+date: 2026-12-17
+projectType: "SoftwareApplication"
+operatingSystem: "macOS"
 description: "Use the Ulanzi VibeKey with Claude Code and Codex on your Mac. Press the dial to jump to the agent that’s been waiting longest in Rex."
 github: "https://github.com/gAmUssA/vibekey-driver/"
 weight: 35

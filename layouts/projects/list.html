@@ -1,6 +1,6 @@
 {{- define "main" }}
 <header class="page-header projects-header">
-  <h1>{{ .Title }}</h1>
+  <h1>{{ .LinkTitle }}</h1>
   {{- with .Params.github }}
   <a class="projects-profile" href="{{ . }}">More on GitHub</a>
   {{- end }}
@@ -16,10 +16,10 @@
 <section class="projects-grid" aria-label="Projects">
   {{- range $index, $project := .RegularPages.ByWeight }}
   <article class="project-card">
-    <a class="project-card__heading" href="{{ .Params.externalURL | default .RelPermalink }}"
+    <a class="project-card__heading" href="{{ .RelPermalink }}"
        aria-labelledby="project-{{ $index }}">
       {{- partial "project-cover.html" (dict "project" $project "priority" (eq $index 0)) }}
-      <h2 class="project-card__title" id="project-{{ $index }}">{{ .Title }}</h2>
+      <h2 class="project-card__title" id="project-{{ $index }}">{{ .LinkTitle }}</h2>
     </a>
     <div class="project-card__body">
       <p class="project-card__desc">{{ .Description | default (.Summary | plainify) }}</p>

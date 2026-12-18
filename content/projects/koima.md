@@ -1,5 +1,9 @@
 ---
-title: "Koima"
+title: "Koima Nap Timer for Apple Watch"
+linkTitle: "Koima"
+date: 2026-12-17
+projectType: "SoftwareApplication"
+operatingSystem: "watchOS"
 description: "A nap timer for Apple Watch. Koima wakes you at the time you set, or a little earlier if you start to stir."
 externalURL: "https://gamov.io/koima/"
 siteLabel: "See Koima"

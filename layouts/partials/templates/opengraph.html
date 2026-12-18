@@ -16,7 +16,7 @@
   <meta property="og:locale" content="{{ replace . `-` `_` }}">
 {{- end }}
 
-{{- if .IsPage }}
+{{- if and .IsPage (ne .Section "projects") }}
   <meta property="og:type" content="article">
   {{- with .Section }}
     <meta property="article:section" content="{{ . }}">
