@@ -1,0 +1,30 @@
+{{- $project := dict
+  "@type" .Params.projectType
+  "name" .LinkTitle
+  "description" .Description
+  "url" (.Params.externalURL | default .Params.github)
+  "image" (.Params.cover.image | absURL)
+-}}
+{{- with .Params.operatingSystem }}
+  {{- $project = merge $project (dict "operatingSystem" .) }}
+{{- end }}
+{{- with .Params.store }}
+  {{- $project = merge $project (dict "installUrl" .url) }}
+{{- end }}
+{{- with .Params.github }}
+  {{- if eq $.Params.projectType "SoftwareSourceCode" }}
+    {{- $project = merge $project (dict "codeRepository" .) }}
+  {{- else if $.Params.externalURL }}
+    {{- $project = merge $project (dict "sameAs" .) }}
+  {{- end }}
+{{- end }}
+{{- $page := dict
+  "@context" "https://schema.org"
+  "@type" "WebPage"
+  "name" .Title
+  "url" .Permalink
+  "datePublished" (.PublishDate.Format "2006-01-02")
+  "dateModified" (.Lastmod.Format "2006-01-02")
+  "mainEntity" $project
+-}}
+<script type="application/ld+json">{{ $page | jsonify | safeJS }}</script>

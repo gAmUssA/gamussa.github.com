@@ -1,5 +1,8 @@
 ---
-title: "Iron Trainer"
+title: "Triathlon Training Plans with Iron Trainer"
+linkTitle: "Iron Trainer"
+date: 2026-12-17
+projectType: "WebApplication"
 description: "Plan your swim, bike, and run workouts for a triathlon. Connect Strava to build a plan around your training history."
 externalURL: "https://irontrainer.app/"
 siteLabel: "Open Iron Trainer"

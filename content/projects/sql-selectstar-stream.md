@@ -1,5 +1,9 @@
 ---
-title: "Flink SQL Playground"
+title: "Flink SQL Playground for Streaming and Batch Queries"
+linkTitle: "Flink SQL Playground"
+date: 2026-04-23
+lastmod: 2026-12-17
+projectType: "WebApplication"
 description: "Run a Flink SQL query in your browser. Switch between batch and streaming to see how the same query updates its results."
 externalURL: "https://sql.selectstar.stream/"
 siteLabel: "Open the playground"

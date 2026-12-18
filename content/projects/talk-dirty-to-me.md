@@ -1,5 +1,9 @@
 ---
-title: "Talk Dirty to Me"
+title: "Talk Dirty to Me for English and Russian Dictation"
+linkTitle: "Talk Dirty to Me"
+date: 2026-12-17
+projectType: "SoftwareApplication"
+operatingSystem: "macOS"
 description: "Dictate in English and Russian, even in the same sentence. Your Mac transcribes the audio locally and puts the text at your cursor."
 externalURL: "https://gamov.io/talk-dirty-to-me/"
 siteLabel: "Get the Mac app"

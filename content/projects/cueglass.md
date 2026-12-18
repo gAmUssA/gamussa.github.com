@@ -1,5 +1,9 @@
 ---
-title: "CueGlass"
+title: "CueGlass Teleprompter for Mac"
+linkTitle: "CueGlass"
+date: 2026-12-17
+projectType: "SoftwareApplication"
+operatingSystem: "macOS"
 description: "A Mac teleprompter for talks and recordings. Set your pace in lines per minute and keep the script just below the camera."
 externalURL: "https://gamov.io/cueglass/"
 siteLabel: "See CueGlass"

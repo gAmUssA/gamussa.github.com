@@ -1,5 +1,9 @@
 ---
-title: "Select Star"
+title: "Select Star Tutorial on Flink Streams and Tables"
+linkTitle: "Select Star"
+date: 2026-04-23
+lastmod: 2026-12-17
+projectType: "LearningResource"
 description: "Watch Kafka messages turn into rows in a Flink table, then see how changes to that table become a stream."
 externalURL: "https://selectstar.stream/"
 siteLabel: "Start the tutorial"
