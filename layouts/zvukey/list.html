@@ -1,0 +1,102 @@
+{{ define "main" }}
+{{- $ru := eq .Params.locale "ru-RU" }}
+{{- $voice := .Params.voice }}
+{{- $setup := .Params.setup }}
+<a class="skip" href="#keyboard">{{ .Params.skip }}</a>
+<header class="wrap">
+  <a href="{{ .RelPermalink }}" class="brand">
+    <img src="/images/zvukey/icon.png" alt="" width="42" height="42" fetchpriority="high"> ZvuKey
+  </a>
+  <nav aria-label="{{ .Params.nav.label }}">
+    <a href="#keyboard">{{ .Params.nav.keyboard }}</a>
+    <a href="#dictation">{{ .Params.nav.voice }}</a>
+    <a href="#setup">{{ .Params.nav.setup }}</a>
+  </nav>
+  <div class="prefs">
+    {{ if $ru }}<a lang="en" hreflang="en" href="/zvukey/">English</a>
+    {{ else }}<a lang="ru" hreflang="ru" href="/zvukey/ru/">Русский</a>{{ end }}
+    <button type="button" id="theme" hidden aria-label="{{ .Params.nav.dark }}" title="{{ .Params.nav.dark }}">
+      <svg aria-hidden="true" class="moon" viewBox="0 0 24 24"><path d="M20.8 14A9.2 9.2 0 1 1 10 3.2 7.6 7.6 0 0 0 20.8 14Z"/></svg>
+      <svg aria-hidden="true" class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+  <section class="wrap hero" aria-labelledby="title">
+    <div class="intro">
+      <h1 id="title">
+        {{- if $ru }}<em>Привет</em><br>с QWERTY.
+        {{- else }}Type privet,<br>get <em lang="ru">привет.</em>
+        {{- end }}
+      </h1>
+      <p class="lead">{{ .Params.intro }}</p>
+      <div class="signup">
+        {{ partial "zvukey/invite.html" . }}
+        <small>{{ .Params.requires }}</small>
+      </div>
+    </div>
+    {{ partial "zvukey/demo.html" . }}
+  </section>
+  <section class="voice" id="dictation" aria-labelledby="voice-heading">
+    <div class="wrap recording">
+      <div class="explain">
+        <h2 id="voice-heading">{{ $voice.title }}</h2>
+        <p class="lead">{{ $voice.intro }}</p>
+        <p>{{ $voice.action }}</p>
+      </div>
+      <figure>
+        <div class="phone">
+          <video muted playsinline preload="none" width="1920" height="884" controls aria-label="{{ $voice.demo }}"
+                 poster="/images/zvukey/dictation.png" src="/zvukey/dictation.mp4"></video>
+        </div>
+        <figcaption>
+          <button hidden id="watch" type="button" data-play="{{ $voice.play }}" data-pause="{{ $voice.pause }}">
+            <svg class="start" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></svg>
+            <svg class="pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
+            <span>{{ $voice.play }}</span>
+          </button>
+          <a class="video-download" href="/zvukey/dictation.mp4" download>{{ $voice.unsupported }}</a>
+          <span class="duration" aria-hidden="true">0:06</span>
+        </figcaption>
+        <p>{{ $voice.landscape | markdownify }}</p>
+      </figure>
+      <div class="models">
+        <h3>{{ $voice.modeltitle }}</h3>
+        <dl>
+          <dt>GigaAM Multilingual v2</dt><dd>828 {{ if $ru }}МБ{{ else }}MB{{ end }}</dd>
+          <dd>{{ $voice.mixed }}</dd>
+          <dt>GigaAM Dev</dt><dd>255 {{ if $ru }}МБ{{ else }}MB{{ end }}</dd>
+          <dd>{{ $voice.dev }}</dd>
+        </dl>
+        <p>{{ $voice.choose | markdownify }}</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap setup" id="setup" aria-labelledby="setup-heading">
+    <div>
+      <h2 id="setup-heading">{{ $setup.title }}</h2>
+      {{ partial "zvukey/invite.html" . }}
+      {{ if hugo.Data.zvukey.open }}
+      <figure class="scan">
+        <img src="/images/zvukey/testflight.png" alt="{{ $setup.qrcode }}" loading="lazy" width="144" height="144">
+        <figcaption>{{ $setup.scan }}</figcaption>
+      </figure>
+      {{ end }}
+    </div>
+    <ol>
+      {{ range $setup.steps }}
+      <li>
+        <h3>{{ .heading }}</h3>
+        <p>{{ .text | markdownify }}</p>
+      </li>
+      {{ end }}
+    </ol>
+  </section>
+</main>
+<footer class="wrap">
+  <a href="/">Viktor Gamov</a>
+  <a href="/projects/">{{ .Params.projects }}</a>
+  <a href="https://github.com/gAmUssA/ZvuKey">GitHub</a>
+  <a href="mailto:support@gamov.io">{{ .Params.support }}</a>
+</footer>
+{{ end }}

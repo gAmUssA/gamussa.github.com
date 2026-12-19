@@ -29,6 +29,7 @@ test("project cards and detail pages link to the same products and downloads", (
   assert.ok(list.includes('href="https://github.com/gAmUssA"'), "Missing GitHub profile");
 
   const destinations = {
+    zvukey: ["https://gamov.io/zvukey/", "https://github.com/gAmUssA/ZvuKey"],
     "talk-dirty-to-me": [
       "https://gamov.io/talk-dirty-to-me/",
       "https://github.com/gAmUssA/talk-dirty-to-me",
@@ -89,6 +90,7 @@ test("the Projects feed has real publication dates and the sitemap has modificat
 
 test("project pages describe apps, code and learning resources separately from blog posts", () => {
   for (const [slug, type] of Object.entries({
+    zvukey: "SoftwareApplication",
     "talk-dirty-to-me": "SoftwareApplication",
     "delta-shift": "SoftwareApplication",
     "calliope-md": "SoftwareApplication",

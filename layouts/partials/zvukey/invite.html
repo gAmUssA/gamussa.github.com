@@ -1,0 +1,5 @@
+<a class="invite" href="{{ hugo.Data.zvukey.invitation }}">
+  {{ if hugo.Data.zvukey.open }}{{ .Params.join }}{{ else }}{{ .Params.pending }}{{ end }}
+  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a>
+{{ if not hugo.Data.zvukey.open }}<p class="review">{{ .Params.review }}</p>{{ end }}
