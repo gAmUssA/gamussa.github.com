@@ -1,6 +1,7 @@
 {{ define "main" }}
 {{- $ru := eq .Params.locale "ru-RU" }}
 {{- $voice := .Params.voice }}
+{{- $swipe := .Params.swipe }}
 {{- $setup := .Params.setup }}
 <a class="skip" href="#keyboard">{{ .Params.skip }}</a>
 <header class="wrap">
@@ -9,6 +10,7 @@
   </a>
   <nav aria-label="{{ .Params.nav.label }}">
     <a href="#keyboard">{{ .Params.nav.keyboard }}</a>
+    <a href="#swipe">{{ .Params.nav.swipe }}</a>
     <a href="#dictation">{{ .Params.nav.voice }}</a>
     <a href="#setup">{{ .Params.nav.setup }}</a>
   </nav>
@@ -37,12 +39,39 @@
     </div>
     {{ partial "zvukey/demo.html" . }}
   </section>
+  <section class="wrap swipe" id="swipe" aria-labelledby="swipe-heading">
+    <div class="explain">
+      <p class="release">{{ $swipe.release }}</p>
+      <h2 id="swipe-heading">{{ $swipe.title }}</h2>
+      <p class="spelling"><span lang="en">shkola</span> <span aria-hidden="true">→</span> <em lang="ru">школа</em></p>
+      <p>{{ $swipe.intro | markdownify }}</p>
+      <p>{{ $swipe.detail }}</p>
+    </div>
+    <figure>
+      <div class="swipe-board">
+        <img src="/images/zvukey/shkola-v3.png" alt="{{ $swipe.image }}" width="1179" height="786" draggable="false" fetchpriority="low" decoding="sync">
+        <svg aria-hidden="true" viewBox="0 0 1179 786" hidden>
+          <polyline points="184,378 648,378 878,378 994,220 994,378 68,378"/>
+          <circle cx="184" cy="378" r="42"/>
+          <circle class="origin" cx="184" cy="378" r="42"/>
+          <circle class="grip" cx="184" cy="378" r="92"/>
+        </svg>
+      </div>
+      <figcaption hidden>
+        <button type="button" id="show-swipe">
+          <svg aria-hidden="true" class="start" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></svg>
+          {{ $swipe.play }}
+        </button>
+        <span role="status" data-success="{{ $swipe.success }}" data-retry="{{ $swipe.retry }}" data-finish="{{ $swipe.finish }}">{{ $swipe.start }}</span>
+      </figcaption>
+    </figure>
+  </section>
   <section class="voice" id="dictation" aria-labelledby="voice-heading">
     <div class="wrap recording">
       <div class="explain">
         <h2 id="voice-heading">{{ $voice.title }}</h2>
         <p class="lead">{{ $voice.intro }}</p>
-        <p>{{ $voice.action }}</p>
+        <p>{{ $voice.action | markdownify }}</p>
         <p>{{ $voice.warm | markdownify }}</p>
       </div>
       <figure>
@@ -84,14 +113,17 @@
       </figure>
       {{ end }}
     </div>
-    <ol>
-      {{ range $setup.steps }}
-      <li>
-        <h3>{{ .heading }}</h3>
-        <p>{{ .text | markdownify }}</p>
-      </li>
-      {{ end }}
-    </ol>
+    <div>
+      <ol>
+        {{ range $setup.steps }}
+        <li>
+          <h3>{{ .heading }}</h3>
+          <p>{{ .text | markdownify }}</p>
+        </li>
+        {{ end }}
+      </ol>
+      <p class="feedback">{{ $setup.feedback | markdownify }}</p>
+    </div>
   </section>
 </main>
 <footer class="wrap">

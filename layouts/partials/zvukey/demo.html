@@ -5,8 +5,8 @@
   <div id="demo" hidden>
     <fieldset>
       <legend class="sr">{{ $demo.layout }}</legend>
-      {{- range slice "yasherty" "yaverty" "russian" "english" }}
-      {{- $label := index (dict "yasherty" "ЯШЕРТЫ" "yaverty" "ЯВЕРТЫ" "russian" "ЙЦУКЕН" "english" "QWERTY") . }}
+      {{- range slice "yasherty" "yaverty" "translit" "russian" "english" }}
+      {{- $label := index (dict "yasherty" "ЯШЕРТЫ" "yaverty" "ЯВЕРТЫ" "translit" "Транслит" "russian" "ЙЦУКЕН" "english" "QWERTY") . }}
       <label>
         <input type="radio" class="sr" name="layout" value="{{ . }}" data-tip="{{ index $demo.tips . }}" {{ if eq . "yasherty" }}checked{{ end }}>
         <span lang="{{ if eq . "english" }}en{{ else }}ru{{ end }}">{{ $label }}</span>
@@ -28,11 +28,13 @@
       <span id="announcement" class="sr" role="status"></span>
     </div>
     <div class="actions">
-      <button type="button" id="example" data-start="{{ $demo.type }}" data-stop="{{ $demo.stop }}">
-        <svg aria-hidden="true" class="start" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></svg>
-        <svg aria-hidden="true" class="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
-        <span>{{ $demo.type }}</span> <bdi></bdi>
-      </button>
+      {{ range slice "example" "phrase-example" }}
+        <button type="button" id="{{ . }}" class="sample" data-start="{{ $demo.type }}" data-stop="{{ $demo.stop }}" {{ if eq . "phrase-example" }}hidden{{ end }}>
+          <svg aria-hidden="true" class="start" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></svg>
+          <svg aria-hidden="true" class="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+          <span>{{ $demo.type }}</span> <bdi lang="en"></bdi>
+        </button>
+      {{ end }}
       <button type="button" id="split" aria-pressed="false">
         <svg aria-hidden="true" viewBox="0 0 30 24"><rect x="1" y="5" width="11" height="14" rx="2"/><rect x="18" y="5" width="11" height="14" rx="2"/>
           <path d="M4.5 9h.2m3.6 0h.2m-4 3h.2m3.6 0h.2m-4 3h4m13-6h.2m3.6 0h.2m-4 3h.2m3.6 0h.2m-4 3h4"/></svg>
