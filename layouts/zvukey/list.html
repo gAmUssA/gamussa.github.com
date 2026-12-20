@@ -79,7 +79,7 @@
       {{ partial "zvukey/invite.html" . }}
       {{ if hugo.Data.zvukey.open }}
       <figure class="scan">
-        <img src="/images/zvukey/testflight.png" alt="{{ $setup.qrcode }}" width="144" height="144">
+        <img src="/images/zvukey/testflight.png" alt="{{ $setup.qrcode }}" decoding="sync" width="144" height="144">
         <figcaption>{{ $setup.scan }}</figcaption>
       </figure>
       {{ end }}
