@@ -2,6 +2,7 @@
 {{- $ru := eq .Params.locale "ru-RU" }}
 {{- $voice := .Params.voice }}
 {{- $swipe := .Params.swipe }}
+{{- $placement := .Params.placement }}
 {{- $setup := .Params.setup }}
 <a class="skip" href="#keyboard">{{ .Params.skip }}</a>
 <header class="wrap">
@@ -27,9 +28,7 @@
   <section class="wrap hero" aria-labelledby="title">
     <div class="intro">
       <h1 id="title">
-        {{- if $ru }}<em>Привет</em><br>с QWERTY.
-        {{- else }}Type privet,<br>get <em lang="ru">привет.</em>
-        {{- end }}
+        <em lang="ru">Привет,</em><br><span lang="en">QWERTY.</span>
       </h1>
       <p class="lead">{{ .Params.intro }}</p>
       <div class="signup">
@@ -39,9 +38,21 @@
     </div>
     {{ partial "zvukey/demo.html" . }}
   </section>
+  <section class="wrap placement" id="placement" aria-labelledby="placement-heading">
+    <div class="explain">
+      <p class="release">{{ $placement.release }}</p>
+      <h2 id="placement-heading">{{ $placement.title }}</h2>
+      <p class="lead">{{ $placement.intro | markdownify }}</p>
+      <p>{{ $placement.detail | markdownify }}</p>
+      <p><a href="#dictation">{{ $placement.voice }} <span aria-hidden="true">↓</span></a></p>
+    </div>
+    <figure>
+      <img src="/images/zvukey/placement-left-v4.png" alt="{{ $placement.image }}" width="1206" height="2622" loading="lazy" decoding="async">
+      <figcaption>{{ $placement.caption }}</figcaption>
+    </figure>
+  </section>
   <section class="wrap swipe" id="swipe" aria-labelledby="swipe-heading">
     <div class="explain">
-      <p class="release">{{ $swipe.release }}</p>
       <h2 id="swipe-heading">{{ $swipe.title }}</h2>
       <p class="spelling"><span lang="en">shkola</span> <span aria-hidden="true">→</span> <em lang="ru">школа</em></p>
       <p>{{ $swipe.intro | markdownify }}</p>
@@ -72,6 +83,7 @@
         <h2 id="voice-heading">{{ $voice.title }}</h2>
         <p class="lead">{{ $voice.intro }}</p>
         <p>{{ $voice.action | markdownify }}</p>
+        <p>{{ $voice.experiment | markdownify }}</p>
         <p>{{ $voice.warm | markdownify }}</p>
       </div>
       <figure>

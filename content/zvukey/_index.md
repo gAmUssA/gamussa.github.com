@@ -1,6 +1,6 @@
 ---
 title: "ZvuKey | English and Russian keyboard for iPhone"
-description: "Type privet for привет or shchuka for щука. Try Russian transliteration, swipe typing and offline dictation in English and Russian on iPhone."
+description: "Try two Cyrillic phonetic layouts, Latin-key transliteration and Russian swipe typing. Move the waveform to either side and try offline GigaAM Dev dictation on iPhone."
 date: 2026-12-19
 lastmod: 2026-12-20
 type: zvukey
@@ -8,8 +8,8 @@ locale: en-US
 url: /zvukey/
 outputs: [HTML]
 cover:
-  image: /images/og/zvukey-privet-v2.png
-  alt: "ZvuKey for iPhone. The QWERTY keys P R I V E T spell привет on the ЯШЕРТЫ layout."
+  image: /images/og/zvukey-phonetic-v4.png
+  alt: "ZvuKey for iPhone. The first six Cyrillic keys on the phonetic layout spell ЯШЕРТЫ."
 skip: Skip to the keyboard
 nav:
   label: On this page
@@ -18,7 +18,7 @@ nav:
   voice: Dictation
   setup: Setup
   dark: Dark mode
-intro: "An English and Russian keyboard for iPhone. Type sh for ш in Транслит, swipe whole Russian words or dictate offline."
+intro: "An English and Russian keyboard for iPhone. Tap Cyrillic letters on ЯШЕРТЫ or ЯВЕРТЫ. For Latin keys that turn sh into ш, choose Транслит."
 join: Join on TestFlight
 pending: Check TestFlight status
 review: "Apple is reviewing the public beta."
@@ -36,20 +36,27 @@ demo:
   space: Space
   split: Split keyboard
   compact: The two halves stack on narrow screens.
-  keys: Use the arrow keys to move between keys. Press Enter to type. On phonetic and standard Russian layouts, press Shift and Enter on the keys for е or ь to get ё or ъ.
+  keys: Use the arrow keys to move between keys. Press Enter to type. Press Shift and Enter for an English corner symbol or to type ё or ъ from е or ь.
   instructions: "Tap a key or type in the field. Your text stays in this tab."
   type: "Type"
   stop: "Stop"
-  offline: "Enable JavaScript to try the keyboard here. For привет, type privet on ЯШЕРТЫ or priwet on ЯВЕРТЫ. On Транслит, shchuka gives you щука."
+  offline: "Enable JavaScript to try the keyboard here. Both phonetic layouts show Cyrillic letters. On Транслит, type shchuka for щука."
   tips:
-    yasherty: "The small Cyrillic letters show what you’ll type. For в, use V on ЯШЕРТЫ or W on ЯВЕРТЫ."
-    yaverty: "Here W gives you в. Type priwet for привет. Hold the keys marked е or ь for ё or ъ."
+    yasherty: "Find в on the bottom row. In this demo, a physical QWERTY keyboard also works. Type privet for привет."
+    yaverty: "Here в moves to the top row. On a physical QWERTY keyboard, try priwet for привет."
     translit: "Try transliteration with sh for ш, zh for ж or ya for я. Watch the hint on H change after S. Delete undoes one tap at a time."
-    russian: "On the standard Russian layout, ghbdtn spells привет."
-    english: "Swipe the space bar to switch layouts."
+    russian: "Hold е or ь for ё or ъ. On a physical QWERTY keyboard, ghbdtn spells привет."
+    english: "Hold a letter for its corner symbol. Swipe the space bar to switch layouts."
+placement:
+  release: "What’s new in TestFlight build 4"
+  title: "Move the waveform to the left"
+  intro: "In **Keyboard**, choose **Full** and scroll to **Placement**. Set the dictation key, corner hints and best word suggestion independently."
+  detail: "Prefer the waveform on the right? Leave it there and move just the hints. You’ll see numbers and symbols on English keys and changing Cyrillic letters on Транслит."
+  image: "ZvuKey’s English keyboard with the waveform, the suggested correction “the” and each key’s corner hint on the left."
+  caption: "Here the first suggestion corrects “teh” to “the”. The red waveform means the mic session is active."
+  voice: "Try GigaAM Dev in the keyboard"
 swipe:
   title: "Swipe in Russian"
-  release: "TestFlight build 3"
   intro: "On **Транслит**, slide from S through H, K, O and L to A. Lift your finger to write **школа**."
   detail: "This demo covers one word. On iPhone, you can swipe offline on ЙЦУКЕН, Транслит and both phonetic layouts."
   image: "ZvuKey’s Транслит keyboard with the path through S, H, K, O, L and A for школа."
@@ -60,9 +67,10 @@ swipe:
   finish: "shkola spells школа."
 voice:
   title: "Dictate in both languages"
-  intro: "Dictation is optional. With GigaAM Multilingual v2 you can switch languages mid-sentence, even in airplane mode."
-  action: "For keyboard dictation, enable **Allow Full Access** for ZvuKey and give the app microphone access. Tap the waveform key. If prompted, open ZvuKey and return to your message. Speak, then tap ✓ to insert the text or × to cancel."
-  warm: "To dictate several replies without reopening ZvuKey, choose **Dictation → Keep mic warm → 15m**. The orange dot stays on while the microphone is active."
+  intro: "After you download a GigaAM model, you can switch between Russian and English mid-sentence, even in airplane mode."
+  action: "Give ZvuKey microphone access and turn on **Allow Full Access** for the keyboard. Tap the waveform, speak and tap ✓ to insert the text or × to cancel."
+  experiment: "On iOS 26 or later, select Dev and turn on **GigaAM Dev in keyboard (experimental)**. With enough memory, you can dictate without leaving your message. The keyboard copy uses up to 255 MB more space."
+  warm: "Multilingual runs in the app. If either model prompts you, open ZvuKey and return to your message. **Keep mic warm** lets you dictate several replies in place. The orange dot stays on during that session."
   demo: "Split keyboard and dictation meter in the iPhone simulator. The dots grow as the input gets louder, then settle during a pause."
   play: Play silent demo
   pause: Pause demo

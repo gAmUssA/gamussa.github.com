@@ -1,14 +1,25 @@
 export const layouts = {
-  yasherty: { rows: ["яшертыуиопэ", "асдфгчйклжщ", "зхцвбнмью"], example: "privet", label: "Фонетика" },
-  yaverty: { rows: ["явертыуиопш", "асдфгхйклчщ", "зьцжбнмэю"], example: "priwet", label: "Фонетика" },
+  yasherty: { rows: ["яшертыуиопэ", "асдфгчйклжщ", "зхцвбнмью"], example: "привет", label: "Фонетика" },
+  yaverty: { rows: ["явертыуиопш", "асдфгхйклчщ", "зьцжбнмэю"], example: "привет", label: "Фонетика" },
   translit: { rows: ["qwertyuiop", "asdfghjkl'", "zxcvbnm"], example: "shchuka", label: "Транслит" },
-  russian: { rows: ["йцукенгшщзх", "фывапролджэ", "ячсмитьбю"], example: "ghbdtn", label: "Русский" },
+  russian: { rows: ["йцукенгшщзх", "фывапролджэ", "ячсмитьбю"], example: "привет", label: "Русский" },
   english: { rows: ["qwertyuiop", "asdfghjkl", "zxcvbnm"], example: "hello", label: "English" },
 } as const;
 
 export type Layout = keyof typeof layouts;
 export const positions = ["qwertyuiop[", "asdfghjkl;'", "zxcvbnm,."];
 export const hold: Record<string, string> = { е: "ё", ь: "ъ" };
+
+// The iPhone shows Cyrillic key faces on all three direct Russian layouts.
+// Physical QWERTY positions are only for the browser's keydown handler.
+const englishHints = ["1234567890", "@#$%&-():", "\"',.!?/"];
+export function keyLegend(layout: Layout, row: number, column: number) {
+  const face = layouts[layout].rows[row][column];
+  const lang = layout === "english" || layout === "translit" ? "en" : "ru";
+  const alternate = layout === "english" ? englishHints[row][column] : hold[face];
+  const hint = layout === "translit" ? transliterate(face)?.text : layout === "english" ? alternate : undefined;
+  return { face, lang, alternate, hint };
+}
 
 // Only the current combination can change. Keep its intermediate forms for Backspace.
 export type Composition = { keys: string; text: string; previous?: Composition };

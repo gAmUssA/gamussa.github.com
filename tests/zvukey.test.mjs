@@ -4,7 +4,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { hold, layouts, mapKey, positions, transliterate } from "../assets/js/zvukey-layouts.ts";
+import { hold, keyLegend, layouts, mapKey, positions, transliterate } from "../assets/js/zvukey-layouts.ts";
 import { startTrace } from "../assets/js/zvukey-swipe.ts";
 
 function type(layout, text) {
@@ -27,6 +27,22 @@ test("phonetic typing preserves case and uses different positions for В", () =>
   assert.equal(type("russian", "QWERTY Ghbdtn!"), "ЙЦУКЕН Привет!");
   assert.equal(type("english", "QWERTY Hello, world."), "QWERTY Hello, world.");
   assert.equal(mapKey("yasherty", "Backspace"), "Backspace");
+});
+
+test("only Транслит pairs Latin faces with Cyrillic hints", () => {
+  for (const layout of ["yasherty", "yaverty", "russian"]) {
+    for (const [row, letters] of layouts[layout].rows.entries()) {
+      for (const [column, face] of [...letters].entries()) {
+        assert.deepEqual(keyLegend(layout, row, column), { face, lang: "ru", hint: undefined, alternate: hold[face] });
+        assert.match(face, /^[а-я]$/u);
+      }
+    }
+  }
+  assert.equal(keyLegend("yasherty", 2, 3).face, "в");
+  assert.equal(keyLegend("yaverty", 0, 1).face, "в");
+  assert.deepEqual(keyLegend("translit", 1, 5), { face: "h", lang: "en", hint: "х", alternate: undefined });
+  assert.equal(keyLegend("english", 0, 0).alternate, "1");
+  assert.equal(keyLegend("english", 2, 6).hint, "/");
 });
 
 function translit(text) {
@@ -110,6 +126,14 @@ test("the two ZvuKey pages have localised metadata, controls and a shared invita
       const software = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
       assert.equal(software["@type"], "SoftwareApplication");
       assert.equal(software.url, "https://gamov.io/" + path);
+      assert.equal(image, "/images/og/zvukey-phonetic-v4.png");
+      assert.ok(html.includes('id="placement"'));
+      assert.ok(html.includes(language === "en" ? "TestFlight build 4" : "сборке 4 в TestFlight"));
+      assert.ok(html.includes(language === "en" ? "GigaAM Dev in keyboard (experimental)" : "GigaAM Dev в клавиатуре (эксперимент)"));
+      assert.ok(html.includes("iOS 26"));
+      assert.doesNotMatch(html, /TestFlight build 3|Сборка 3 в TestFlight|small Cyrillic letters|В углу клавиши видна/);
+      const placement = readFileSync("static/images/zvukey/placement-left-v4.png");
+      assert.deepEqual([placement.readUInt32BE(16), placement.readUInt32BE(20)], [1206, 2622]);
       const invitations = [...html.matchAll(/href="(https:\/\/testflight.apple.com\/join\/\w+)"/g)];
       assert.equal(invitations.length, 2);
       assert.equal(invitations[0][1], invitations[1][1]);

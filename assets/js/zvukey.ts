@@ -1,4 +1,4 @@
-import { layouts, positions, hold, mapKey, transliterate, type Composition, type Layout } from "./zvukey-layouts";
+import { layouts, keyLegend, mapKey, transliterate, type Composition, type Layout } from "./zvukey-layouts";
 import { swipeLesson } from "./zvukey-swipe";
 
 function keyboard() {
@@ -115,7 +115,7 @@ function keyboard() {
     }
   }
 
-  function keycap(key: string, position?: string) {
+  function keycap(key: string, legend?: ReturnType<typeof keyLegend>) {
     const cap = document.createElement("button");
     cap.type = "button";
     cap.tabIndex = -1;
@@ -127,22 +127,23 @@ function keyboard() {
     } else if (key === "space") {
       cap.textContent = layouts[layout].label;
       cap.setAttribute("aria-label", cap.textContent + ", " + board.dataset.space);
-    } else {
-      const phonetic = layout === "yasherty" || layout === "yaverty";
-      const face = phonetic && position ? position : key;
-      cap.textContent = face;
-      if (position) cap.dataset.face = face;
-      cap.lang = layout === "russian" ? "ru" : "en";
-      if (hold[key]) {
+    } else if (legend) {
+      cap.textContent = legend.face;
+      cap.dataset.face = legend.face;
+      cap.lang = legend.lang;
+      if (legend.alternate) {
+        cap.dataset.alternate = legend.alternate;
         cap.setAttribute("aria-keyshortcuts", "Shift+Enter");
-        cap.title = "Shift + Enter → " + hold[key];
+        cap.title = "Shift + Enter → " + legend.alternate;
       }
-      if (position && layout !== "english") {
-        cap.dataset.hint = layout === "russian" ? position : key;
+      if (legend.hint) {
+        cap.dataset.hint = legend.hint;
         const small = document.createElement("small");
-        small.lang = layout === "russian" ? "en" : "ru";
+        small.lang = layout === "translit" ? "ru" : "en";
         cap.append(small);
       }
+    } else {
+      cap.textContent = key;
     }
     return cap;
   }
@@ -154,7 +155,9 @@ function keyboard() {
     layout = choice.value as Layout;
     const { rows, example } = layouts[layout];
     demo.querySelector("#hint")!.textContent = choice.dataset.tip!;
-    sample.querySelector("bdi")!.textContent = example;
+    const sampleWord = sample.querySelector("bdi")!;
+    sampleWord.textContent = example;
+    sampleWord.lang = keyLegend(layout, 0, 0).lang;
     phraseSample.hidden = layout !== "translit";
     phraseSample.querySelector("bdi")!.textContent = "ya lyublyu tebya";
     board.replaceChildren();
@@ -166,7 +169,7 @@ function keyboard() {
       halves[half].append(row);
     }
     for (const [i, row] of rows.entries()) {
-      const caps = [...row].map((letter, j) => keycap(letter, positions[i][j]));
+      const caps = [...row].map((letter, j) => keycap(letter, keyLegend(layout, i, j)));
       if (i === 2) {
         caps.unshift(keycap("shift"));
         caps.push(keycap("backspace"));
@@ -239,7 +242,7 @@ function keyboard() {
     endGesture();
     stop();
     gesture = { button: cap, x: event.clientX, y: event.clientY, used: false };
-    const alt = hold[cap.dataset.key!];
+    const alt = cap.dataset.alternate;
     if (alt) longPress = window.setTimeout(() => {
       if (!gesture) return;
       gesture.used = true;
@@ -269,7 +272,7 @@ function keyboard() {
   });
   board.addEventListener("keydown", event => {
     const current = event.target as HTMLButtonElement;
-    const alt = hold[current.dataset.key!];
+    const alt = current.dataset.alternate;
     if (alt && event.key === "Enter" && event.shiftKey) {
       event.preventDefault();
       useKey(alt);
