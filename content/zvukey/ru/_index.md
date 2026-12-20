@@ -60,7 +60,7 @@ voice:
   choose: "В разделе **Dictation** откройте **Russian and English**. Скачайте одну из моделей и нажмите **Use**. Оставьте **Remote dictation** выключенной, чтобы iPhone обрабатывал речь локально."
 setup:
   title: "Настройте ZvuKey"
-  scan: Откройте TestFlight камерой iPhone.
+  scan: Наведите камеру iPhone на QR-код.
   qrcode: "QR-код приглашения в TestFlight для ZvuKey"
   steps:
     - heading: Установите бета-версию
