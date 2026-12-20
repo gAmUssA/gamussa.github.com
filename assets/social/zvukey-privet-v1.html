@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZvuKey social preview</title>
+  <link rel="stylesheet" href="../css/zvukey.css">
+  <style>
+    body { width: 1200px; height: 630px; padding: 22px 68px 52px; }
+    .brand { font-size: 44px; gap: 18px; }
+    header { height: 124px; font-size: 27px; color: var(--copy); }
+    .brand { color: var(--ink); }
+    h1 { text-align: center; font-size: 164px; margin: 20px 0 57px; }
+    .line { display: flex; justify-content: center; gap: 15px; }
+    kbd {
+      width: 115px;
+      height: 118px;
+      background: var(--key);
+      position: relative;
+      display: grid;
+      place-items: end center;
+      padding-bottom: 8px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 5px 0 var(--rim), 0 16px 18px var(--shadow);
+      font: 500 65px/1.2 -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    small { position: absolute; top: 8px; right: 13px; color: var(--muted); font-size: 25px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="../../static/images/zvukey/icon.png" alt="" width="68" height="68">ZvuKey</div>
+    <span>gamov.io/zvukey</span>
+  </header>
+  <main>
+    <h1 lang="ru"><em>привет</em></h1>
+    <div class="line">
+      <kbd>П<small>P</small></kbd><kbd>Р<small>R</small></kbd><kbd>И<small>I</small></kbd>
+      <kbd>В<small>V</small></kbd><kbd>Е<small>E</small></kbd><kbd>Т<small>T</small></kbd>
+    </div>
+  </main>
+</body>
+</html>

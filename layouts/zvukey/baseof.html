@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="{{ index (split .Params.locale "-") 0 }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ .Title }}</title>
+  <meta name="description" content="{{ .Description }}">
+  <meta name="author" content="{{ partial "author.html" . }}">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8f7f4">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="alternate" hreflang="en" href="{{ "zvukey/" | absURL }}">
+  <link rel="alternate" hreflang="ru" href="{{ "zvukey/ru/" | absURL }}">
+  <link rel="alternate" hreflang="x-default" href="{{ "zvukey/" | absURL }}">
+  <link rel="icon" type="image/png" href="/images/zvukey/icon.png">
+  <link rel="apple-touch-icon" href="/images/zvukey/icon.png">
+  {{- partial "templates/opengraph.html" . }}
+  {{- partial "templates/twitter_cards.html" . }}
+  <meta property="og:locale:alternate" content="{{ if eq .Params.locale "ru-RU" }}en_US{{ else }}ru_RU{{ end }}">
+  <meta property="og:image:alt" content="{{ .Params.cover.alt }}">
+  <meta name="twitter:image:alt" content="{{ .Params.cover.alt }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "ZvuKey",
+      "description": {{ .Description }},
+      "url": {{ .Permalink }},
+      "image": {{ .Params.cover.image | absURL }},
+      "operatingSystem": "iOS 18 or later",
+      "applicationCategory": "UtilitiesApplication",
+      "sameAs": "https://github.com/gAmUssA/ZvuKey"
+    }
+  </script>
+  {{- $theme := resources.Get "js/zvukey-theme.ts" | js.Build (dict "minify" true "target" "es2022") }}
+  <script>{{ $theme.Content | safeJS }}</script>
+  {{- $css := resources.Get "css/zvukey.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
+</head>
+<body>
+  {{ block "main" . }}{{ end }}
+  {{- $script := resources.Get "js/zvukey.ts" | js.Build (dict "minify" true "target" "es2022") | fingerprint }}
+  <script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" crossorigin="anonymous"></script>
+</body>
+</html>
