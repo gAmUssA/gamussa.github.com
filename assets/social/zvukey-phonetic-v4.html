@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZvuKey phonetic keyboard preview</title>
+  <link rel="stylesheet" href="../css/zvukey.css">
+  <style>
+    body { width: 1200px; height: 630px; padding: 22px 68px 52px; }
+    header { height: 124px; font-size: 27px; color: var(--copy); }
+    .brand { color: var(--ink); font-size: 44px; gap: 18px; }
+    h1 { text-align: center; font-size: 119px; margin: 54px 0 62px; }
+    .line { display: flex; justify-content: center; gap: 16px; }
+    kbd {
+      width: 118px;
+      height: 125px;
+      display: grid;
+      place-items: center;
+      font: 500 65px/1.2 -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--key);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 5px 0 var(--rim), 0 16px 18px var(--shadow);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="../../static/images/zvukey/icon.png" alt="" width="68" height="68">ZvuKey</div>
+    <span>gamov.io/zvukey</span>
+  </header>
+  <main>
+    <h1><em lang="ru">Привет,</em> QWERTY.</h1>
+    <div class="line" lang="ru">
+      <kbd>Я</kbd><kbd>Ш</kbd><kbd>Е</kbd><kbd>Р</kbd><kbd>Т</kbd><kbd>Ы</kbd>
+    </div>
+  </main>
+</body>
+</html>
