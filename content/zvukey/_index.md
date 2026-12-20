@@ -47,7 +47,8 @@ demo:
 voice:
   title: "Dictate in both languages"
   intro: "Switch from Russian to English mid-sentence. ZvuKey can transcribe both on your iPhone, even in airplane mode."
-  action: "Tap the dictation key and open ZvuKey if prompted. Return to your message and speak. The dots move with your voice. Tap ✓ to insert the text or × to discard it."
+  action: "Tap the dictation key. If prompted, open ZvuKey and return to your message. Speak, then tap ✓ to insert the text or × to discard it."
+  warm: "To dictate several replies without reopening ZvuKey, choose **Dictation → Keep mic warm → 15m**. The orange dot stays on while the microphone is active."
   demo: "Split keyboard and dictation meter in the iPhone simulator. The dots grow as the input gets louder, then settle during a pause."
   play: Play silent demo
   pause: Pause demo

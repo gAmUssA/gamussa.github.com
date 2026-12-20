@@ -198,7 +198,8 @@ fieldset label:active span { background: var(--panel); }
 .voice { background: var(--panel); }
 .recording, .setup { display: grid; gap: 48px 7%; padding-block: clamp(64px, 8vw, 128px); }
 .recording { grid-template-columns: 1.12fr 1fr; align-items: start; }
-.explain .lead { margin: 22px 0 16px; color: var(--ink); }
+.explain .lead { margin-top: 22px; color: var(--ink); }
+.explain p + p { margin-top: 16px; }
 .recording figure { grid-area: 1/1/3/2; align-self: center; }
 .phone {
   padding: 1.2%;

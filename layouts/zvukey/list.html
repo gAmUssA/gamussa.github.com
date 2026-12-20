@@ -43,6 +43,7 @@
         <h2 id="voice-heading">{{ $voice.title }}</h2>
         <p class="lead">{{ $voice.intro }}</p>
         <p>{{ $voice.action }}</p>
+        <p>{{ $voice.warm | markdownify }}</p>
       </div>
       <figure>
         <div class="phone">
