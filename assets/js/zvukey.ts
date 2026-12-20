@@ -1,4 +1,5 @@
-import { layouts, positions, hold, mapKey, type Layout } from "./zvukey-layouts";
+import { layouts, positions, hold, mapKey, transliterate, type Composition, type Layout } from "./zvukey-layouts";
+import { swipeLesson } from "./zvukey-swipe";
 
 function keyboard() {
   const demo = document.querySelector<HTMLElement>("#demo")!;
@@ -7,6 +8,7 @@ function keyboard() {
   const clear = demo.querySelector<HTMLButtonElement>("#clear")!;
   const split = demo.querySelector<HTMLButtonElement>("#split")!;
   const sample = demo.querySelector<HTMLButtonElement>("#example")!;
+  const phraseSample = demo.querySelector<HTMLButtonElement>("#phrase-example")!;
   const board = demo.querySelector<HTMLElement>(".keys")!;
   const icons = document.querySelector<HTMLTemplateElement>("#key-icons")!.content;
   const choices = [...demo.querySelectorAll<HTMLInputElement>('[name="layout"]')];
@@ -16,26 +18,51 @@ function keyboard() {
   let shifted = false;
   let initial = true;
   let playback = 0;
+  let playing: HTMLButtonElement | undefined;
+  let active: { step: Composition; end: number } | undefined;
   let longPress = 0;
   let stacked = false;
   let gesture: {button: HTMLButtonElement, x: number, y: number, used: boolean} | undefined;
 
-  function setShift(on: boolean) {
-    shifted = on;
-    board.querySelector('[data-key="shift"]')?.setAttribute("aria-pressed", String(on));
+  function currentStep() {
+    if (active && (active.end !== field.selectionStart || active.end !== field.selectionEnd ||
+        !field.value.slice(0, active.end).endsWith(active.step.text))) active = undefined;
+    return active?.step;
+  }
+
+  function preview(key: string) {
+    if (layout !== "translit") return;
+    const preceding = initial ? undefined : field.value.slice(0, field.selectionStart!).at(-1);
+    return transliterate(key, preceding, currentStep());
+  }
+
+  function updateKeys() {
+    board.querySelector('[data-key="shift"]')?.setAttribute("aria-pressed", String(shifted));
+    for (const cap of board.querySelectorAll<HTMLButtonElement>("[data-face]")) {
+      const face = cap.dataset.face!;
+      const label = shifted ? face.toUpperCase() : face;
+      cap.firstChild!.nodeValue = label;
+      const small = cap.querySelector("small");
+      if (!small) continue;
+      const hint = cap.dataset.hint!;
+      const output = preview(label)?.text.at(-1) ?? (shifted ? hint.toUpperCase() : hint);
+      small.textContent = output;
+    }
   }
 
   function refresh() {
     clear.disabled = !field.value;
     limit.hidden = field.value.length < field.maxLength;
     announce.textContent = limit.hidden ? field.value || field.placeholder : limit.textContent;
+    updateKeys();
   }
 
   function stop() {
     clearTimeout(playback);
-    playback = 0;
-    sample.classList.remove("playing");
-    sample.querySelector("span")!.textContent = sample.dataset.start!;
+    if (!playing) return;
+    playing.classList.remove("playing");
+    playing.querySelector("span")!.textContent = playing.dataset.start!;
+    playing = undefined;
   }
 
   function flash(key: string) {
@@ -45,18 +72,26 @@ function keyboard() {
     setTimeout(() => cap.classList.remove("hit"), 130);
   }
 
-  function insert(text: string) {
-    const start = initial ? 0 : field.selectionStart!;
+  function replace(text: string, remove: number, step?: Composition) {
+    const start = initial ? 0 : field.selectionStart! - remove;
     const end = initial ? field.value.length : field.selectionEnd!;
-    initial = false;
     if (field.value.length + text.length - (end - start) > field.maxLength) return;
+    initial = false;
     field.setRangeText(text, start, end, "end");
+    active = step && { step, end: start + text.length };
     if (field.selectionEnd === field.value.length) field.scrollLeft = field.scrollWidth;
-    setShift(false);
+    shifted = false;
     refresh();
   }
 
+  function insert(key: string) {
+    const step = preview(key);
+    replace(step?.text ?? key, step?.previous?.text.length ?? 0, step);
+  }
+
   function erase() {
+    const step = currentStep();
+    if (step) return replace(step.previous?.text ?? "", step.text.length, step.previous);
     if (initial) field.setSelectionRange(field.value.length, field.value.length);
     initial = false;
     const end = field.selectionEnd!;
@@ -72,7 +107,7 @@ function keyboard() {
   function useKey(key: string) {
     stop();
     switch (key) {
-      case "shift": setShift(!shifted); return;
+      case "shift": shifted = !shifted; updateKeys(); return;
       case "backspace": erase(); return;
       case "next": changeLayout(1); return;
       case "space": insert(" "); return;
@@ -80,7 +115,7 @@ function keyboard() {
     }
   }
 
-  function keycap(key: string, hint?: string) {
+  function keycap(key: string, position?: string) {
     const cap = document.createElement("button");
     cap.type = "button";
     cap.tabIndex = -1;
@@ -93,16 +128,19 @@ function keyboard() {
       cap.textContent = layouts[layout].label;
       cap.setAttribute("aria-label", cap.textContent + ", " + board.dataset.space);
     } else {
-      cap.textContent = key.toUpperCase();
-      cap.lang = layout === "english" ? "en" : "ru";
+      const phonetic = layout === "yasherty" || layout === "yaverty";
+      const face = phonetic && position ? position : key;
+      cap.textContent = face;
+      if (position) cap.dataset.face = face;
+      cap.lang = layout === "russian" ? "ru" : "en";
       if (hold[key]) {
         cap.setAttribute("aria-keyshortcuts", "Shift+Enter");
         cap.title = "Shift + Enter → " + hold[key];
       }
-      if (hint && key !== hint) {
+      if (position && layout !== "english") {
+        cap.dataset.hint = layout === "russian" ? position : key;
         const small = document.createElement("small");
-        small.setAttribute("aria-hidden", "true");
-        small.textContent = hint.toUpperCase();
+        small.lang = layout === "russian" ? "en" : "ru";
         cap.append(small);
       }
     }
@@ -112,10 +150,13 @@ function keyboard() {
   function render() {
     stop();
     const choice = choices.find(input => input.checked)!;
+    if (layout !== choice.value) active = undefined;
     layout = choice.value as Layout;
     const { rows, example } = layouts[layout];
     demo.querySelector("#hint")!.textContent = choice.dataset.tip!;
     sample.querySelector("bdi")!.textContent = example;
+    phraseSample.hidden = layout !== "translit";
+    phraseSample.querySelector("bdi")!.textContent = "ya lyublyu tebya";
     board.replaceChildren();
     board.dataset.layout = layout;
     const halves = [document.createElement("div"), document.createElement("div")];
@@ -147,7 +188,8 @@ function keyboard() {
       board.append(controls);
     }
     board.querySelector("button")!.tabIndex = 0;
-    setShift(false);
+    shifted = false;
+    updateKeys();
   }
 
   function changeLayout(direction: number) {
@@ -160,21 +202,24 @@ function keyboard() {
     if (focused) board.querySelector<HTMLButtonElement>('[data-key="next"]')!.focus({preventScroll: true});
   }
 
-  function playExample() {
-    if (playback) return stop();
+  function playExample(button: HTMLButtonElement) {
+    if (playing === button) return stop();
+    stop();
     field.value = "";
+    active = undefined;
     initial = false;
-    setShift(false);
-    const sequence = [...layouts[layout].example];
+    shifted = false;
+    const sequence = [...button.querySelector("bdi")!.textContent!];
     if (reduceMotion.matches) {
-      insert(sequence.map(key => mapKey(layout, key)).join(""));
+      for (const key of sequence) insert(mapKey(layout, key));
       return;
     }
-    sample.classList.add("playing");
-    sample.querySelector("span")!.textContent = sample.dataset.stop!;
+    playing = button;
+    button.classList.add("playing");
+    button.querySelector("span")!.textContent = button.dataset.stop!;
     function next() {
       const letter = mapKey(layout, sequence.shift()!);
-      flash(letter);
+      flash(letter === " " ? "space" : letter);
       insert(letter);
       if (sequence.length) playback = window.setTimeout(next, 280);
       else stop();
@@ -258,9 +303,13 @@ function keyboard() {
     if (initial) field.select();
   });
   field.addEventListener("input", () => {
+    active = undefined;
     initial = false;
     stop();
     refresh();
+  });
+  field.addEventListener("selectionchange", () => {
+    if (layout === "translit") updateKeys();
   });
   field.addEventListener("keydown", event => {
     if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
@@ -269,7 +318,13 @@ function keyboard() {
       return;
     }
     if (event.key.length !== 1) {
-      if (event.key === "Backspace") flash("backspace");
+      if (event.key === "Backspace") {
+        flash("backspace");
+        if (currentStep()) {
+          event.preventDefault();
+          erase();
+        }
+      }
       return;
     }
     event.preventDefault();
@@ -282,7 +337,8 @@ function keyboard() {
     stop();
     initial = false;
     field.value = "";
-    setShift(false);
+    active = undefined;
+    shifted = false;
     refresh();
     field.focus({preventScroll: true});
   });
@@ -290,7 +346,7 @@ function keyboard() {
     split.setAttribute("aria-pressed", String(split.getAttribute("aria-pressed") !== "true"));
     render();
   });
-  sample.addEventListener("click", playExample);
+  for (const button of [sample, phraseSample]) button.addEventListener("click", () => playExample(button));
   for (const choice of choices) choice.addEventListener("change", render);
   demo.hidden = false;
   stacked = !split.offsetWidth;
@@ -331,3 +387,4 @@ function recording() {
 
 keyboard();
 recording();
+swipeLesson();

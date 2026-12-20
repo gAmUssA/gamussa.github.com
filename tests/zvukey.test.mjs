@@ -4,7 +4,8 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { hold, layouts, mapKey, positions } from "../assets/js/zvukey-layouts.ts";
+import { hold, layouts, mapKey, positions, transliterate } from "../assets/js/zvukey-layouts.ts";
+import { startTrace } from "../assets/js/zvukey-swipe.ts";
 
 function type(layout, text) {
   return [...text].map(letter => mapKey(layout, letter)).join("");
@@ -26,6 +27,60 @@ test("phonetic typing preserves case and uses different positions for В", () =>
   assert.equal(type("russian", "QWERTY Ghbdtn!"), "ЙЦУКЕН Привет!");
   assert.equal(type("english", "QWERTY Hello, world."), "QWERTY Hello, world.");
   assert.equal(mapKey("yasherty", "Backspace"), "Backspace");
+});
+
+function translit(text) {
+  let output = "";
+  let active;
+  for (const key of text) {
+    const next = transliterate(key, output.at(-1), active);
+    if (next?.previous) output = output.slice(0, -active.text.length);
+    output += next?.text ?? key;
+    active = next;
+  }
+  return output;
+}
+
+test("Транслит matches the iPhone lessons, including words with soft and hard signs", () => {
+  assert.deepEqual(layouts.translit.rows, ["qwertyuiop", "asdfghjkl'", "zxcvbnm"]);
+  assert.equal(translit(layouts.translit.example), "щука");
+  assert.equal(translit("ya lyublyu tebya"), "я люблю тебя");
+  assert.equal(translit("Shkola, zhuk!"), "Школа, жук!");
+  assert.equal(translit("schyot schast'e pod''ezd"), "счёт счастье подъезд");
+  assert.equal(translit("yozh chay russkiy khorosho my moy"), "ёж чай русский хорошо мы мой");
+  assert.equal(translit("s h s.h sh ch SHCHUKA"), "с х с.х ш ч ЩУКА");
+  assert.equal(translit("a b v g d e yo zh z i j k l m n o p r s t u f kh ts ch sh shch '' y ' eh yu ya").replaceAll(" ", ""),
+    "абвгдеёжзийклмнопрстуфхцчшщъыьэюя");
+});
+
+test("Транслит preserves the first tap's case and only undoes the active combination", () => {
+  let step;
+  for (const key of "aShch") step = transliterate(key, step?.text.at(-1), step);
+  for (const expected of ["Щ", "Шц", "Ш", "С"]) {
+    assert.equal(step.text, expected);
+    step = step.previous;
+  }
+  assert.equal(step, undefined);
+  assert.equal(translit("shcX sH shch SHch"), "шцХ ш щ Щ");
+  assert.equal(transliterate("y", "о").text, "й");
+  assert.equal(transliterate("y", "м").text, "ы");
+  assert.equal(transliterate("h", "с").text, "х");
+});
+
+test("the школа exercise accepts quick swipes but requires the turn at O and release near A", () => {
+  const template = readFileSync("layouts/zvukey/list.html", "utf8");
+  const route = template.match(/<polyline points="([^"]+)"/)[1].split(" ").map(pair => {
+    const [x, y] = pair.split(",").map(Number);
+    return { x, y };
+  });
+  const [s, h, k, o, l, a] = route;
+  const stroke = (...path) => path.map(startTrace(route)).at(-1);
+  assert.deepEqual(stroke(s), { distance: 0, done: false });
+  assert.equal(stroke(s, h, k, o, l, a).done, true);
+  assert.equal(stroke(s, k, o, l, { x: a.x + 14, y: a.y - 11 }).done, true);
+  assert.equal(stroke(s, h, k, l, a).done, false);
+  assert.equal(stroke(s, h, k, o, l, a, h).done, false);
+  assert.equal(stroke(s, a).done, false);
 });
 
 test("the two ZvuKey pages have localised metadata, controls and a shared invitation", () => {
@@ -58,6 +113,17 @@ test("the two ZvuKey pages have localised metadata, controls and a shared invita
       const invitations = [...html.matchAll(/href="(https:\/\/testflight.apple.com\/join\/\w+)"/g)];
       assert.equal(invitations.length, 2);
       assert.equal(invitations[0][1], invitations[1][1]);
+      assert.ok(html.includes('href="#swipe"'));
+      assert.ok(html.includes('id="swipe"'));
+      assert.ok(html.includes('id="show-swipe"'));
+      assert.ok(html.includes('id="phrase-example"'));
+      assert.ok(html.includes("shchuka") && html.includes("ya lyublyu tebya") && html.includes("школа"));
+      assert.ok(html.includes(language === "en" ? "Try ZvuKey" : "Уроки ZvuKey"));
+      assert.ok(html.includes(language === "en" ? "Report a problem" : "Сообщить о проблеме"));
+      const swipe = html.match(/<img src="(\/images\/zvukey\/shkola-v3.png)"[^>]+width="(\d+)" height="(\d+)"/);
+      assert.ok(swipe);
+      const keys = readFileSync(join("static", swipe[1]));
+      assert.deepEqual([keys.readUInt32BE(16), keys.readUInt32BE(20)], swipe.slice(2).map(Number));
       for (const layout of Object.keys(layouts)) {
         assert.ok(html.includes('name="layout" value="' + layout + '" data-tip="'));
       }
