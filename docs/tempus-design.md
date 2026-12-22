@@ -19,10 +19,17 @@ people in different time zones, with the existing navy-and-gold identity.
   to Tempus. Selector targets extend four pixels above and below the library's
   40px buttons, within the 48px row.
 - Keep every previously published section anchor and support/privacy route.
-  The App Store listing still identifies 2.1.0 as current on 2026-12-09;
-  features come from that listing and the existing page. The held 2.2 worktree
-  is separate. No new version, pricing, testimonial, or efficacy claim is added.
+  The page describes 2.2.0. Its features come from the 2.2.0 release notes,
+  promotional text, and privacy policy in the app repository
+  (`fastlane/metadata/en-US/`, `docs/release/privacy-policy.md`); publish only
+  after 2.2.0 is live on the App Store. No pricing, testimonial, or efficacy
+  claim is added. The Pair with Partner image is a real capture
+  of build 86 before pairing; never substitute a generated or mocked screen.
   Source: https://apps.apple.com/us/app/tempus-world-clock/id6757654219
+- iPhone Duo sits between iPad and Watch on a surface band: copy beside the
+  closed outer display, and the open inner display across the full width
+  below. Both frames reuse the phone's bezel colors at the screenshots' own
+  aspect ratios.
 - At phone widths the layouts stack, the iPad description precedes its image,
   and navigation keeps visible links in a second row. At desktop widths the
   phone and Watch remain at readable physical proportions.
