@@ -23,8 +23,8 @@ people in different time zones, with the existing navy-and-gold identity.
   promotional text, and privacy policy in the app repository
   (`fastlane/metadata/en-US/`, `docs/release/privacy-policy.md`); publish only
   after 2.2.0 is live on the App Store. No pricing, testimonial, or efficacy
-  claim is added. Pair with Partner has no screenshot yet, so its copy stands
-  without one; never substitute a generated or mocked screen.
+  claim is added. The Pair with Partner image is a real capture
+  of build 86 before pairing; never substitute a generated or mocked screen.
   Source: https://apps.apple.com/us/app/tempus-world-clock/id6757654219
 - iPhone Duo sits between iPad and Watch on a surface band: copy beside the
   closed outer display, and the open inner display across the full width
