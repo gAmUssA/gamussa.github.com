@@ -10,7 +10,7 @@ ShowShareButtons: false
 comments: false
 ---
 
-**Effective date:** December 16, 2026
+**Effective date:** December 21, 2026
 **Developer:** Viktor Gamov (viktor@gamov.io)
 
 Tempus is a world clock and time zone converter for iPhone, iPhone Duo, iPad, and Apple Watch. This policy explains what data the app handles and where it goes.
