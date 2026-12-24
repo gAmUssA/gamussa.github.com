@@ -10,16 +10,16 @@ ShowShareButtons: false
 comments: false
 ---
 
-**Effective date:** November 11, 2026
+**Effective date:** December 24, 2026
 **Developer:** Viktor Gamov (support@gamov.io)
 
-Koima is a nap timer for Apple Watch, distributed as an iPhone app that embeds the watch app. This policy explains what data the app handles and where it goes.
+Koima is a nap timer for Apple Watch, distributed as an iPhone app that embeds the watch app. This policy explains what data the app handles and where it goes. Items marked *1.1* apply from Koima version 1.1.
 
 ## Summary
 
 - Koima has **no user accounts**, **no advertising**, **no analytics**, and **no third-party SDKs**.
 - We do not collect, sell, or share personal data. We never see your data.
-- Health data read from and written to Apple Health stays on your device and in Apple Health.
+- Health data stays on your devices and in Apple Health.
 - There is no Koima server. Nothing is uploaded to us, because there is nowhere to upload it to.
 
 ## Health data
@@ -31,8 +31,11 @@ Koima uses Apple's HealthKit framework on **both** the Apple Watch and the iPhon
 | Apple Watch | Heart rate | **Read** during a nap | To show a live reading on the countdown and an average in the post-nap summary |
 | Apple Watch | Sleep analysis | **Written** once, when a nap completes | To record the nap in Apple Health alongside the rest of your sleep |
 | iPhone | Sleep analysis | **Read** | To show your nap history in the iPhone app |
+| iPhone (*1.1*) | Heart rate | **Read** only after you choose Show heart rate, and only for the start-to-end time of the nap you open | To show that nap's average, lowest and highest heart rate and a chart |
 
-Koima records completed naps as sleep samples in Apple Health from the Apple Watch app. On iPhone, Koima reads only the sleep samples created by its Apple Watch app to display your Koima nap history.
+Koima records completed naps as sleep samples in Apple Health from the Apple Watch app. On iPhone, Koima's nap history uses only the sleep samples created by its Apple Watch app.
+
+From *1.1*, a nap's sleep sample also carries facts about that nap, when they are known: when the timer started, when it was due to end, when you appeared to fall asleep, how the wake happened, and the wake guarantee mode. If Koima could tell when you fell asleep, it may also write an In Bed entry covering the whole nap. These are saved in Apple Health with the nap, so other apps you allow to read Sleep may be able to see them.
 
 ### What "only Koima's own records" actually means
 
@@ -42,9 +45,19 @@ Koima records completed naps as sleep samples in Apple Health from the Apple Wat
 
 Koima applies that filter in its own queries. iOS does not enforce it, so the permission you grant stays broad.
 
-Koima also keeps **no copy of your nap history**. The iPhone app reads from Apple Health each time you open the history and holds the results only while you are looking at them. There is no second database of your naps inside Koima.
+The iPhone app keeps **no copy of your nap history**. It reads from Apple Health each time you open the history and holds the results only while you are looking at them. The watch app keeps its own log of recent naps, described under [Post-nap feedback](#post-nap-feedback).
 
-Your sleep and heart-rate data remain in Apple Health on your devices. Koima does not send Health data to any server, use it for advertising or marketing, or share it with third parties.
+### Heart rate on iPhone (*1.1*)
+
+Heart rate works differently from Sleep. Koima does not create heart-rate readings, so it cannot limit itself to its own.
+
+- **The permission covers all heart-rate data** you allow in Apple Health. iOS has no narrower option.
+- **Koima limits itself by time.** It reads heart rate only while you have a nap open, and only between that nap's start and end. It never reads heart rate for the whole history list or in the background.
+- **Readings from any source in that time are included**, such as Apple Watch or another heart-rate app or device.
+- **The iPhone app keeps none of them.** They are held in memory while the nap is open.
+- Nothing is read until you choose **Show heart rate**. That choice then applies to other naps you open.
+
+Your sleep and heart-rate data remain on your devices. Koima does not send Health data to any server, use it for advertising or marketing, or share it with third parties.
 
 In detail:
 
@@ -55,14 +68,13 @@ In detail:
 
 ### Revoking Health access
 
-Health permission is **per app, per device**. Koima on Apple Watch and Koima on iPhone hold separate permissions, and changing one does not change the other.
+You can review Koima's Health permissions at any time in the Health app on your iPhone, under **Sharing › Apps**. Koima on Apple Watch and Koima on iPhone each ask for the access they need.
 
-- Revoking on the **Apple Watch** stops the heart-rate reading and stops new naps being written to Apple Health. It does **not** stop the iPhone app reading sleep samples that are already there.
-- Revoking on the **iPhone** stops the nap history being read and displayed. It does **not** stop the watch writing new naps to Apple Health.
+- Turning off **Sleep** access for the Apple Watch app stops new naps being written to Apple Health. It does **not** remove naps already saved, or stop the iPhone app reading them.
+- Turning off **Sleep** access for the iPhone app stops the nap history being read and displayed. It does **not** stop the watch writing new naps.
+- Turning off **Heart Rate** access stops Koima reading heart rate. If Koima is listed more than once, turn it off in each place.
 
-To stop both, revoke both. Each can be reviewed in the Health app on your iPhone, under **Sharing › Apps**.
-
-The nap timer, the smart wake and the alarm keep working with Health access revoked on either device or both. What you lose is the heart-rate readout, the Health record, and the iPhone nap history.
+The nap timer, the smart wake and the alarm keep working without any Health access. What you lose is the heart-rate readout on the watch, the Health record, the iPhone nap history and the heart-rate section of a nap.
 
 ## Wake guarantee modes
 
@@ -78,11 +90,18 @@ During a nap the watch may show a short status line (for example "Alarm blocked"
 
 ## Post-nap feedback
 
-After a nap, Koima asks once how you feel (better, the same or worse). Your answer, or the fact that you skipped it, is stored **on the watch** with that nap's identifier and nothing else. It is never transmitted, never used to train anything, never shared, and never used to change how Koima wakes you. Deleting the app removes it.
+After a nap, Koima asks once how you feel, and may ask whether the wake felt early. The watch keeps a log of up to 200 of your most recent naps, whether or not you answer. Each entry holds:
+
+- your answers, or that you skipped them, and when
+- the nap's identifier, start time, planned and actual wake times, length and wake guarantee mode
+- when you appeared to fall asleep and your average heart rate, when known
+- the app version
+
+The log is stored **only on the watch**, and Koima deletes the oldest entries as new ones are added. It is never transmitted, never used to train anything, never shared, and never used to change how Koima wakes you. Deleting the app removes it.
 
 ## Motion data
 
-During the last minutes of a nap, Koima reads the watch's accelerometer to detect when you begin to stir. Those motion readings are used in the moment, on the device, to decide when to wake you. They are not stored beyond the nap, and never leave the watch.
+During a nap, while Koima is running, it reads the watch's accelerometer to estimate when you fall asleep and to notice when you begin to stir. The readings are used in the moment, on the watch, and are not stored. The estimated time you fell asleep may be saved with the nap, as described above.
 
 ## Phone Alarm mode
 
@@ -95,16 +114,17 @@ Phone Alarm mode is optional and off unless you turn it on. When it is on, Koima
 | The current nap (start time, wake time, chosen length) | On device, in the app's own container shared with the watch complication | To keep the countdown, the alarm and the complication in agreement, and to restore a nap if the app is relaunched |
 | Preferences (wake style, alarm sound, wake guarantee mode, onboarding state) | On device | To remember how you like Koima to work |
 | Nap-start count for the free tier (start times within the last seven days) | On device | To apply the free tier's three-starts-per-seven-days limit without any server |
-| Post-nap feedback (your answer or skip, per nap) | On device, on the watch | To keep a private log of how naps felt |
+| Last confirmed subscription (when it was confirmed and until when it counts) (*1.1*) | On device, on the watch | To recognise your purchase when the App Store cannot be reached |
+| Post-nap log (your answers and the nap facts listed above) | On device, on the watch | To keep a private log of how naps went |
 | Nap summary values (duration, average heart rate, time to settle) | On device, for the nap you just finished | To show the summary screen |
 
 ## Notifications
 
 Koima schedules local notifications on your own device as the nap's alarm. They are created and delivered locally by iOS and watchOS. There are no push notifications and no notification server.
 
-## Subscriptions
+## Purchases
 
-Koima Unlimited is an auto-renewing subscription sold through the App Store, billed monthly or yearly depending on the plan you choose. The free tier is the whole app, limited to three nap starts in any rolling seven days; Koima Unlimited removes that limit. **Purchases are processed by Apple.** We receive no payment details — no card number, no billing address, no Apple Account identity. Apple's [privacy policy](https://www.apple.com/legal/privacy/) covers the purchase itself.
+Koima Unlimited is an auto-renewing subscription sold through the App Store, billed monthly or yearly depending on the plan you choose. The free tier is the whole app, limited to three nap starts in any rolling seven days; Koima Unlimited removes that limit. From *1.1*, a one-time purchase, Koima Lifetime, removes it too. **Purchases are processed by Apple.** We receive no payment details — no card number, no billing address, no Apple Account identity. Apple's [privacy policy](https://www.apple.com/legal/privacy/) covers the purchase itself.
 
 ## What we do not do
 
@@ -120,7 +140,7 @@ Koima is not directed at children under 13 and does not knowingly collect inform
 
 ## Your choices
 
-- Revoke Health access in the Health app under Sharing › Apps. Remember it is per app and per device: revoke for the Apple Watch app to stop heart-rate reading and new sleep records, and for the iPhone app to stop the nap history being read. See [Revoking Health access](#revoking-health-access) above.
+- Revoke Health access in the Health app under Sharing › Apps. See [Revoking Health access](#revoking-health-access) above for what each one stops.
 - Choose Standard or Sport Mode as the wake guarantee to stop any information leaving the watch.
 - Delete a sleep sample in the Health app to remove that record.
 - Delete the app to remove all local data.
