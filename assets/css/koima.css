@@ -157,7 +157,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 100px; background: var(--bg)
   .section { padding-block: 68px; }
   .app-story, .wake-layout, .after-layout, .pricing-layout, .questions-layout { grid-template-columns: 1fr; gap: 38px; }
   .koima-page h2 { font-size: 44px; }
-  .app-story h2 br { display: none; }
   .app-story h2 em::before { content: " "; }
   .nap-lengths { gap: 16px; }
   .nap-lengths dd { font-size: 36px; }
@@ -165,7 +164,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 100px; background: var(--bg)
   .phone-figure { width: 250px; }
   .after-copy { grid-row: 1; }
   .after-figure .watch-case { width: 236px; }
-  .questions-layout h2 br { display: none; }
   .final-section { flex-wrap: wrap; gap: 20px; padding-block: 36px; }
   .final-section h2 { font-size: 29px; }
   .final-section > img { width: 50px; height: 50px; border-radius: 14px; }
