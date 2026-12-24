@@ -46,7 +46,7 @@ If you are reporting a missed or late wake, please include the nap length, wheth
 
 These come from watchOS and your own settings, and Koima can't work around them. Read them before you rely on Koima for something that matters.
 
-**Focus and notification settings can suppress the alarm (Standard mode).** Koima's alarm is backed by a time-sensitive notification. If notifications are turned off for Koima, or if the Focus you are using denies time-sensitive alerts, the alarm can be silenced or delayed. Koima cannot override that, and it cannot always detect it. Check **Settings › Notifications › Koima** on your watch and make sure notifications and Time Sensitive alerts are allowed.
+**Focus and notification settings can suppress the alarm (Standard mode).** Koima's alarm is backed by a time-sensitive notification. If notifications are turned off for Koima, or if the Focus you are using denies time-sensitive alerts, the alarm can be silenced or delayed. Koima cannot override that, and it cannot always detect it. Check **Settings › Notifications › Koima** on your watch and make sure notifications and Time Sensitive alerts are allowed. Then, on your iPhone, open **Settings › Focus**, choose the Focus you nap with, tap **Apps**, and allow Koima or turn on Time Sensitive Notifications.
 
 **Silent mode and volume affect the wake.** The alarm tone plays through the watch speaker. Silent mode, a low volume, or audio routed to connected Bluetooth headphones that you are not wearing can all mean you do not hear it.
 
