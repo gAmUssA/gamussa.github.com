@@ -28,9 +28,11 @@ If you are reporting a missed or late wake, please include the nap length, wheth
 
 **Do I need my iPhone nearby?** Not for a normal nap. The watch app runs independently. Phone Alarm, the optional backup on your iPhone, does need your paired iPhone in range.
 
-**What does Koima do with my health data?** With your permission it reads heart rate from Apple Health during the nap, and writes one sleep sample when the nap completes. That data stays on your device and in Apple Health. It is never used for advertising or marketing, never mined, and never shared. See the [privacy policy](/koima/privacy/).
+**What does Koima do with my health data?** With your permission it reads heart rate from Apple Health during the nap, and saves the nap as sleep when it completes, with details such as when the timer started and when you appeared to fall asleep. On iPhone it reads the naps Koima saved. If you choose Show heart rate, it also reads heart rate for the time of the nap you open. That data stays on your devices and in Apple Health. It is never used for advertising or marketing, never mined, and never shared. See the [privacy policy](/koima/privacy/).
 
-**Does Koima work without Apple Health access?** Yes. Without it you lose the heart-rate readout, the sleep record and the iPhone nap history, but the timer and the smart wake work the same.
+**How do I see the details of a past nap?** Open History in the iPhone app and tap a nap. You see when it started and ended, and, when Koima recorded them, when you fell asleep and how the wake went. Tap Show heart rate to add the average, lowest and highest readings and a chart. Short naps may have few readings or none. Naps recorded before version 1.1 show fewer details.
+
+**Does Koima work without Apple Health access?** Yes. Without it you lose the heart-rate readout, the sleep record, the iPhone nap history and the heart rate shown with a nap, but the timer and the smart wake work the same.
 
 **Which wake guarantee should I choose?** Choose in Settings › Wake guarantee on the watch. *Standard* uses a smart-alarm session plus an alarm notification, so your notification permission and Focus settings matter. *Sport Mode* runs a Mind & Body workout session so watchOS keeps Koima awake for the whole nap; it counts toward your Activity rings and saves no workout. *Phone Alarm* has your paired iPhone ring 45 seconds after your wake time unless the watch already woke you or you stopped the nap; it needs Koima installed on the iPhone with alarm permission granted. The choice applies to your next nap.
 
@@ -38,7 +40,7 @@ If you are reporting a missed or late wake, please include the nap length, wheth
 
 **What is the "how do you feel" card?** After a nap Koima asks once whether you feel better, the same or worse. The answer stays on the watch with that nap, is not sent anywhere, and does not change how Koima wakes you. Close or skip it and it will not ask again about that nap.
 
-**What does the free tier include, and how do I cancel Koima Unlimited?** The free tier is the complete app, limited to three nap starts in any rolling seven days (a start counts even if you stop early; a nap already running is never cut off). Koima Unlimited removes the limit for $0.99 a month or $9.99 a year; the two plans are one subscription, so you can switch between them. Cancel on your iPhone in Settings › your name › Subscriptions; the current month or year runs to its end.
+**What does the free tier include, and how do I cancel Koima Unlimited?** The free tier is the complete app, limited to three nap starts in any rolling seven days (a start counts even if you stop early; a nap already running is never cut off). Koima Unlimited removes the limit for $0.99 a month or $9.99 a year; the two plans are one subscription, so you can switch between them. Koima Lifetime removes the limit for a single payment of $29.99 and never renews; it is offered when you have no active subscription. These are US prices. To cancel a subscription, go on your iPhone to Settings › your name › Subscriptions; the current month or year runs to its end.
 
 **How do I turn the alarm sound off?** In the app's settings, turn off the alarm sound to get wrist haptics only. Haptics alone are a gentler and less reliable wake — see the limitations below.
 
