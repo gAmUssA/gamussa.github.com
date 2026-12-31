@@ -1,0 +1,65 @@
+{{- $fix := .Params.fix }}
+<section id="quick-fix" aria-labelledby="fix-heading">
+  <div class="wrap correction">
+    <div class="explain">
+      <h2 id="fix-heading">{{ $fix.title | markdownify }}</h2>
+      <p class="lead">{{ $fix.intro | markdownify }}</p>
+    </div>
+    <div class="proof">
+      <div id="fix-fallback">
+        <p>{{ $fix.offline }}</p>
+        {{ range hugo.Data.zvukey.grammar }}
+        <p lang="{{ .lang }}">{{ .original }} → <strong>{{ .suggestion }}</strong></p>
+        {{ end }}
+      </div>
+      <div id="fix-demo" hidden>
+        <fieldset>
+          <legend class="sr">{{ $fix.controls }}</legend>
+          <label>
+            <input class="sr" type="radio" name="fix" value="layout" checked>
+            <span>{{ $fix.layout }}</span>
+          </label>
+          {{- range hugo.Data.zvukey.grammar }}
+          <label>
+            <input class="sr" type="radio" name="fix" value="{{ .lang }}"
+                   data-original="{{ .original }}" data-suggestion="{{ .suggestion }}">
+            <span>{{ index $fix .lang }}</span>
+          </label>
+          {{- end }}
+        </fieldset>
+        <div class="proof-sheet">
+          <div class="proof-top">
+            <label for="fix-text" data-field="{{ $fix.field }}" data-sample="{{ $fix.sample }}"
+                   data-applied="{{ $fix.applied }}">{{ $fix.field }}</label>
+            <label id="fix-map">{{ $fix.map }}
+              <span>
+                <select id="fix-layout">
+                  <option value="russian" data-example="Ghbdtn!">ЙЦУКЕН</option>
+                  <option value="yasherty" data-example="Privet!">ЯШЕРТЫ</option>
+                  <option value="yaverty" data-example="Priwet!">ЯВЕРТЫ</option>
+                </select>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </label>
+          </div>
+          <input id="fix-text" type="text" maxlength="240" autocomplete="off" autocorrect="off"
+                 autocapitalize="off" spellcheck="false" value="Ghbdtn!" aria-describedby="fix-hint">
+          <div class="proof-change" role="status" aria-atomic="true">
+            <span id="fix-status" data-preview="{{ $fix.preview }}" data-original="{{ $fix.original }}"
+                  data-unavailable="{{ $fix.unavailable }}" data-empty="{{ $fix.empty }}"></span>
+            <p id="fix-result"></p>
+          </div>
+          <div class="proof-buttons">
+            <button type="button" class="invite" id="fix-action" data-apply="{{ $fix.apply }}" data-undo="{{ $fix.undo }}">{{ $fix.apply }}</button>
+            <button type="button" class="sample" id="fix-example">{{ $fix.try }} <bdi></bdi></button>
+          </div>
+        </div>
+        <p id="fix-hint" data-hint="{{ $fix.hint }}" data-limit="{{ $fix.limit }}" data-preset="{{ $fix.preset }}">{{ $fix.hint }}</p>
+      </div>
+    </div>
+    <div class="explain more">
+      <p>{{ $fix.detail | markdownify }}</p>
+      <p>{{ $fix.privacy }}</p>
+    </div>
+  </div>
+</section>
