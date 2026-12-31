@@ -1,5 +1,6 @@
 import { layouts, keyLegend, mapKey, transliterate, type Composition, type Layout } from "./zvukey-layouts";
 import { swipeLesson } from "./zvukey-swipe";
+import { quickFix } from "./zvukey-fix";
 
 function keyboard() {
   const demo = document.querySelector<HTMLElement>("#demo")!;
@@ -389,5 +390,6 @@ function recording() {
 }
 
 keyboard();
+quickFix();
 recording();
 swipeLesson();

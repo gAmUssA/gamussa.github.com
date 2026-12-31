@@ -1,2 +1,10 @@
 invitation: https://testflight.apple.com/join/dpqkwrCE
 open: true
+build: 20
+grammar:
+  - lang: ru
+    original: Дети играет в парк.
+    suggestion: Дети играют в парке.
+  - lang: en
+    original: They is late.
+    suggestion: They are late.

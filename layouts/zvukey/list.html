@@ -3,6 +3,7 @@
 {{- $voice := .Params.voice }}
 {{- $swipe := .Params.swipe }}
 {{- $placement := .Params.placement }}
+{{- $news := .Params.news }}
 {{- $setup := .Params.setup }}
 <a class="skip" href="#keyboard">{{ .Params.skip }}</a>
 <header class="wrap">
@@ -11,7 +12,8 @@
   </a>
   <nav aria-label="{{ .Params.nav.label }}">
     <a href="#keyboard">{{ .Params.nav.keyboard }}</a>
-    <a href="#swipe">{{ .Params.nav.swipe }}</a>
+    <a href="#quick-fix">{{ .Params.nav.fix }}</a>
+    <a class="nav-swipe" href="#swipe">{{ .Params.nav.swipe }}</a>
     <a href="#dictation">{{ .Params.nav.voice }}</a>
     <a href="#setup">{{ .Params.nav.setup }}</a>
   </nav>
@@ -28,63 +30,65 @@
   <section class="wrap hero" aria-labelledby="title">
     <div class="intro">
       <h1 id="title">
-        <em lang="ru">Привет,</em><br><span lang="en">QWERTY.</span>
+        {{ .Params.headline }}<br><em>{{ .Params.accent }}</em>
       </h1>
       <p class="lead">{{ .Params.intro }}</p>
       <div class="signup">
         {{ partial "zvukey/invite.html" . }}
         <small>{{ .Params.requires }}</small>
       </div>
+      <a class="release-link" href="#whats-new">{{ $news.link }} {{ hugo.Data.zvukey.build }}</a>
     </div>
     {{ partial "zvukey/demo.html" . }}
   </section>
-  <section class="wrap placement" id="placement" aria-labelledby="placement-heading">
-    <div class="explain">
-      <p class="release">{{ $placement.release }}</p>
-      <h2 id="placement-heading">{{ $placement.title }}</h2>
-      <p class="lead">{{ $placement.intro | markdownify }}</p>
-      <p>{{ $placement.detail | markdownify }}</p>
-      <p><a href="#dictation">{{ $placement.voice }} <span aria-hidden="true">↓</span></a></p>
-    </div>
-    <figure>
-      <img src="/images/zvukey/placement-left-v4.png" alt="{{ $placement.image }}" width="1206" height="2622" loading="lazy" decoding="async">
-      <figcaption>{{ $placement.caption }}</figcaption>
-    </figure>
-  </section>
-  <section class="wrap swipe" id="swipe" aria-labelledby="swipe-heading">
-    <div class="explain">
+  {{ partial "zvukey/fix.html" . }}
+  <div class="wrap typing">
+    <section class="swipe" id="swipe" aria-labelledby="swipe-heading">
       <h2 id="swipe-heading">{{ $swipe.title }}</h2>
-      <p class="spelling"><span lang="en">shkola</span> <span aria-hidden="true">→</span> <em lang="ru">школа</em></p>
       <p>{{ $swipe.intro | markdownify }}</p>
-      <p>{{ $swipe.detail }}</p>
-    </div>
-    <figure>
-      <div class="swipe-board">
-        <img src="/images/zvukey/shkola-v3.png" alt="{{ $swipe.image }}" width="1179" height="786" draggable="false" fetchpriority="low" decoding="sync">
-        <svg aria-hidden="true" viewBox="0 0 1179 786" hidden>
-          <polyline points="184,378 648,378 878,378 994,220 994,378 68,378"/>
-          <circle cx="184" cy="378" r="42"/>
-          <circle class="origin" cx="184" cy="378" r="42"/>
-          <circle class="grip" cx="184" cy="378" r="92"/>
-        </svg>
-      </div>
-      <figcaption hidden>
-        <button type="button" id="show-swipe">
-          <svg aria-hidden="true" class="start" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></svg>
-          {{ $swipe.play }}
-        </button>
-        <span role="status" data-success="{{ $swipe.success }}" data-retry="{{ $swipe.retry }}" data-finish="{{ $swipe.finish }}">{{ $swipe.start }}</span>
-      </figcaption>
-    </figure>
-  </section>
+      <figure>
+        <div class="swipe-board">
+          <img src="/images/zvukey/shkola-v3.png" alt="{{ $swipe.image }}" width="1179" height="786" draggable="false" fetchpriority="low" decoding="sync">
+          <svg aria-hidden="true" viewBox="0 0 1179 786" hidden>
+            <polyline points="184,378 648,378 878,378 994,220 994,378 68,378"/>
+            <circle cx="184" cy="378" r="42"/>
+            <circle class="origin" cx="184" cy="378" r="42"/>
+            <circle class="grip" cx="184" cy="378" r="92"/>
+          </svg>
+        </div>
+        <figcaption hidden>
+          <button type="button" id="show-swipe">
+            <svg aria-hidden="true" class="start" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></svg>
+            {{ $swipe.play }}
+          </button>
+          <span role="status" data-success="{{ $swipe.success }}" data-retry="{{ $swipe.retry }}" data-finish="{{ $swipe.finish }}">{{ $swipe.start }}</span>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="placement" id="placement" aria-labelledby="placement-heading">
+      <h2 id="placement-heading">{{ $placement.title }}</h2>
+      <p>{{ $placement.intro | markdownify }}</p>
+      <figure>
+        <img src="/images/zvukey/placement-left-v20.png" alt="{{ $placement.image }}" width="1284" height="2778" loading="lazy" decoding="async">
+        <figcaption>{{ $placement.caption }}</figcaption>
+      </figure>
+    </section>
+  </div>
   <section class="voice" id="dictation" aria-labelledby="voice-heading">
     <div class="wrap recording">
       <div class="explain">
         <h2 id="voice-heading">{{ $voice.title }}</h2>
         <p class="lead">{{ $voice.intro }}</p>
         <p>{{ $voice.action | markdownify }}</p>
-        <p>{{ $voice.experiment | markdownify }}</p>
-        <p>{{ $voice.warm | markdownify }}</p>
+        <details>
+          <summary>{{ $voice.english }}</summary>
+          <p>{{ $voice.once | markdownify }}</p>
+          <p>{{ $voice.restore | markdownify }}</p>
+        </details>
+        <details>
+          <summary>{{ $voice.session }}</summary>
+          <p>{{ $voice.warm | markdownify }}</p>
+        </details>
       </div>
       <figure>
         <div class="phone">
@@ -103,16 +107,44 @@
         <p>{{ $voice.landscape | markdownify }}</p>
       </figure>
       <div class="models">
-        <h3>{{ $voice.modeltitle }}</h3>
+        <div>
+          <h3>{{ $voice.modeltitle }}</h3>
+          <p>{{ $voice.choose | markdownify }}</p>
+        </div>
+        {{- $unit := cond $ru "МБ" "MB" }}
         <dl>
-          <dt>GigaAM Multilingual v2</dt><dd>828 {{ if $ru }}МБ{{ else }}MB{{ end }}</dd>
-          <dd>{{ $voice.mixed }}</dd>
-          <dt>GigaAM Dev</dt><dd>255 {{ if $ru }}МБ{{ else }}MB{{ end }}</dd>
-          <dd>{{ $voice.dev }}</dd>
+          <dt>GigaAM Multilingual v2</dt><dd>828 {{ $unit }}</dd>
+          <dd>{{ $voice.mixed | markdownify }}</dd>
+          <dt>GigaAM Dev</dt><dd>255 {{ $unit }}</dd>
+          <dd>{{ $voice.dev | markdownify }}</dd>
+          <dt>TinyASR Lite <small>{{ $voice.experimental }}</small></dt><dd>35 {{ $unit }}</dd>
+          <dd>{{ $voice.lite }}</dd>
+          <dt>Rumble 2 Flash <small>{{ $voice.experimental }}</small></dt><dd>440 {{ $unit }}</dd>
+          <dd>{{ $voice.rumble }}</dd>
         </dl>
-        <p>{{ $voice.choose | markdownify }}</p>
+        <details>
+          <summary>{{ $voice.requirements }}</summary>
+          <p>{{ $voice.limits | markdownify }}</p>
+          <p>{{ $voice.fallback }}</p>
+        </details>
       </div>
     </div>
+  </section>
+  <section class="wrap news" id="whats-new" aria-labelledby="news-heading">
+    <div class="explain">
+      <h2 id="news-heading">{{ $news.title }}&nbsp;{{ hugo.Data.zvukey.build }}{{ if $ru }} в TestFlight{{ end }}</h2>
+      <p class="lead">{{ $news.intro }}</p>
+      <details>
+        <summary>{{ $news.try }}</summary>
+        <p>{{ $news.guide | markdownify }}</p>
+        <p>{{ $news.compare | markdownify }}</p>
+        <p>{{ $news.privacy }}</p>
+      </details>
+    </div>
+    <figure>
+      <img src="/images/zvukey/check-{{ if $ru }}ru{{ else }}en{{ end }}-v20.png" width="750" height="1334" alt="{{ $news.image }}" loading="lazy" decoding="async">
+      <figcaption>{{ $news.caption }}</figcaption>
+    </figure>
   </section>
   <section class="wrap setup" id="setup" aria-labelledby="setup-heading">
     <div>

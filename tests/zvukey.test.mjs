@@ -4,7 +4,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { hold, keyLegend, layouts, mapKey, positions, transliterate } from "../assets/js/zvukey-layouts.ts";
+import { fixLayout, hold, keyLegend, layouts, mapKey, positions, transliterate } from "../assets/js/zvukey-layouts.ts";
 import { startTrace } from "../assets/js/zvukey-swipe.ts";
 
 function type(layout, text) {
@@ -27,6 +27,32 @@ test("phonetic typing preserves case and uses different positions for В", () =>
   assert.equal(type("russian", "QWERTY Ghbdtn!"), "ЙЦУКЕН Привет!");
   assert.equal(type("english", "QWERTY Hello, world."), "QWERTY Hello, world.");
   assert.equal(mapKey("yasherty", "Backspace"), "Backspace");
+});
+
+test("Fix Layout uses the same 26 letter pairs in both directions and keeps punctuation", () => {
+  for (const [layout, greeting] of [["russian", "Ghbdtn"], ["yasherty", "Privet"], ["yaverty", "Priwet"]]) {
+    assert.equal(fixLayout(layout, greeting + ",  42! 👩‍💻"), "Привет,  42! 👩‍💻");
+    assert.equal(fixLayout(layout, "Привет!"), greeting + "!");
+    assert.equal(fixLayout(layout, fixLayout(layout, "hello")), "hello");
+    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz";
+    const russian = type(layout, alphabet);
+    assert.equal(fixLayout(layout, alphabet), russian);
+    assert.equal(fixLayout(layout, russian), alphabet);
+    assert.equal(fixLayout(layout, "'.;[" + greeting + "]"), "'.;[Привет]");
+  }
+  assert.equal(fixLayout("russian", "руддщ"), "hello");
+  assert.equal(fixLayout("yasherty", "sh"), "сч");
+  assert.equal(fixLayout("russian", "a".repeat(240)), "ф".repeat(240));
+});
+
+test("Fix Layout skips mixed scripts, unmatched keys, literals and non-message text", () => {
+  for (const text of ["", "  123!", "ё", "Ъ", "Привет hi", "café", "maKe", "ע", "е\u0308", "a".repeat(241),
+    "hi@home", "example.com", "пример.рф", "https://site", "#tag", "foo_bar", "a\\b", "a=b", "{a}", "<hi>", "\x60code\x60", "a\u200b", "a\tb"]) {
+    assert.equal(fixLayout("russian", text), undefined, text);
+  }
+  assert.equal(fixLayout("russian", "эх"), undefined);
+  assert.equal(fixLayout("yaverty", "ш"), undefined);
+  assert.equal(fixLayout("yasherty", "ш"), "w");
 });
 
 test("only Транслит pairs Latin faces with Cyrillic hints", () => {
@@ -126,14 +152,42 @@ test("the two ZvuKey pages have localised metadata, controls and a shared invita
       const software = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
       assert.equal(software["@type"], "SoftwareApplication");
       assert.equal(software.url, "https://gamov.io/" + path);
-      assert.equal(image, "/images/og/zvukey-phonetic-v4.png");
+      assert.equal(image, "/images/og/zvukey-fix-layout.png");
+      assert.equal(software.image, "https://gamov.io" + image);
+      assert.match(html, /<meta property="og:image:alt" content="[^"]*Ghbdtn[^"]*Привет/);
+      assert.ok(html.includes(language === "en" ? "Two languages." : "Два языка."));
+      assert.ok(html.includes(language === "en" ? "One keyboard." : "Одна клавиатура."));
+      assert.ok(html.includes('href="#quick-fix"') && html.includes('id="quick-fix"'));
+      assert.ok(html.includes('id="fix-action"') && html.includes('id="fix-layout"'));
+      assert.ok(html.includes('id="fix-example"'));
+      assert.match(html, /data-original="Дети играет в парк." data-suggestion="Дети играют в парке."/);
+      assert.match(html, /data-original="They is late." data-suggestion="They are late."/);
+      for (const [, layout, example] of html.matchAll(/<option value="(\w+)" data-example="([^"]+)"/g)) {
+        assert.equal(fixLayout(layout, example), "Привет!");
+      }
+      assert.equal((html.match(/data-example="/g) ?? []).length, 3);
       assert.ok(html.includes('id="placement"'));
-      assert.ok(html.includes(language === "en" ? "TestFlight build 4" : "сборке 4 в TestFlight"));
+      assert.ok(html.includes('href="#whats-new"') && html.includes('id="whats-new"'));
+      assert.match(html, language === "en" ? /TestFlight build&nbsp;20/ : /сборке&nbsp;20 в TestFlight/);
+      assert.ok(html.includes(language === "en" ? "English only" : "Только английский"));
+      assert.ok(html.includes(language === "en" ? "English once" : "Один раз на английском"));
+      assert.ok(html.includes(language === "en" ? "Guided dictation test" : "Проверка диктовки"));
+      assert.ok(html.includes(language === "en" ? "synthetic speech" : "синтезированная речь"));
       assert.ok(html.includes(language === "en" ? "GigaAM Dev in keyboard (experimental)" : "GigaAM Dev в клавиатуре (эксперимент)"));
       assert.ok(html.includes("iOS 26"));
-      assert.doesNotMatch(html, /TestFlight build 3|Сборка 3 в TestFlight|small Cyrillic letters|В углу клавиши видна/);
-      const placement = readFileSync("static/images/zvukey/placement-left-v4.png");
-      assert.deepEqual([placement.readUInt32BE(16), placement.readUInt32BE(20)], [1206, 2622]);
+      assert.ok(html.includes("Apple Speech") && html.includes("Parakeet V2"));
+      for (const [model, size] of [["GigaAM Multilingual v2", 828], ["GigaAM Dev", 255], ["TinyASR Lite", 35], ["Rumble 2 Flash", 440]]) {
+        const experimental = size === 35 || size === 440;
+        const label = language === "en" ? "Experimental" : "Эксперимент";
+        const term = model + (experimental ? " <small>" + label + "</small>" : "");
+        assert.ok(html.includes("<dt>" + term + "</dt><dd>" + size + (language === "en" ? " MB" : " МБ") + "</dd>"));
+      }
+      assert.doesNotMatch(html, /TestFlight build(?: |&nbsp;)[34]\b|сборк[ае](?: |&nbsp;)[34] в TestFlight|small Cyrillic letters|В углу клавиши видна/iu);
+      for (const [file, width, height] of [["placement-left-v20.png", 1284, 2778], ["check-" + language + "-v20.png", 750, 1334]]) {
+        assert.ok(html.includes('src="/images/zvukey/' + file + '"'));
+        const shot = readFileSync(join("static/images/zvukey", file));
+        assert.deepEqual([shot.readUInt32BE(16), shot.readUInt32BE(20)], [width, height]);
+      }
       const invitations = [...html.matchAll(/href="(https:\/\/testflight.apple.com\/join\/\w+)"/g)];
       assert.equal(invitations.length, 2);
       assert.equal(invitations[0][1], invitations[1][1]);

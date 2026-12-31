@@ -61,3 +61,27 @@ export function mapKey(layout: Layout, key: string): string {
   }
   return key;
 }
+
+export type RussianLayout = Exclude<Layout, "english" | "translit">;
+
+const identifier = /[<>@#\\/_{}=\x60]|[\p{L}\p{N}\p{M}]\.\p{L}/u;
+const unsupportedCharacter = /(?![\n\u200d])[\p{Cc}\p{Cf}]|\p{L}\p{M}/u;
+
+// Fix Layout pairs letter keys only. The extra Russian keys on the right
+// have no English counterpart, even when a physical keyboard can type them.
+export function fixLayout(layout: RussianLayout, text: string): string | undefined {
+  if (text.length > 240 || !/\p{L}/u.test(text)) return;
+  if (identifier.test(text) || unsupportedCharacter.test(text)) return;
+  const english = layouts.english.rows.join("");
+  const russian = layouts.english.rows.map((row, i) => layouts[layout].rows[i].slice(0, row.length)).join("");
+  const [source, target] = /[a-zA-Z]/.test(text) ? [english, russian] : [russian, english];
+  const from = source + source.toUpperCase();
+  const to = target + target.toUpperCase();
+  let result = "";
+  for (const key of text) {
+    const index = from.indexOf(key);
+    if (index === -1 && /\p{L}/u.test(key)) return;
+    result += index === -1 ? key : to[index];
+  }
+  return result;
+}
